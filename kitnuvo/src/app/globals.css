@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-bricolage), sans-serif;
+  --font-grotesk: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-future: var(--font-audiowide), var(--font-geist-mono), monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Brand: forest green + sage, soft moss accent */
+  --color-brand-50: #f1f6f1;
+  --color-brand-100: #e1ece2;
+  --color-brand-200: #c4d9c7;
+  --color-brand-300: #9fc0a5;
+  --color-brand-400: #78a582;
+  --color-brand-500: #4f8a5b;
+  --color-brand-600: #3d7149;
+  --color-brand-700: #2f5a3a;
+  --color-brand-800: #264a30;
+  --color-brand-900: #1c3925;
+  --color-cyan-glow: #8fb996;
+  --color-lime-spark: #c9d77a;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --bg: #f2f4f0;
+  --fg: #111a14;
+  --muted: #5b685f;
+  --line: rgb(17 26 20 / 0.08);
+  --surface: rgb(17 26 20 / 0.035);
+  --card: #ffffff;
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-strong: rgb(255 255 255 / 0.9);
+  --glow-a: rgb(79 138 91 / 0.22);
+  --glow-b: rgb(143 185 150 / 0.22);
+  --glow-c: rgb(201 215 122 / 0.14);
+  --ok: #16a34a;
+  --warn: #d97706;
+  --bad: #e11d48;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0f0c;
+  --fg: #eef3ef;
+  --muted: #9aab9f;
+  --line: rgb(238 243 239 / 0.09);
+  --surface: rgb(238 243 239 / 0.045);
+  --card: #121a15;
+  --glass: rgb(20 30 23 / 0.62);
+  --glass-strong: rgb(20 30 23 / 0.9);
+  --glow-a: rgb(79 138 91 / 0.25);
+  --glow-b: rgb(143 185 150 / 0.1);
+  --glow-c: rgb(201 215 122 / 0.05);
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50rem 36rem at 12% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(44rem 30rem at 95% 0%, var(--glow-b), transparent 62%),
+    radial-gradient(40rem 32rem at 60% 110%, var(--glow-c), transparent 60%);
+}
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 15%, transparent 70%);
+  opacity: 0.9;
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.5) inset,
+    0 1px 2px rgb(17 26 20 / 0.04),
+    0 12px 28px -18px rgb(20 40 28 / 0.22);
+}
+
+/* Solid card with a whisper of colour from --h (set per category/section). */
+@utility tile {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--h, var(--color-brand-500)) 13%, transparent), transparent 60%),
+    var(--card);
+  border: 1px solid color-mix(in oklab, var(--h, var(--color-brand-500)) 16%, var(--line));
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+    0 1px 2px rgb(17 26 20 / 0.04),
+    0 14px 30px -20px color-mix(in oklab, var(--h, var(--color-brand-500)) 45%, transparent);
+}
+
+@utility text-hue {
+  color: color-mix(in oklab, var(--h, var(--color-brand-500)) 82%, var(--fg));
+}
+
+@utility glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(26px) saturate(1.6);
+  -webkit-backdrop-filter: blur(26px) saturate(1.6);
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 70px -24px rgb(20 40 28 / 0.45);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-brand-500), var(--color-cyan-glow) 55%, var(--color-lime-spark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Apple-style continuous corners (squircles). Browsers with corner-shape get
+   superellipse corners and slightly larger radii; others keep round corners. */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-md: 0.55rem;
+    --radius-lg: 0.8rem;
+    --radius-xl: 1.05rem;
+    --radius-2xl: 1.45rem;
+    --radius-3xl: 2rem;
+  }
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+  }
+  .rounded-full,
+  .pulse-dot,
+  input[type="range"],
+  input[type="radio"] {
+    corner-shape: round;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 0%, rgb(127 127 160 / 0.16) 50%, var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 0.6rem;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.checker {
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e6e6ee 25%, transparent 25%), linear-gradient(-45deg, #e6e6ee 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e6e6ee 75%), linear-gradient(-45deg, transparent 75%, #e6e6ee 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.dark .checker {
+  background-color: #1b1930;
+  background-image: linear-gradient(45deg, #24213d 25%, transparent 25%), linear-gradient(-45deg, #24213d 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #24213d 75%), linear-gradient(-45deg, transparent 75%, #24213d 75%);
+}
+
+.pulse-dot {
+  box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgb(34 197 94 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--color-brand-500);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgb(79 138 91 / 0.28);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .backdrop,
+  .no-print {
+    display: none !important;
+  }
+}
+
+.theme-anim,
+.theme-anim * {
+  transition: background-color 0.25s var(--ease-out-soft), border-color 0.25s var(--ease-out-soft), color 0.2s;
+}
