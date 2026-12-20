@@ -40,6 +40,8 @@ function getWorker() {
 }
 
 function friendly(msg: string) {
+  if (/webgpu|GPUBuffer|Device is lost|mapAsync|OrtRun/i.test(msg))
+    return "Your device ran out of memory for this AI model. Close other tabs or apps and try again.";
   if (/fetch|network|Failed to load|404|ERR_/i.test(msg))
     return "Couldn't download the AI model. Connect to the internet once so it can be saved for offline use, then try again.";
   if (/memory|OOM|allocation/i.test(msg)) return "Your device ran out of memory. Try a smaller file.";

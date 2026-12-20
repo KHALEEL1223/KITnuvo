@@ -41,7 +41,12 @@ type AnyPipe = (...args: unknown[]) => Promise<unknown>;
 
 const cache = new Map<string, Promise<AnyPipe>>();
 // Only use WebGPU when a real adapter exists: a failed WebGPU start would also block the WASM fallback.
+// Phone GPUs often run out of memory on bigger models ("Device is lost"), so phones use the CPU.
+const isPhone = /Android|iPhone|iPad|Mobi/i.test(self.navigator.userAgent);
+let gpuBroken = false;
+const GPU_ERR = /webgpu|GPUBuffer|Device is lost|device lost|mapAsync|OrtRun|out of memory/i;
 const gpuReady: Promise<boolean> = (async () => {
+  if (isPhone) return false;
   try {
     const gpu = (navigator as unknown as { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
     return !!(gpu && (await gpu.requestAdapter()));
@@ -64,7 +69,7 @@ function load(task: string, model: string, id: number, opts: Record<string, unkn
       } as never) as unknown as Promise<AnyPipe>;
     const { gpu, ...rest } = opts;
     opts = rest;
-    const p = gpuReady.then((ok) => (ok && gpu !== false ? make("webgpu") : make("wasm"))).catch((e) => {
+    const p = gpuReady.then((ok) => (ok && gpu !== false && !gpuBroken ? make("webgpu") : make("wasm"))).catch((e) => {
       cache.delete(key);
       throw e;
     });
@@ -188,7 +193,17 @@ const handlers: Record<string, (id: number, p: Record<string, unknown>) => Promi
 self.onmessage = async (e: MessageEvent<Msg>) => {
   const { id, task, payload } = e.data;
   try {
-    const result = (await handlers[task](id, payload)) as Record<string, unknown>;
+    let result: Record<string, unknown>;
+    try {
+      result = (await handlers[task](id, payload)) as Record<string, unknown>;
+    } catch (err) {
+      // GPU crashed or ran out of memory: switch to the CPU (WebAssembly) and try once more.
+      if (gpuBroken || !GPU_ERR.test(err instanceof Error ? err.message : String(err))) throw err;
+      gpuBroken = true;
+      cache.clear();
+      post(id, "progress", { progress: 0.5, status: "Graphics chip ran out of memory, switching to the CPU…" });
+      result = (await handlers[task](id, payload)) as Record<string, unknown>;
+    }
     const transfer = result && (result as { data?: Uint8ClampedArray }).data ? [(result as { data: Uint8ClampedArray }).data.buffer] : [];
     post(id, "result", { result }, transfer);
   } catch (err) {
