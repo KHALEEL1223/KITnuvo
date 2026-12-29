@@ -164,7 +164,7 @@ function Hero() {
           you need.
           <br />
           <span className="relative inline-block font-serif text-[1.1em] font-normal italic tracking-[-0.01em]">
-            <span className="text-gradient pr-2">Zero uploads.</span>
+            <span className="text-gradient box-decoration-clone py-[0.18em] pr-[0.28em] pl-[0.06em] -ml-[0.06em]">Zero uploads.</span>
             <svg viewBox="0 0 300 14" className="absolute -bottom-1 left-0 h-3 w-[92%]" aria-hidden preserveAspectRatio="none">
               <path d="M2 10 C 70 2, 150 2, 298 8" fill="none" stroke="var(--color-lime-spark)" strokeWidth="5" strokeLinecap="round" />
             </svg>
