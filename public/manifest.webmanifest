@@ -1,20 +1,206 @@
 {
   "name": "Kitnuvo",
   "short_name": "Kitnuvo",
-  "description": "Every tool. Zero uploads. Offline AI, PDF, image, student and developer tools.",
+  "description": "PDF, photo, video, study and everyday tools that work on your device, offline.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08070f",
-  "theme_color": "#4f8a5b",
+  "background_color": "#f5eedf",
+  "theme_color": "#f5eedf",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ],
   "shortcuts": [
-    { "name": "Handwritten notes to text", "url": "/tool?id=handwriting-ocr" },
-    { "name": "CGPA calculator", "url": "/tool?id=cgpa-calculator" },
-    { "name": "Compress PDF to size", "url": "/tool?id=compress-pdf" }
+    {
+      "name": "Open a photo or file",
+      "url": "/open",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Study Room",
+      "url": "/tool?id=study-room",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "PDF Editor",
+      "url": "/tool?id=pdf-studio",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Compress PDF to size",
+      "url": "/tool?id=compress-pdf",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "orientation": "any",
+  "categories": [
+    "productivity",
+    "utilities",
+    "education"
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-new"
+  },
+  "share_target": {
+    "action": "/open",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "image/*",
+            "video/*",
+            "audio/*",
+            "application/pdf",
+            "text/*",
+            "application/json",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            ".pdf",
+            ".docx",
+            ".xlsx",
+            ".csv",
+            ".txt",
+            ".md",
+            ".json",
+            ".apkg",
+            ".kitboard"
+          ]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "/open",
+      "accept": {
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/webp": [
+          ".webp"
+        ],
+        "image/gif": [
+          ".gif"
+        ],
+        "image/heic": [
+          ".heic"
+        ],
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "application/pdf": [
+          ".pdf"
+        ],
+        "text/csv": [
+          ".csv"
+        ],
+        "text/plain": [
+          ".txt"
+        ],
+        "text/markdown": [
+          ".md"
+        ],
+        "application/json": [
+          ".json"
+        ],
+        "audio/mpeg": [
+          ".mp3"
+        ],
+        "audio/wav": [
+          ".wav"
+        ],
+        "video/mp4": [
+          ".mp4"
+        ],
+        "video/webm": [
+          ".webm"
+        ],
+        "video/quicktime": [
+          ".mov"
+        ],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+          ".docx"
+        ],
+        "application/x-kitnuvo-board": [
+          ".kitboard"
+        ],
+        "application/x-anki-package": [
+          ".apkg"
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/shot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Every tool in one place"
+    },
+    {
+      "src": "/shot-phone.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kitnuvo on a phone"
+    }
   ]
 }

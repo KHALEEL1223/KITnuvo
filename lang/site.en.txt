@@ -1,0 +1,817 @@
+0|History
+1|What you ran
+2|Only names and sizes are kept, on this device. File contents are never stored.
+3|History cleared
+4|Undo
+5|Clear
+6|Keep history
+7|Turn off for a fully private session
+8|Nothing yet. Run any tool and it shows up here.
+9|{} ms
+10|Kitnuvo · Every tool. Zero uploads.
+11|An offline-first universe of AI, PDF, image, student, developer and finance tools that run entirely in your browser.
+12|Kitnuvo
+13|Open a file
+14|Shared text
+15|That file couldn't be opened.
+16|There isn't enough free space on this device for that file.
+17|There's no picture or text copied.
+18|Your browser didn't allow pasting here. Choose the file instead.
+19|What would you like to do with it?
+20|Open a photo or file
+21|It's on this device only. Pick a tool to open it there.
+22|Choose it here and Kitnuvo shows the tools that fit.
+23|{} files
+24|Kept on your shelf
+25|Keep on the shelf
+26|Search tools for this
+27|Search {} tools that can open this
+28|Nothing matches that. Try another word.
+29|No tool here can open this kind of file yet. You can still keep it on your shelf.
+30|Choose photos or files
+31|Paste
+32|In Photos you can also press Share, then Copy, and paste it here.
+33|With Kitnuvo installed, it also appears when you press Share in Photos, Files or WhatsApp.
+34|With Kitnuvo installed, it also appears under Open with when you right-click a file.
+35|Ask: “{}”
+36|Ask Kitnuvo
+37|Plan it
+38|Smart Drop
+39|Choose a file
+40|Drop any file and get the right tools for it.
+41|no sign-up,
+42|no servers!
+43|Every tool
+44|you need.
+45|Zero uploads.
+46|Edit photos, sign PDFs, make voice-overs, crunch data. It all runs
+47|inside your browser
+48|, even offline.
+49|Browse
+50|Just ask
+51|{} tools
+52|Say it in
+53|plain English
+54|Describe the job. Kitnuvo picks the tools and lines them up for you.
+55|Snap your class notes. On-device AI reads your handwriting, then you can summarise it or make flashcards.
+56|Natural American, British and Hindi voices. Type a script, pick a speaker, save the audio.
+57|Load a CSV or MySQL dump and ask questions in English.
+58|Crop, retouch, draw and add text with full undo.
+59|Change the words in a PDF, fill in forms, sign it and hide private parts.
+60|Things other tool sites
+61|can&apos;t
+62|Open
+63|Everything for one job,
+64|and more
+65|Automations
+66|, in one click.
+67|Open builder
+68|All
+69|tools →
+70|Browse the
+71|Not sure where to look?
+72|See all
+73|Your files stay
+74|Every tool runs on your device. A live privacy meter counts every byte the page sends, and it stays at zero.
+75|No
+76|Yes
+77|Your favourites
+78|Recently used
+79|Kit
+80|made with care by Khaleel
+81|Press
+82|for shortcuts ·
+83|Ctrl K
+84|to search · everything runs on your device
+85|Looks
+86|Theme
+87|Icons
+88|Text
+89|Layout
+90|Home page
+91|Motion
+92|Extras
+93|App
+94|Your data
+95|Following your device. Pick one light and one dark theme, and Kitnuvo switches between them.
+96|The colours of the whole site.
+97|When to use dark
+98|Device
+99|Light
+100|Dark
+101|Light themes
+102|Dark themes
+103|Your own background colour
+104|Make your own
+105|Accent colour
+106|Buttons, links and the logo
+107|From theme
+108|Accent {}
+109|Any colour
+110|Any accent colour
+111|Page background
+112|Put Kitnuvo on your home screen or desktop, and open files from your other apps.
+113|Install Kitnuvo
+114|Installed. You're using the app now.
+115|Its own icon and window. Nothing to pay and no account.
+116|Install
+117|Works without internet
+118|Checking…
+119|Ready. Tools that use an AI model need that model downloaded once.
+120|Saving the site for offline use, {}% done
+121|Open files from other apps
+122|iPhones don't let web apps appear in the Share list. Open Kitnuvo and choose the photo or file here, or copy it and paste.
+123|Once installed, press Share in Photos, Files or WhatsApp and choose Kitnuvo.
+124|Once installed, right-click a file, choose Open with, then Kitnuvo.
+125|Protect my saved work
+126|On. This browser won't clear your boards, notes and projects to make room.
+127|Ask this browser not to clear your boards, notes and projects when the device runs low on space.
+128|This browser said no for now. It usually says yes after you install Kitnuvo.
+129|Turn on
+130|{} cleared
+131|All of it lives in this browser. Nothing here is ever sent anywhere.
+132|Keep a history of what I run
+133|Names and sizes only, never the contents
+134|Remember recent files
+135|Puts files you open and results you make on your file shelf. They stay on this device. Security tools are never remembered.
+136|File shelf
+137|Storage is blocked in this browser, so files are kept only until you close the page
+138|{} file{}, {} of {}
+139|Empty
+140|{} runs
+141|Favourites and recent tools
+142|{} favourites, {} recent
+143|Clear favourites
+144|Clear recent
+145|Downloaded AI models
+146|Measuring…
+147|{} kept so AI works offline
+148|None yet. They download the first time you use an AI tool.
+149|Freed {}
+150|Free up space
+151|Move my settings
+152|Save them to a file and load it on another device
+153|Save
+154|Load
+155|Settings file
+156|Settings loaded
+157|That isn't a Kitnuvo settings file
+158|Back to the Notebook look
+159|Settings
+160|Make Kitnuvo yours. Changes show straight away and stay on this device.
+161|Reset the look
+162|Settings sections
+163|Ready-made looks
+164|One tap changes theme, icons, fonts and corners together. Tweak it below.
+165|How all the tool logos are drawn.
+166|Style
+167|Shape
+168|Colours
+169|One colour per section, or all in your accent
+170|By section
+171|My accent
+172|Fonts ship with Kitnuvo, so they work offline too.
+173|Headings
+174|Reading text
+175|Size of everything
+176|Corners, spacing and the side menu.
+177|Corners
+178|Spacing
+179|Compact
+180|Normal
+181|Roomy
+182|Page width
+183|Full uses every bit of a wide screen
+184|Full
+185|Side menu
+186|Left
+187|Right
+188|Toolkits in the menu
+189|Kit Assistant button
+190|Tool sections in the menu
+191|Say what greets you, and hide what you don't need.
+192|Your name
+193|For a greeting on the home page
+194|Open Kitnuvo on
+195|Home
+196|All tools
+197|Assistant
+198|Workspace
+199|My dashboard
+200|Show on the Kitnuvo home page
+201|The opening and everything that moves.
+202|Opening animation
+203|The logo draws itself, then glides into the menu.
+204|Play it now
+205|First-visit tour
+206|Five short tips on the home page.
+207|Show it again
+208|Length
+209|Quick
+210|Off
+211|Play it
+212|Once per visit
+213|Every page load
+214|Movement on the site
+215|Calm turns off floating, sliding and looping
+216|Calm
+217|Small helpers.
+218|Play a sound when a long job finishes
+219|For anything that takes more than a second or two
+220|Tip: press D anywhere to switch between light and dark, or Ctrl K and type a theme&apos;s name.
+221|That tool doesn&apos;t exist (yet).
+222|Browse all tools →
+223|Open in workspace
+224|Use it next to other tools
+225|Favourite
+226|Add to favourites
+227|You might also need
+228|Recommended
+229|Popular
+230|A to Z
+231|Files stay on this device
+232|Start here
+233|Everything in Kitnuvo, in one place.
+234|All {} tools
+235|In this toolkit
+236|Search
+237|Search {} tools here
+238|Clear search
+239|Sort by
+240|Works with
+241|Everything
+242|Nothing here matches “
+243|Clear filters
+244|or press Ctrl K to search everything.
+245|Tip: any of these can be chained in
+246|Preset
+247|Delete workflow
+248|Chain tools together
+249|The output of each step flows into the next. Build your own or start from a preset.
+250|New automation
+251|Automation deleted
+252|Photo to PDF
+253|Shrink pictures, then drag them into one PDF
+254|Study desk
+255|Learn, read, write and calculate
+256|Data desk
+257|Clean a table and chart it
+258|Rename
+259|Open another one
+260|Move left
+261|Move right
+262|Move to {}
+263|Open on its own page
+264|Close
+265|Resize left and right
+266|Resize top and bottom
+267|One tool
+268|Side by side
+269|Four tools
+270|Close all tools
+271|Close all
+272|Workspace cleared
+273|Shelf
+274|Pane {}
+275|Tools
+276|Open tools
+277|Tab name
+278|More for {}
+279|Close {}
+280|Open a tool here
+281|Open a tool
+282|Put your tools side by side
+283|Or drag a tab into this space.
+284|Drag a result from one tool straight into the next. Your layout is saved for next time.
+285|Choose a tool
+286|Drop the tab here
+287|{} moved to place {} of {}
+288|{} is {} wide and {} tall
+289|Drag {}
+290|Drag to move
+291|Title
+292|Move {} back
+293|Move back
+294|Move {} forward
+295|Move forward
+296|Remove {}
+297|Remove
+298|Open {}
+299|{} note
+300|Shift + arrow keys also resize
+301|Make {} narrower
+302|Make {} wider
+303|Make {} shorter
+304|Make {} taller
+305|Drag to resize
+306|Add a widget
+307|on board
+308|Drag to move, pull a corner to resize
+309|Reset
+310|Add widget
+311|Done
+312|Edit
+313|An empty board
+314|Use the starter board
+315|Saved on this device only ·
+316|Back to the Kitnuvo home page
+317|{}% smaller
+318|Slightly smaller
+319|Cancel
+320|Choose
+321|a file
+322|Undo (Ctrl+Z)
+323|Redo
+324|Redo (Ctrl+Y)
+325|Editor tools
+326|{}: none
+327|None
+328|{}: pick any colour
+329|Font
+330|Size
+331|Bold
+332|Italic
+333|Capitals
+334|Align {}
+335|Outline
+336|Colour
+337|Fill
+338|Label behind text
+339|Text outline
+340|Line spacing
+341|Letter spacing
+342|Marker width
+343|Line width
+344|Strength
+345|Round corners
+346|Opacity
+347|Shadow
+348|Copied. Paste it anywhere
+349|Saved, {}
+350|WebP
+351|{} × {} px
+352|Keep under a file size
+353|Maximum size
+354|Quality
+355|JPG can't be see-through, so empty areas turn white.
+356|Save picture
+357|Copy to clipboard
+358|Last save:
+359|recording-{}.webm
+360|Microphone permission was blocked.
+361|Stop ·
+362|Record
+363|words ·
+364|Open text file
+365|Try a sample
+366|Add more files
+367|Replace file
+368|Drop {} here
+369|or click to browse · paste with Ctrl+V · stays on your device
+370|Use camera
+371|Drag to reorder.
+372|{} MB
+373|{} KB
+374|Open Kitnuvo in Safari.
+375|Press the Share button, the square with an arrow.
+376|Choose “Add to Home Screen”, then Add.
+377|Open Kitnuvo in Chrome.
+378|Press the three dots at the top.
+379|Choose “Install app” or “Add to Home screen”.
+380|Open the File menu in Safari.
+381|Choose “Add to Dock”.
+382|Firefox on a computer can't install sites as apps.
+383|Open Kitnuvo in Chrome or Edge to install it. Everything still works in this tab, offline too.
+384|Look for the small install icon at the right end of the address bar.
+385|Or open the browser menu. In Chrome it's under “Cast, save and share”, and in Edge under “Apps”.
+386|Choose “Install Kitnuvo”.
+387|Already installed
+388|You're using the installed app now.
+389|It opens full screen and works offline. iPhones don't let web apps appear in the Share list, so open Kitnuvo and pick the photo or file there.
+390|Your files stay on this device either way.
+391|It gets its own window, works offline, and can open files from your other apps.
+392|Got it
+393|Share {} with another app
+394|Share
+395|Send {} to another tool
+396|Send to…
+397|Keep {} on the shelf
+398|Keep on the file shelf
+399|After
+400|Before
+401|Compare slider
+402|Drag this into another tool or onto the shelf
+403|Download
+404|Flip card
+405|← Prev
+406|· tap card to flip
+407|Next →
+408|this text
+409|Save .
+410|Visual view
+411|Plain text
+412|Drag them all into another tool or onto the shelf
+413|files ·
+414|Download all (.zip)
+415|all files
+416|Search every tool, or type what you want to do…
+417|Esc
+418|No tools match. Try “compress”, “cgpa” or “passport”.
+419|Ask the Kit Assistant: “
+420|Kit Assistant
+421|Toggle dark mode
+422|Type a sentence to plan the steps
+423|Total
+424|Chart
+425|Privacy meter
+426|Your files never leave this device
+427|sent out
+428|AI models in
+429|Kitnuvo watches every request this page makes and counts the bytes it sends. Processing happens in your browser, so this stays at
+430|. The only thing that ever arrives is an AI model, the first time you use it. Only the API Tester sends data, because you ask it to.
+431|Asha
+432|Chennai
+433|Rahul
+434|Pune
+435|Meera
+436|Kochi
+437|Dev
+438|Delhi
+439|&quot;kit&quot;
+440|&quot;Kitnuvo&quot;
+441|&quot;offline&quot;
+442|&quot;tools&quot;
+443|top students by CGPA?
+444|SELECT
+445|name, cgpa
+446|ORDER BY
+447|8.4 MB
+448|196 KB
+449|any size you type
+450|kit =
+451|runs as you type
+452|asha@kit.in
+453|dev@mail.com
+454|Make my notes simpler
+455|Sure! Plants turn light
+456|into food.
+457|Photosynthesis
+458|needs light ✓
+459|needs light
+460|Heart
+461|American · warm
+462|Welcome to the show!
+463|Glad to be here.
+464|Chapter 3 of 12
+465|The rain had
+466|by the time they reached the old library.
+467|# Trip plan
+468|- **Day 1** beach
+469|- Day 2 fort
+470|Trip plan
+471|Day 1
+472|Day 2 fort
+473|−b ± √(b² − 4ac)
+474|− the quick fox
+475|+ the quick brown fox
+476|&nbsp; jumps over
+477|Aa
+478|Bg
+479|Instrument Serif + Bricolage
+480|PDF 1.7
+481|IMG_2041 → goa-01.jpg
+482|IMG_2042 → goa-02.jpg
+483|IMG_2043 → goa-03.jpg
+484|5 km
+485|3.11 mi
+486|Invoice
+487|Design
+488|Hosting
+489|Weekend escape
+490|k7#Rm!2vQz
+491|Strong · centuries to crack
+492|REC 00:12
+493|and that&apos;s how it works.
+494|What is osmosis?
+495|File name
+496|File
+497|Use in…
+498|Unpin {}
+499|Pin {}
+500|Unpin
+501|Pin: never removed automatically
+502|Rename {}
+503|Download {}
+504|Add
+505|Close file shelf
+506|Add files to the shelf
+507|This browser is blocking storage, so the shelf empties when you close or reload the page.
+508|Your shelf is empty
+509|Drag files or results here, or press the shelf button on any result. Then use them in any tool.
+510|Adds files you open and results you make
+511|Shelf space used
+512|Change limit
+513|Clear all
+514|These files stay on this device. When space runs out, the oldest unpinned files go first.
+515|Open file shelf, {} files
+516|File shelf (F)
+517|{} top {} tools
+518|Hide
+519|Show
+520|tools live · 100% offline
+521|Search or ask…
+522|Toolkits
+523|Open file
+524|Ctrl K or /
+525|Search tools, or type a sentence to plan the steps
+526|Ctrl ↵
+527|Run the current tool
+528|Cancel a running tool / close
+529|Dark / light mode
+530|Open or close the Kit Assistant
+531|Open or close the file shelf
+532|G then H / P / W / T / S
+533|Go to Home / Workspace / Automations / All tools / Settings
+534|Ctrl V
+535|Paste an image or text into a tool
+536|Space
+537|Shuffle colours (Palette Generator)
+538|This help
+539|Keyboard shortcuts
+540|Open menu
+541|Close menu
+542|Drop any file. Kitnuvo figures out what it is and what you can do.
+543|Detected
+544|Ready automations
+545|Best tools for this file
+546|No tool for this file type yet. It&apos;s on the roadmap.
+547|Canvas
+548|Type here
+549|Turn
+550|Duplicate
+551|Bring to front
+552|Send to back
+553|Delete
+554|★ Star
+555|India
+556|New
+557|Remove from favourites
+558|Open {} in the workspace
+559|Search tools
+560|No tools match that search.
+561|No tool opens this type of file yet.
+562|pasted-{}.png
+563|Pasted {} file{}
+564|{}: done
+565|Cancelled
+566|Saved as an automation
+567|Couldn't make a sample here
+568|Save as automation
+569|No file handy?
+570|Making one…
+571|Try with a sample
+572|Working…
+573|Example result
+574|Edit this example
+575|Choose your settings, then press
+576|Refresh
+577|Generate
+578|. The result appears here.
+579|Continue with this result
+580|No settings needed.
+581|Run
+582|Type or paste text to start.
+583|Add a file to start.
+584|On-device AI:
+585|). Downloads once on first use, then works offline. Your files never leave this device.
+586|Tip:
+587|chain this with other tools in
+588|, or press
+589|Ctrl
+590|and just type what you want.
+591|Find any tool
+592|Or start with a file
+593|Let Kit do the work
+594|Keep files close
+595|Make it yours
+596|Close the tour
+597|Step {} of {}
+598|Skip
+599|Next
+600|{} downloaded
+601|Open tab
+602|Keep for later
+603|Text result
+604|Copied to clipboard
+605|Add your name
+606|Ask the Kit Assistant
+607|What do you want done?
+608|Add files
+609|Ask
+610|Drop any file
+611|You get the right tools for it
+612|Pin a tool
+613|It goes on your dashboard
+614|Tools you open show up here.
+615|Keep a result on the shelf and it waits for you here.
+616|Use {} in a tool
+617|Note
+618|Write something down…
+619|New to-do
+620|Add something to do
+621|Delete {}
+622|Nothing to do. Enjoy it.
+623|Clear done
+624|Pause
+625|Start
+626|Reset the timer
+627|{} minutes
+628|Minutes
+629|Sum
+630|Delete last
+631|Here
+632|Dubai
+633|Riyadh
+634|London
+635|Paris
+636|New York
+637|Chicago
+638|Los Angeles
+639|Toronto
+640|Singapore
+641|Kuala Lumpur
+642|Tokyo
+643|Sydney
+644|Previous month
+645|Next month
+646|What for
+647|Exams, a trip…
+648|Date
+649|Today
+650|day{} {}
+651|Workflow finished
+652|Automation saved
+653|Name this workflow (optional)
+654|Step settings
+655|Remove step
+656|+ Add a next step…
+657|+ Choose the first tool…
+658|Save workflow
+659|Input for step 1 ·
+660|Running…
+661|Run {} step{}
+662|Final result
+663|Pick a first tool on the left. Each next step only lists tools that can take the previous result.
+664|Exposure
+665|Contrast
+666|Highlights
+667|Shadows
+668|Fade
+669|Warmth
+670|Tint
+671|Vibrance
+672|Saturation
+673|Hue
+674|Sharpen
+675|Blur
+676|Grain
+677|Vignette
+678|Original
+679|Fresh
+680|Golden
+681|Monsoon
+682|Cinema
+683|Film
+684|Pop
+685|Soft
+686|Mono
+687|Noir
+688|Silver
+689|Sepia
+690|Dusk
+691|Leaf
+692|Faded
+693|Photo adjustments need WebGL, which is switched off in this browser.
+694|Shader:
+695|Encode failed
+696|Greeting
+697|Your name, the date and the time
+698|Drop a file and say what to do
+699|Any file in, the right tools out
+700|Pinned tools
+701|The tools you use most
+702|Toolkit
+703|A whole set of tools for one job
+704|Go back to what you had open
+705|Your latest files, ready to use
+706|Write something down
+707|To-do list
+708|Tick things off
+709|Timer
+710|Count down, with a soft bell
+711|Calculator
+712|Quick sums
+713|Clock
+714|The time here or in another city
+715|Calendar
+716|This month at a glance
+717|Days until
+718|Count down to an exam or a trip
+719|Run a saved chain of tools
+720|{} is done
+721|Your timer
+722|Check the sum
+723|Can't divide by zero
+724|On-device models for writing, vision and understanding
+725|Voice
+726|Natural voices, podcasts, audiobooks and voice-overs
+727|Images
+728|Compress, resize, convert and edit photos
+729|Merge, split, convert and secure PDFs
+730|Data
+731|CSV, JSON, Excel and tables
+732|Developer
+733|Formatters, encoders and decoders
+734|Count, clean, convert and compare text
+735|Colours, palettes and gradients
+736|Files
+737|Zip, unzip, checksum and rename
+738|Utilities
+739|QR codes, IDs, converters and timers
+740|Business
+741|Calculators, invoices and finance
+742|Social
+743|Post sizes, hashtags and captions
+744|Security
+745|Passwords, hashes, encryption, privacy
+746|Media
+747|Inspect and convert any media file
+748|Video
+749|Frames, GIFs, trims and conversions
+750|Audio
+751|Trim, convert and clean audio
+752|Student
+753|Study helpers: flashcards, notes, citations
+754|Text file
+755|Paint over the thing you want to remove first.
+756|Removing it
+757|JavaScript / TypeScript
+758|Python
+759|Java
+760|Shell
+761|Markdown
+762|Top
+763|Bottom
+764|Unexpected end
+765|No JSON found
+766|mathBlock
+767|mathInline
+768|Subtitles
+769|Link
+770|Geist
+771|Fredoka
+772|Instrument Serif
+773|Caveat
+774|Audiowide
+775|Georgia
+776|Impact
+777|Arial
+778|Courier
+779|Times
+780|Hindi / Tamil
+781|{} is interactive and can't run inside an automation.
+782|{} of {}{}
+783|Unknown tool {}
+784|Name
+785|Password
+786|Pay to
+787|UPI ID
+788|Amount
+789|Number
+790|To
+791|Message
+792|Location
+793|Site
+794|Page
+795|Sharing didn't open. Download it and share it from there.
+796|Storage failed
+797|Made room on the shelf: {} removed
+798|{} was
+799|{} older files were
+800|{} is on your shelf
+801|1 file
+802|{} files are on your shelf
+803|Open shelf
+804|That change couldn't be saved.
+805|{} removed
+806|{} files removed from the shelf
+807|There isn't enough space to bring that back.
+808|That couldn't be removed. Please try again.
+809|.txt,.md,text/plain
+810|{} can't open {}.
+811|{} skipped: {} can't open that type.
+812|Speed
+813|Save as
+814|WAV (studio quality)
+815|Type some words for the voice to say.
+816|The workspace holds {} tools at once. Close one first.

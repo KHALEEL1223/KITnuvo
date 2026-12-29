@@ -1,0 +1,1549 @@
+0|Type or paste text…
+1|PDF
+2|Images
+3|Type or paste here…
+4|Save as
+5|Quality
+6|wav
+7|mp3
+8|Videos
+9|ogg
+10|Any files
+11|Speed
+12|Audio files
+13|How many
+14|Length
+15|Paste CSV (or drop a .csv file)…
+16|Size
+17|Colour
+18|Heart · American woman, warm and lively
+19|Bella · American woman, bright, energetic
+20|Nicole · American woman, soft whisper
+21|Sarah · American woman, calm and clear
+22|Aoede · American woman, smooth
+23|Kore · American woman, confident
+24|Nova · American woman, friendly
+25|Sky · American woman, young
+26|Alloy · American woman, neutral
+27|Jessica · American woman, upbeat
+28|River · American woman, relaxed
+29|Michael · American man, steady narrator
+30|Fenrir · American man, bold
+31|Puck · American man, playful
+32|Echo · American man, clear
+33|Eric · American man, businesslike
+34|Liam · American man, young
+35|Onyx · American man, deep
+36|Adam · American man, low and plain
+37|Santa · American man, jolly
+38|Emma · British woman, polished
+39|Isabella · British woman, gentle
+40|Alice · British woman, crisp
+41|Lily · British woman, light
+42|George · British man, classic
+43|Fable · British man, storyteller
+44|Lewis · British man, deep
+45|Daniel · British man, newsreader
+46|Style
+47|Mode
+48|Strength
+49|MP3
+50|WAV (studio quality)
+51|Fit
+52|Width
+53|Height
+54|Video
+55|Voice
+56|Image
+57|One per line…
+58|Audio
+59|Pages
+60|Letter
+61|Convert to
+62|Type
+63|Fill (crop edges)
+64|Fit with blurred background
+65|Encode
+66|Decode
+67|Find
+68|Background
+69|Black
+70|Compress by
+71|Under a size
+72|Between two sizes
+73|Percent smaller
+74|Maximum size
+75|At least
+76|At most
+77|Make it smaller by
+78|Format
+79|Blur
+80|Years
+81|GIFs
+82|Photos
+83|White
+84|Medium
+85|Page size
+86|Margin
+87|Position
+88|Bottom right
+89|None
+90|Start
+91|Text colour
+92|Weight
+93|Volume
+94|Shape
+95|JPG images
+96|PNG images
+97|Paper
+98|Paste SRT or VTT subtitles, or drop the file…
+99|Number
+100|Method
+101|funny
+102|Fit to image
+103|JPG
+104|Top right
+105|Direction
+106|Password
+107|Keep
+108|Bottom left
+109|Start at
+110|Digits
+111|Rows
+112|Amount
+113|Columns
+114|MP4 videos
+115|MP3 files
+116|Pause between sentences
+117|Classic
+118|Language
+119|Hindi
+120|Tone
+121|friendly
+122|formal
+123|casual
+124|confident
+125|polite
+126|persuasive
+127|PNG
+128|Flip
+129|Horizontal (mirror)
+130|Vertical
+131|Action
+132|Words
+133|Ratio
+134|Centre
+135|Opacity
+136|Title
+137|Data
+138|Value
+139|Pattern
+140|Separator
+141|Prefix
+142|Times
+143|Rate
+144|Interest rate
+145|Current age
+146|Inflation
+147|To
+148|Distance
+149|Sex
+150|Male
+151|Female
+152|square
+153|WebP images
+154|Gap
+155|Text size
+156|Fill
+157|Resolution
+158|72 dpi (screen)
+159|150 dpi
+160|300 dpi (print)
+161|flac
+162|Light
+163|Strong
+164|A song
+165|Do
+166|Cost
+167|Bar width
+168|Bar height
+169|Show the number
+170|Audio or video
+171|English
+172|Urdu
+173|Tamil
+174|Spanish
+175|Level
+176|Platform
+177|Role
+178|Question
+179|Grayscale
+180|PDFs
+181|Font size
+182|90° right
+183|90° left
+184|Bottom centre
+185|Percentage
+186|Pixels
+187|Rotate
+188|Paste JSON…
+189|End
+190|Replace with
+191|Table name
+192|Angle
+193|Black & white
+194|Sepia
+195|Brightness
+196|Text
+197|City
+198|Android
+199|users
+200|products
+201|orders
+202|students
+203|Column
+204|Paste a JSON array…
+205|Excel (.xlsx)
+206|Principal
+207|Time
+208|Yearly deposit
+209|Expected return
+210|Period
+211|People
+212|Tax rate
+213|Months
+214|Days
+215|From
+216|circle
+217|triangle
+218|GIF images
+219|BMP images
+220|AVIF images
+221|SVG images
+222|Output width
+223|Shadow colour
+224|Radius
+225|A colour
+226|Name
+227|Letters or emoji
+228|Page numbers
+229|Sideways
+230|Left
+231|Right
+232|Repeat
+233|FPS
+234|Frame rate
+235|Look
+236|Contrast
+237|Saturation
+238|Top left
+239|Each part
+240|WAV files
+241|M4A files
+242|FLAC files
+243|Space
+244|Target
+245|Phone
+246|black
+247|white
+248|Max length
+249|Algorithm
+250|Hex
+251|HEIC photos
+252|Show
+253|Blue
+254|Green
+255|Font
+256|Clean
+257|Middle
+258|Place
+259|Printing
+260|Allowed
+261|Not allowed
+262|Allow copying text
+263|Allow editing
+264|Current password
+265|Ad spend
+266|Clicks
+267|Round dots
+268|Square dots, soft corners
+269|Split at
+270|Ignore capitals
+271|^ and $ match each line
+272|Remove repeats
+273|Photos of handwritten notes
+274|Engine
+275|AI handwriting model (best)
+276|Classic OCR (fast, neat writing)
+277|Clean up photo (shadows, lined paper)
+278|Images with text
+279|Clean up photo first
+280|Helps with photos of paper; skip for screenshots.
+281|New background
+282|Transparent
+283|Soft blue (ID photo)
+284|Portrait mode (people only, faster)
+285|Paste an article, chapter or your notes…
+286|Quick key points (instant)
+287|AI rewrite (deeper, ≈ 300 MB once)
+288|Short
+289|Long
+290|Detect automatically
+291|Arabic
+292|French
+293|Add timestamps
+294|Max input size
+295|384 px (fast)
+296|512 px
+297|768 px (slow)
+298|standard
+299|fluent
+300|simpler
+301|shorter
+302|more formal
+303|creative
+304|To (name/role)
+305|a 5-year-old
+306|a 10-year-old
+307|a first-year college student
+308|Main points
+309|Instagram
+310|LinkedIn
+311|X (Twitter)
+312|Facebook
+313|YouTube description
+314|Company
+315|Genre
+316|adventure
+317|mystery
+318|sci-fi
+319|fantasy
+320|moral (kids)
+321|Questions
+322|Languages
+323|English → Hindi
+324|Hindi → English
+325|English → French
+326|French → English
+327|English → German
+328|German → English
+329|English → Spanish
+330|Spanish → English
+331|English → Arabic
+332|English → Chinese
+333|English → Russian
+334|English → Japanese
+335|Any language → English
+336|Categories
+337|Search for
+338|Results
+339|Min confidence
+340|Kitnuvo green
+341|Labels
+342|Video or audio
+343|Detect
+344|WebVTT instead of SRT
+345|Lecture audio or video
+346|Two or more PDFs
+347|One PDF per page
+348|Black & white (smaller)
+349|Allow turning pages into images
+350|Only when that's the one way to reach your size
+351|Sharpness
+352|Normal (72 dpi)
+353|High (144 dpi)
+354|Print (216 dpi)
+355|Paste or type text…
+356|Title (optional)
+357|Rotate by
+358|Page 1
+359|Watermark text (optional)
+360|Photo or signature
+361|Exam / form
+362|NEET UG passport photo (3.5×4.5 cm, 10–200 KB)
+363|NEET UG postcard photo (4×6 in, 50–300 KB)
+364|NEET / JEE signature (10–100 KB)
+365|JEE Main photo (3.5×4.5 cm, 10–200 KB)
+366|UPSC photo (square, 20–300 KB)
+367|UPSC signature (20–300 KB)
+368|SSC photo (3.5×4.5 cm, 20–50 KB)
+369|SSC signature (6×2 cm, 10–20 KB)
+370|IBPS / Bank photo (200×230 px, 20–50 KB)
+371|IBPS / Bank signature (140×60 px, 10–20 KB)
+372|Passport size (3.5×4.5 cm, under 100 KB)
+373|US visa (2×2 in, 600×600 px, under 240 KB)
+374|Fill & crop (centre)
+375|Fit inside, white edges
+376|Name on photo (optional)
+377|Add today's date
+378|SSC and NEET ask for it.
+379|Clean signature (pure white paper, dark ink)
+380|Same as original
+381|WebP (smallest)
+382|PNG (keeps transparency)
+383|Longest side (0 = keep)
+384|Resize by
+385|WebP
+386|AVIF (if your browser supports it)
+387|Instagram post (1080×1080)
+388|Instagram portrait (1080×1350)
+389|Story / Reel / Status (1080×1920)
+390|YouTube thumbnail (1280×720)
+391|YouTube banner (2560×1440)
+392|LinkedIn post (1200×627)
+393|LinkedIn banner (1584×396)
+394|X (Twitter) post (1600×900)
+395|Facebook cover (1640×624)
+396|WhatsApp DP (500×500)
+397|Fill & crop
+398|Fit with blurred backdrop
+399|Fit with white edges
+400|Colours
+401|UPPER CASE
+402|lower case
+403|Title Case
+404|Sentence case
+405|camelCase
+406|PascalCase
+407|snake_case
+408|kebab-case
+409|aLtErNaTiNg
+410|One item per line…
+411|Remove duplicates
+412|Remove blank lines
+413|Trim spaces
+414|Sort
+415|Keep order
+416|By length
+417|Shuffle
+418|Paste CSV or drop a .csv file…
+419|[{"name":"Asha","marks":91}]
+420|Pretty (2 spaces)
+421|Pretty (4 spaces)
+422|Minify
+423|Sort keys A–Z
+424|select * from students where marks > 80 order by marks desc
+425|UPPERCASE keywords
+426|eyJhbGciOi…
+427|Text or Base64…
+428|Text or encoded URL…
+429|Random characters
+430|Passphrase (words)
+431|Include symbols
+432|Text to hash…
+433|Message, or encrypted text to unlock…
+434|Encrypt
+435|Decrypt
+436|ZIP name
+437|ZIP file
+438|https://… or any text
+439|Content
+440|Text or link
+441|Wi-Fi (text = network name)
+442|UPI payment (text = UPI ID)
+443|Wi-Fi password / UPI name
+444|Violet
+445|Teal
+446|Rose
+447|UUID v4
+448|Short ID (10 chars)
+449|Random number 1–100
+450|Paste your caption or describe your post…
+451|Paste your notes or a chapter…
+452|Cards
+453|Media files
+454|Frames
+455|Also make a contact sheet
+456|Mono (half the size)
+457|Fade in & out
+458|Original text === Changed text
+459|Paste text…
+460|Use regex
+461|Match case
+462|Of
+463|Paragraphs
+464|Sentences
+465|My Blog Post Title!
+466|Paste CSV with a header row…
+467|1735000000 or 2026-12-20 18:30
+468|255 or 0xff or 0b1010
+469|<p>Tom & Jerry</p>
+470|# Title  Some **bold** text
+471|Download as a full .html page
+472|Paste CSS…
+473|#4f8a5b, rgb(10 20 30), teal…
+474|Background colour
+475|Colour 1
+476|Colour 2
+477|Colour 3 (optional)
+478|Image size
+479|Top / left
+480|Bottom / right
+481|Filter
+482|Vintage
+483|Vivid
+484|Invert
+485|High-contrast B&W (scans)
+486|Tiled
+487|Square image or logo
+488|Pages to delete
+489|New order
+490|Author
+491|Subject
+492|Keywords (comma separated)
+493|Measure
+494|Area
+495|Temperature
+496|From unit
+497|Date of birth / start
+498|As on / end date
+499|Type a password…
+500|Paste your long post…
+501|Limit per post
+502|Threads / Mastodon (500)
+503|LinkedIn (3000)
+504|Add 1/n numbering
+505|Normalise to −1 dB
+506|Fixed gain
+507|Gain (fixed mode)
+508|Reverse
+509|Files
+510|Value A
+511|Value B
+512|Reverse by
+513|Characters
+514|Lines
+515|Keep paragraph gaps
+516|Straight
+517|Smart (curly)
+518|Suffix
+519|Longest first
+520|New line each
+521|Wrap in quotes
+522|Split on
+523|Spaces
+524|Tabs
+525|Spaces per tab
+526|Ignore common words
+527|Indian (lakh, crore)
+528|Rupees (for cheques)
+529|International (million)
+530|Optional message
+531|Phone (with country code)
+532|https://example.com/page
+533|Source
+534|Campaign
+535|Content (optional)
+536|3 keywords, comma separated
+537|Goal / tagline
+538|Root element
+539|Minify instead
+540|Root name
+541|Path
+542|Escape for JSON / JS
+543|Unescape JSON string
+544|Escape for SQL
+545|Escape for CSV
+546|Escape for regex
+547|Leave empty to use your browser
+548|LF (Linux / Mac)
+549|CRLF (Windows)
+550|Node
+551|Python
+552|Java
+553|Flutter
+554|OS & editor files
+555|Page description (about 150 characters)
+556|Page title
+557|Page URL
+558|Share image URL
+559|Paths to block, one per line (e.g. /admin)
+560|Sitemap URL
+561|Block AI training bots
+562|Change frequency
+563|daily
+564|weekly
+565|monthly
+566|yearly
+567|Include simple styling
+568|Column (name or number)
+569|Descending
+570|Condition
+571|equals
+572|not equal
+573|contains
+574|greater than
+575|less than
+576|Key column (blank = whole row)
+577|Columns, in order
+578|Comma ,
+579|Semicolon ;
+580|Tab (TSV)
+581|Pipe |
+582|Group by column
+583|Calculate
+584|Count rows
+585|Sum
+586|Average
+587|Min
+588|Max
+589|Value column
+590|Flatten
+591|Unflatten
+592|Paste JSON Lines or an array…
+593|Paste SQL…
+594|CSV files
+595|Rows per file
+596|Contacts .vcf
+597|Add country code to 10-digit numbers
+598|Compounded
+599|Yearly
+600|Half-yearly
+601|Quarterly
+602|Monthly
+603|Daily
+604|Monthly basic + DA
+605|Retirement age
+606|Yearly salary hike
+607|EPF rate
+608|Current balance
+609|Monthly contribution
+610|Annuity share
+611|Annuity rate
+612|Basic + DA (yearly)
+613|HRA received (yearly)
+614|Rent paid (yearly)
+615|Metro (Delhi, Mumbai, Kolkata, Chennai)
+616|Non-metro
+617|Last monthly basic + DA
+618|Years of service
+619|Retire at
+620|Plan till age
+621|Monthly expenses today
+622|Return before retirement
+623|Return after retirement
+624|Amount today
+625|Start value
+626|End value
+627|Amount invested
+628|Amount returned
+629|Fixed costs (monthly)
+630|Price per unit
+631|Variable cost per unit
+632|MRP
+633|Discount
+634|Extra discount
+635|Bill amount
+636|Tip
+637|Tax / service charge
+638|Amount is
+639|Before tax
+640|Including tax
+641|Asset cost
+642|Salvage value
+643|Useful life
+644|Straight line (SLM)
+645|Written down value (WDV)
+646|Per
+647|hour
+648|day
+649|week
+650|month
+651|year
+652|Hours per day
+653|Days per week
+654|Target yearly income
+655|Yearly expenses
+656|Working weeks / year
+657|Billable hours / week
+658|Girl's age now
+659|Corpus
+660|Monthly withdrawal
+661|Outstanding loan
+662|Remaining tenure
+663|Prepayment now
+664|Home price
+665|Down payment
+666|Loan rate
+667|Monthly rent
+668|Home price growth
+669|Investment return
+670|Shares bought (1st)
+671|Price (1st)
+672|Shares bought (2nd)
+673|Price (2nd)
+674|Current price
+675|Buy value
+676|Sell value
+677|Held for
+678|Monthly take-home
+679|Needs
+680|Wants
+681|Savings
+682|Goal amount
+683|Already saved
+684|Return
+685|24K price per gram
+686|Purity
+687|Making charges
+688|Outstanding
+689|Monthly interest
+690|Minimum payment
+691|Value (cm)
+692|Value (in)
+693|Value (kg)
+694|Value (lb)
+695|Value (km)
+696|Value (mi)
+697|Value (ft)
+698|Value (m)
+699|Value (°C)
+700|Value (°F)
+701|Value (acre)
+702|Value (cent)
+703|Value (sq ft)
+704|Value (m²)
+705|Value (ha)
+706|Value (gaj)
+707|Value (L)
+708|Value (gal)
+709|Value (ml)
+710|Value (g)
+711|Value (MB)
+712|Value (GB)
+713|Value (km/h)
+714|Value (mph)
+715|Feet
+716|Inches
+717|or CM (overrides)
+718|Date & time, e.g. 2026-12-25 18:30
+719|Time is in
+720|Asia/Kolkata
+721|UTC
+722|Europe/London
+723|Europe/Berlin
+724|America/New_York
+725|America/Chicago
+726|America/Los_Angeles
+727|Asia/Dubai
+728|Asia/Singapore
+729|Asia/Tokyo
+730|Australia/Sydney
+731|Asia/Riyadh
+732|Asia/Dhaka
+733|Asia/Karachi
+734|Africa/Lagos
+735|America/Toronto
+736|Start date (YYYY-MM-DD or today)
+737|Operation
+738|Add
+739|Subtract
+740|Start date End date
+741|Saturday is a holiday
+742|YYYY-MM-DD or today
+743|Target date, YYYY-MM-DD
+744|Repeats
+745|No repeats
+746|Allow repeats
+747|Dice
+748|Sides
+749|Flips
+750|One name per line
+751|Number of teams
+752|Mileage
+753|Fuel price
+754|Speed (0 = solve)
+755|Distance (0 = solve)
+756|Time (0 = solve)
+757|Pack A price
+758|Pack A size
+759|Pack B price
+760|Pack B size
+761|Durations (h:mm), one per line — or two clock times like 09:15 - 17:40
+762|India / UK size
+763|For
+764|Men
+765|Women
+766|Age
+767|Activity
+768|Sitting most of the day
+769|Light exercise
+770|Exercise 3–5 days
+771|Hard exercise daily
+772|Exercise
+773|Climate
+774|Hot / humid
+775|Mild
+776|Neck
+777|Waist
+778|Hip (women)
+779|e.g. 5! / (2*3) + log(1000)
+780|Angles in
+781|Degrees
+782|Radians
+783|Marks scored
+784|Total marks
+785|Current score
+786|Final exam weight
+787|Target overall
+788|value, weight (one per line)
+789|Grade, credits (one per line)
+790|One equation per line
+791|Rows on lines; put === between A and B for A×B
+792|Numbers, separated by commas
+793|A whole number
+794|n (total)
+795|r (chosen)
+796|Repeat A this many times
+797|Measured value
+798|True value
+799|A number
+800|Round to (sig figs)
+801|Side a
+802|Side b
+803|Side c
+804|rectangle
+805|trapezium
+806|parallelogram
+807|ellipse
+808|rhombus
+809|a (radius / length / side / base)
+810|b (width / height / 2nd side)
+811|c (height, trapezium)
+812|Solid
+813|cube
+814|cuboid
+815|sphere
+816|hemisphere
+817|cylinder
+818|cone
+819|pyramid
+820|a (side / radius / length)
+821|b (height / width)
+822|c (height, cuboid)
+823|First term a
+824|Common difference d / ratio r
+825|Mean
+826|Std deviation
+827|Voltage V (0 = solve)
+828|Current I (0 = solve)
+829|Resistance R (0 = solve)
+830|Initial velocity u
+831|Acceleration a
+832|Time t
+833|Symbols, names or numbers
+834|Chemical formula
+835|Pure black & white
+836|Threshold (B&W)
+837|Corner style
+838|Squircle (Apple style)
+839|Round
+840|Corner size
+841|Thickness
+842|Padding
+843|Blurred photo
+844|Block size
+845|Levels
+846|Highlight colour
+847|Colour to remove
+848|Tolerance
+849|Tile size
+850|Rounded tiles
+851|Side by side
+852|Stacked
+853|Top text
+854|Bottom text
+855|top
+856|center
+857|bottom
+858|Background band
+859|Width (characters)
+860|Invert (for dark backgrounds)
+861|Two images
+862|JPG or PNG
+863|DPI
+864|data:image/png;base64,… or raw base64
+865|Offset Y
+866|Spread
+867|Layered (smoother)
+868|Smoothness (n)
+869|Transparency
+870|Tint
+871|Base colour
+872|Intensity
+873|Raised
+874|Pressed
+875|Hex, rgb() or hsl()
+876|any
+877|pastel
+878|vivid
+879|earthy
+880|dark
+881|One or more hex codes
+882|rgb(…) or three numbers per line
+883|Two colours
+884|Steps
+885|Your brand colour
+886|Screenshot or image
+887|Protanopia (no red)
+888|Deuteranopia (no green, most common)
+889|Tritanopia (no blue)
+890|Achromatopsia (no colour)
+891|Min font
+892|Max font
+893|Min viewport
+894|Max viewport
+895|Base size
+896|Major second 1.125
+897|Minor third 1.2
+898|Major third 1.25
+899|Perfect fourth 1.333
+900|Perfect fifth 1.5
+901|Golden ratio 1.618
+902|1920x1080, or 16:9 1440
+903|Values, e.g. 24 or 1.5rem
+904|Root font size
+905|Paste SVG code (or drop an .svg file)…
+906|Decimal places
+907|Paste SVG code…
+908|Label (blank = size)
+909|dots
+910|grid
+911|stripes
+912|checks
+913|zigzag
+914|Pattern colour
+915|Waves
+916|Layered
+917|Complexity
+918|Randomness
+919|squircle
+920|solid
+921|soft
+922|outline
+923|gradient
+924|Via
+925|Points
+926|up
+927|down
+928|left
+929|right
+930|Column gap
+931|# Title  Some text…
+932|Paste CSV…
+933|Paste HTML…
+934|Odd pages
+935|Even pages
+936|After page (or “every”)
+937|Copies of each
+938|Pages per file
+939|Fronts PDF, then backs PDF
+940|Backs were scanned in reverse
+941|Split
+942|Left | Right
+943|Top / Bottom
+944|Top
+945|Bottom
+946|US Letter
+947|Legal
+948|Pages per sheet
+949|Thin border around pages
+950|Header
+951|Footer
+952|Page X of Y on the right
+953|PDF + signature image (PNG with transparency is best)
+954|QR content
+955|Fillable PDF
+956|Values (Field name: value, one per line; leave empty to list fields)
+957|Flatten after filling
+958|Two PDFs
+959|Words / patterns to hide (comma separated)
+960|Also hide long numbers (10+ digits, e.g. phone/Aadhaar)
+961|WEBM videos
+962|MOV videos
+963|AVI videos
+964|MKV videos
+965|WMV videos
+966|FLV videos
+967|3GP videos
+968|mp4
+969|webm
+970|mov
+971|mkv
+972|avi
+973|Max height
+974|Remove sound
+975|Fast cut (no re-encode, cuts at keyframes)
+976|90° clockwise
+977|90° anticlockwise
+978|Aspect
+979|0.25× (very slow)
+980|0.5× slow-mo
+981|2× fast
+982|Keep audio
+983|Reverse audio too
+984|Use first
+985|128 kbps
+986|192 kbps
+987|320 kbps
+988|1080×1920 (slower)
+989|Speed-up
+990|Fade length
+991|At
+992|jpg
+993|png
+994|Videos (in order)
+995|Keep audio (every clip needs sound)
+996|A video + an audio file
+997|Replace original sound
+998|Mix with original
+999|Music volume
+1000|A video + a logo image
+1001|Logo width
+1002|OGG files
+1003|AAC files
+1004|OPUS files
+1005|WMA files
+1006|WEBM files
+1007|opus
+1008|Bitrate
+1009|Mono (best for voice)
+1010|Fade in
+1011|Fade out
+1012|Silence below
+1013|Pauses longer than
+1014|Boost
+1015|Bass
+1016|Mid
+1017|Treble
+1018|Room
+1019|Hall
+1020|Canyon
+1021|Semitones
+1022|Chipmunk
+1023|Deep
+1024|Robot
+1025|Telephone
+1026|Radio
+1027|Cave
+1028|Alien
+1029|Monster
+1030|Spin speed
+1031|−14 LUFS (Spotify/YouTube)
+1032|−16 LUFS (podcasts)
+1033|−23 LUFS (broadcast)
+1034|Before
+1035|After
+1036|Android (MP3)
+1037|iPhone (M4R)
+1038|Audio files (in order)
+1039|Crossfade
+1040|Frequency
+1041|Wave
+1042|sine
+1043|sawtooth
+1044|Duration
+1045|Pink
+1046|Brown (deep)
+1047|Beat
+1048|Delta 2 Hz (sleep)
+1049|Theta 6 Hz (meditate)
+1050|Alpha 10 Hz (relax)
+1051|Beta 18 Hz (focus)
+1052|Carrier
+1053|Tempo
+1054|Beats per bar
+1055|Digits, * and #
+1056|Rounded bars
+1057|Mirrored wave
+1058|Transparent background
+1059|Shift by
+1060|Output
+1061|srt
+1062|vtt
+1063|From fps
+1064|To fps
+1065|Keep timestamps
+1066|Words per second
+1067|Words per caption
+1068|Video bitrate
+1069|Audio bitrate
+1070|Target size (for bitrate)
+1071|MP3 64 kbps
+1072|MP3 128 kbps
+1073|MP3 192 kbps
+1074|MP3 320 kbps
+1075|WAV CD (1411 kbps)
+1076|Audio or video files
+1077|JPG photos
+1078|Forward then backward (boomerang)
+1079|Crop to square
+1080|WebP files
+1081|GIF
+1082|Max frames
+1083|Photos (+ optional song)
+1084|Seconds per photo
+1085|9:16 (Reels)
+1086|1:1 square
+1087|16:9 (1080p, slower)
+1088|Images (in order)
+1089|Seconds per image
+1090|480 square
+1091|320 square
+1092|An image + an audio file
+1093|Include microphone
+1094|Echo cancel & noise suppression
+1095|Countdown
+1096|Mirror
+1097|Shots
+1098|.tvenc files
+1099|Message to sign…
+1100|Secret key
+1101|SHA-1
+1102|SHA-256
+1103|SHA-384
+1104|SHA-512
+1105|Base32 secret, or an otpauth:// link
+1106|Hyphen
+1107|Dot
+1108|Underscore
+1109|Capitalise
+1110|Add a number
+1111|Base64url
+1112|Letters + digits
+1113|RSA-2048
+1114|RSA-3072
+1115|RSA-4096
+1116|EC P-256
+1117|EC P-384
+1118|JSON payload to sign, or a JWT to verify
+1119|Secret
+1120|HS256
+1121|HS384
+1122|HS512
+1123|Add iat & exp (1 hour)
+1124|Shift
+1125|Show all 25 shifts
+1126|Keyword
+1127|Cipher
+1128|Atbash
+1129|XOR → hex
+1130|Hex → XOR decode
+1131|XOR key
+1132|Hide a message
+1133|Reveal a message
+1134|Secret message
+1135|Password (optional)
+1136|Paste the full raw headers (Show original / View source)…
+1137|[EMAIL], [PHONE]…
+1138|Keep last 4
+1139|-----BEGIN CERTIFICATE-----…
+1140|Username prefix
+1141|As data: URL
+1142|data:…;base64,… or raw Base64
+1143|File name
+1144|Show first
+1145|Part size
+1146|All parts
+1147|Auto (open .gz, else compress)
+1148|Compress
+1149|Decompress
+1150|Compress (.tar.gz)
+1151|Source encoding
+1152|Auto-detect
+1153|UTF-16 LE
+1154|UTF-16 BE
+1155|Windows-1252
+1156|Latin-1
+1157|Shift-JIS
+1158|GBK
+1159|Add UTF-8 BOM (for Excel)
+1160|Two files
+1161|Add a file-name header before each
+1162|Lines per file
+1163|Repeat the first line (CSV header)
+1164|New extension
+1165|Unit
+1166|KB
+1167|MB
+1168|GB
+1169|TB
+1170|File size
+1171|Photos, PDFs, videos or audio
+1172|Also make matching subtitles (.srt)
+1173|Asha: Welcome to the show! Rahul: Thanks, great to be here.
+1174|First speaker
+1175|Second speaker
+1176|Third speaker
+1177|Fourth speaker
+1178|Gap between speakers
+1179|Opening chime
+1180|PDF or text file
+1181|Narrator
+1182|Make a new file
+1183|At each chapter heading
+1184|About every 10 minutes
+1185|Never, one long file
+1186|Skip text before
+1187|Script or SRT subtitles
+1188|Start after
+1189|Original sound
+1190|Paste SRT or VTT…
+1191|First voice
+1192|Second voice
+1193|How much of the second
+1194|Chime
+1195|Airport
+1196|Railway station
+1197|Single bell
+1198|Hall echo
+1199|Business name
+1200|Greeting
+1201|Closed right now
+1202|All lines busy
+1203|Phone menu
+1204|Holiday notice
+1205|My own words
+1206|Opening hours
+1207|Menu options (one per line)
+1208|Your words
+1209|Rain
+1210|Ocean waves
+1211|Warm hum
+1212|Silence
+1213|Background level
+1214|Keep the background playing after
+1215|Voices
+1216|Our favourites
+1217|All American
+1218|All British
+1219|All women
+1220|All men
+1221|Aditi · Hindi woman, clear
+1222|Bhavna · Hindi woman, soft
+1223|Om · Hindi man, warm
+1224|Pranav · Hindi man, steady
+1225|Dora · Spanish woman, clear
+1226|Alex · Spanish man, friendly
+1227|Sara · Italian woman, bright
+1228|Nicola · Italian man, calm
+1229|Say it in
+1230|Italian
+1231|Woman
+1232|Man
+1233|Recordings
+1234|Clean-up
+1235|Soften harsh “s” sounds
+1236|Shorten long pauses
+1237|Keep hues (dark mode look)
+1238|Whole picture
+1239|Around the middle
+1240|Top and bottom (tilt-shift)
+1241|Sharp area
+1242|Hue
+1243|Gamma (brightness)
+1244|Black point
+1245|White point
+1246|Flip above
+1247|Smooth version
+1248|Automatic
+1249|Uneven light (page photos)
+1250|Manual level
+1251|Swap black and white
+1252|Dark lines on white
+1253|White lines on black
+1254|Coloured by direction
+1255|Ignore faint lines
+1256|One colour
+1257|Print colours (CMYK)
+1258|Dot size
+1259|Dot colour
+1260|Paper colour
+1261|Flat fill (for icons)
+1262|Grain size
+1263|Coloured grain
+1264|A picture, chart or screenshot
+1265|All types side by side
+1266|Green-blind (deuteranopia)
+1267|Red-blind (protanopia)
+1268|Blue-blind (tritanopia)
+1269|No colour at all
+1270|Photo of a signature
+1271|Ink
+1272|Keep the pen colour
+1273|Remove more paper
+1274|Make it bolder
+1275|Pictures with a plain backdrop
+1276|Backdrop
+1277|Find it for me
+1278|Another colour
+1279|Backdrop colour
+1280|Remove
+1281|Soft edge
+1282|Put behind
+1283|Nothing (transparent)
+1284|Light green
+1285|Soft square
+1286|Circle
+1287|Square
+1288|No background
+1289|Code
+1290|Blend into a second colour
+1291|Second colour
+1292|Letter colour
+1293|A square picture, 1024 px or larger
+1294|iPhone and iPad
+1295|Web and PWA
+1296|Windows
+1297|Space around the picture
+1298|Behind transparency
+1299|Keep transparent where allowed
+1300|Icons or animation frames
+1301|Arrange
+1302|Pack tightly
+1303|Even grid
+1304|One row
+1305|One column
+1306|Fit each into (0 keeps size)
+1307|My own
+1308|Your shape
+1309|The busiest part
+1310|Top or left
+1311|Bottom or right
+1312|Screenshots, in order from top to bottom
+1313|Find overlaps
+1314|Cut from the top of each (status bar)
+1315|Cut from the bottom of each
+1316|Caption
+1317|Bar below
+1318|Bar above
+1319|Over the photo
+1320|Handwritten
+1321|Align
+1322|Bar colour
+1323|Word files (.docx)
+1324|PowerPoint files (.pptx)
+1325|Excel files (.xlsx)
+1326|Pick for me
+1327|Upright
+1328|First row is the heading
+1329|Show grid lines
+1330|Password to open
+1331|Second password to change settings
+1332|New password
+1333|Password that lifts the limits
+1334|Low quality only
+1335|Allow filling in forms
+1336|Allow adding notes
+1337|Skip pictures smaller than
+1338|PNG or JPG, whichever is smaller
+1339|Words in the watermark
+1340|Also remove pictures repeated on every page
+1341|A4 (makes A5 pages)
+1342|A3 (makes A4 pages)
+1343|Extra space at the fold
+1344|Right-to-left book (Urdu, Arabic)
+1345|Date
+1346|22 December 2026
+1347|Words before it
+1348|Top middle
+1349|Bottom middle
+1350|A PDF, plus any files to attach
+1351|Take files out
+1352|Attach files to the first PDF
+1353|Remove all attachments
+1354|Save as version
+1355|1.4 (oldest printers and portals)
+1356|1.7 (most common)
+1357|I know
+1358|Cost and selling price
+1359|Cost and the margin I want
+1360|Selling price
+1361|Margin I want
+1362|Pieces sold
+1363|Markup
+1364|GST
+1365|Sales
+1366|Commission
+1367|Base pay
+1368|Higher rate after a target
+1369|Rate after target
+1370|Average order
+1371|Orders a month
+1372|Returned or cancelled
+1373|Growth each month
+1374|Sales from the ads
+1375|Your profit margin before ads
+1376|Visitors
+1377|Orders or sign-ups
+1378|Worth of each
+1379|Marketing cost
+1380|Times shown
+1381|Target CTR
+1382|Views
+1383|CPM
+1384|Clicks that buy
+1385|New budget
+1386|Return a year
+1387|Screen size
+1388|Base
+1389|Power or root
+1390|Divide by
+1391|Power (optional)
+1392|Names from
+1393|India
+1394|Around the world
+1395|Add email and phone
+1396|Power
+1397|Hours a day
+1398|Price of a unit
+1399|Your time
+1400|Date and time
+1401|Compared with
+1402|Network name
+1403|Security
+1404|WPA / WPA2 / WPA3
+1405|WEP (old)
+1406|Hidden network
+1407|Company or college
+1408|Email
+1409|Website
+1410|Code 128 (any text)
+1411|Code 39 (A to Z, 0 to 9)
+1412|Letters
+1413|No look-alikes (0O1lI)
+1414|Letters and signs
+1415|Control codes
+1416|All 128
+1417|Keep the separators
+1418|Keep empty pieces
+1419|The address to call, https://…
+1420|GET
+1421|POST
+1422|PUT
+1423|PATCH
+1424|DELETE
+1425|JavaScript (fetch)
+1426|JavaScript (axios)
+1427|Python (requests)
+1428|cURL
+1429|Java (HttpClient)
+1430|PHP (cURL)
+1431|Go
+1432|Headers
+1433|Body
+1434|Undo AMP and redirect links
+1435|feature
+1436|fix
+1437|hotfix
+1438|chore
+1439|docs
+1440|refactor
+1441|release
+1442|Ticket number
+1443|feature/name
+1444|feature-name
+1445|feat: new feature
+1446|fix: bug fix
+1447|docs: documentation
+1448|style: formatting
+1449|refactor: tidy code
+1450|perf: faster
+1451|test: tests
+1452|build: build tools
+1453|ci: automation
+1454|chore: upkeep
+1455|Part of the project
+1456|What changed
+1457|Why, or details
+1458|Closes issue
+1459|Breaks old behaviour
+1460|Column name
+1461|Quotes
+1462|Only around text
+1463|Around everything
+1464|Split after
+1465|Split into
+1466|A number of networks
+1467|Networks of a set size
+1468|New prefix
+1469|Ed25519 (recommended)
+1470|RSA 4096 (older servers)
+1471|Label
+1472|Work it out
+1473|Text to octal
+1474|Octal to text
+1475|Between codes
+1476|Bullets
+1477|Line up tables
+1478|From heading level
+1479|To level
+1480|Put it into the document
+1481|Words in a phrase, from
+1482|Used at least
+1483|Skip phrases of only small words
+1484|Mark only problems
+1485|Remove emoji too
+1486|Remove accents too
+1487|Order
+1488|Most mentioned
+1489|A to Z
+1490|As they appear
+1491|Keep the @
+1492|Space between parts
+1493|Empty line
+1494|Dots, so apps keep the space
+1495|A thin line
+1496|Move hashtags to the end
+1497|Most hashtags
+1498|Report repeated rows
+1499|Columns that must be filled
+1500|New names
+1501|Put any extra words in the last part
+1502|Keep the old column
+1503|Put between
+1504|New column name
+1505|Keep the old columns
+1506|Skip empty values
+1507|Don't allow extra fields
+1508|Mark required fields
+1509|Database
+1510|MySQL
+1511|PostgreSQL
+1512|SQLite
+1513|Add CREATE TABLE
+1514|Numbers, in any layout
+1515|Percentile
+1516|Rank of this value
+1517|Bytes
+1518|Write as
+1519|Base64
+1520|Base64, URL-safe
+1521|Byte list
+1522|C array
+1523|Binary file
+1524|Any file
+1525|End at
+1526|Glide
+1527|Even to the ear
+1528|Even in hertz
+1529|Side
+1530|Both
+1531|Left only
+1532|Right only
+1533|Find the BPM
+1534|Change to a BPM
+1535|Change by percent
+1536|New BPM
+1537|New speed
+1538|Screen width
+1539|Screen height
+1540|Root font
+1541|Largest print from my photo
+1542|Pixels I need for a print
+1543|Photo width
+1544|Photo height
+1545|4 × 6 in photo
+1546|5 × 7 in photo
+1547|Passport photo
+1548|Visiting card

@@ -1,0 +1,871 @@
+0|{} words
+1|Drag this into a tool or onto the shelf
+2|{} preview of {}
+3|Preview
+4|Download all
+5|Show all
+6|Plan
+7|Working
+8|Failed
+9|Settings for {}
+10|Leave out {}
+11|Leave out
+12|Run again
+13|Saved to your automations
+14|This uses AI on your device:
+15|. If it isn&apos;t here yet it downloads once, then works offline.
+16|Get it and run
+17|Run these {} steps
+18|Run it
+19|Stop
+20|Try again
+21|Your shelf is empty. Keep a result on it and you can pick it here.
+22|Message the Kit Assistant
+23|What should I do with this?
+24|What next?
+25|Drop a file and say what you want, like “make this under 100 KB and turn it into a PDF”
+26|Say what you want done…
+27|Send
+28|Drop it.
+29|Say it.
+30|Done.
+31|What do you need done?
+32|Give me a file and say what you want in your own words, several steps at once if you like. Everything happens on this device.
+33|Use
+34|New chat
+35|Open the full page
+36|Full page
+37|Close the assistant
+38|Clear this chat?
+39|One result hasn't
+40|{} results haven't
+41|been downloaded or kept. Clear anyway?
+42|Keep chat
+43|Clear it
+44|Drop it here
+45|Open the Kit Assistant
+46|Kit Assistant (A)
+47|needed so the next step gets the right input
+48|Read my handwritten notes, summarise them and save as PDF
+49|Make this PDF under 100 KB
+50|Remove the background and put it on white
+51|Transcribe this lecture in Hindi then summarise it
+52|Turn my notes into 10 flashcards
+53|Make this PDF smaller and turn it into Word
+54|JSON file
+55|JSON files
+56|Excel sheet
+57|Excel sheets
+58|Word document
+59|Word documents
+60|Fit it between {} and {}
+61|Make it {} or less
+62|Signing needs your hand, so I'll open Sign PDF.
+63|Brush over what should go, and Object Remover fills it in.
+64|I'll open the Whiteboard. It has layouts for mind maps, flowcharts and brainstorming.
+65|I'll open the Study Room. It makes cards and quizzes from your notes and plans the days before an exam.
+66|That's hands-on work, so I'll open the PDF Editor.
+67|That's hands-on work, so I'll open the Photo Editor.
+68|I'll open the Video Editor, with a timeline, titles, music and captions.
+69|That's a design job, so I'll open Kitnuvo Studio, with templates, text and layers.
+70|Drag the pages into order in PDF Organizer.
+71|Pick a frame and a backdrop in Screenshot Studio.
+72|Charts are made in CSV Studio.
+73|Passport Photo Maker cuts the background and makes the print sheet.
+74|Confidential
+75|Draft
+76|Copy
+77|Hindi
+78|French
+79|Spanish
+80|Arabic
+81|English
+82|Under 100 KB
+83|Instagram post
+84|I can't tell which part to keep, so I'll open the Photo Editor to crop it.
+85|Give it a sepia tone
+86|Invert the colours
+87|Sharpen it
+88|Pixelate it
+89|Blur it
+90|Turn it into a pencil sketch
+91|Clean up the grain
+92|Add a border
+93|Draw it with letters
+94|Darken the edges
+95|Remove hidden details such as location
+96|List its main colours
+97|Describe the picture
+98|Make favicon files
+99|Look at its details
+100|Make a meme
+101|Type the two lines in the Meme Generator.
+102|Sample
+103|Do not copy
+104|Passport Photo Maker sets the exact size.
+105|First 30 seconds
+106|Make it under 100 KB
+107|Remove the background
+108|Turn it into a PDF
+109|Read the text in it
+110|Crop to a square
+111|Turn it into Word
+112|Summarise it
+113|Add page numbers
+114|Split into single pages
+115|Transcribe it
+116|Remove the silence
+117|Convert to MP3
+118|Make it louder
+119|Make it under 10 MB
+120|Take the sound out
+121|First 10 seconds as a GIF
+122|Make it 720p
+123|Turn it into flashcards
+124|Read it aloud
+125|Turn it into Excel
+126|Turn it into JSON
+127|Make a chart
+128|Remove duplicate rows
+129|Tidy it
+130|Turn it into YAML
+131|Turn it into CSV
+132|Protect it with a password
+133|Get the text out
+134|Unzip it
+135|Zip it
+136|Put my photos in one PDF
+137|Remove the background and make it white
+138|Transcribe this lecture and summarise it
+139|Make a QR code for my website
+140|Turn the {} into PDF pages
+141|Join everything into one PDF, in this order
+142|Got {}{}. What should I do with {}?
+143|This is the first version, so there is nothing to undo.
+144|There is nothing to undo yet.
+145|Back to {}. What next?
+146|Back to {}. What should I do with {}?
+147|{}Sure. {} here and I'll start.
+148|Paste the text or drop the file
+149|Drop the {}
+150|I think you mean this. Shall I go ahead?
+151|Join them into one PDF
+152|Zip them
+153|Merge them
+154|Put them in one PDF
+155|Make each under 100 KB
+156|Combine side by side
+157|Make a collage
+158|There was no text to find.
+159|Nothing came out of this step.
+160|Assistant · {}
+161|Stopped. Your file is unchanged.
+162|{}{} Your original is unchanged.
+163|The smallest I could make {} is {}, still over {}.
+164|{} of {} files
+165|{} already below {}, at full quality.
+166|{} of {} files are
+167|It is
+168|Checked: all {} files are {} {}
+169|Checked: {}, {}
+170|within {}
+171|under {}
+172|This came out as {}, not what I expected. Please look before you use it.
+173|Compress by
+174|Under a size
+175|Between two sizes
+176|Percent smaller
+177|At least
+178|At most
+179|Make it smaller by
+180|“At least” must be smaller than “At most”.
+181|Your browser can't save this format. Pick JPG or WebP.
+182|{} is too small for a picture. Try a slightly bigger size.
+183|Finding the best quality that fits
+184|Building page {} of {}
+185|The smallest this PDF can go is about {}. {} split it first.
+186|Turn on “Allow turning pages into images” to go lower, or
+187|Try Black & white, or
+188|Couldn't start the video engine. Run `npm install` so the offline files are copied.
+189|ffmpeg couldn't process this file.
+190|ffmpeg produced an empty file.
+191|Add {} first.
+192|Type or paste some text first.
+193|This HEIC photo couldn't be opened. It may be damaged.
+194|This HEIC photo couldn't be decoded.
+195|Could not encode the image.
+196|This audio format can't be decoded by your browser. Try MP3, WAV, M4A or OGG.
+197|"{}" is not a page range. Use something like 1-3, 5.
+198|No pages match "{}". This PDF has {} pages.
+199|Reading the document
+200|This Word file couldn't be read. Old .doc files need saving as .docx first.
+201|This Word file looks empty.
+202|Writing part {} of {}
+203|This isn't a .pptx file. Old .ppt files need saving as .pptx first.
+204|This isn't a PowerPoint file.
+205|This presentation has no slides.
+206|Slide {} of {}
+207|This workbook has no filled cells.
+208|The PDF lock part couldn't load. Check your connection and try again.
+209|That password doesn't open this PDF.
+210|This PDF couldn't be processed. If it has a password, unlock it first.
+211|There's nothing to read yet. Paste a table or open a file.
+212|This JSON has a mistake in it:
+213|Trim extra spaces
+214|Remove empty rows and columns
+215|Fill gaps (average or “Unknown”)
+216|Turn “₹1,20,000” into plain numbers
+217|Tidy column names (snake_case)
+218|There are no words to work with yet.
+219|{} left out because their answers weren't in your notes.
+220|Notes
+221|Subject
+222|New subject
+223|Its name
+224|Subject name
+225|Like Biology
+226|Check the words
+227|These words were read from a picture. Fix any mistakes first, because the cards copy them.
+228|Paste or type your notes. Short sentences like “X is …” and lists make the best cards.
+229|Make cards from
+230|{} card{} to add
+231|Back to the words
+232|Made from your notes by rules, so some may read oddly. Untick what you don’t want and change what isn’t right. The line each one came from is under it.
+233|Cards
+234|Add {} card{}
+235|Keep the notes only
+236|More from the on-device AI
+237|Optional. Downloads
+238|once, then runs on this device.
+239|No clear facts were found to ask about. Try notes with full sentences, or write your own cards later.
+240|Keep: {}
+241|Written by AI
+242|Edit card
+243|Part {} of {}: {}
+244|Reason
+245|Where this came from
+246|These notes were deleted
+247|· this line has changed since
+248|Open notes
+249|Question
+250|Answer
+251|Topic, if it helps
+252|Topic
+253|Written by AI, not checked
+254|Made from your notes, not checked
+255|Looks right
+256|{} is locked. Open it with its password in the PDF Editor and save an unlocked copy.
+257|{} couldn't be read.
+258|Reading page {} of {}
+259|{} isn't a Word document that can be read here.
+260|About
+261|From the notes
+262|CREATE TABLE col (id integer primary key, crt integer not null, mod integer not null, scm integer not null, ver integer not null, dty integer not null, usn integer not null, ls integer not null, conf text not null, models text not null, decks text not null, dconf text not null, tags text not null)
+263|CREATE TABLE notes (id integer primary key, guid text not null, mid integer not null, mod integer not null, usn integer not null, tags text not null, flds text not null, sfld integer not null, csum integer not null, flags integer not null, data text not null)
+264|CREATE TABLE revlog (id integer primary key, cid integer not null, usn integer not null, ease integer not null, ivl integer not null, lastIvl integer not null, factor integer not null, time integer not null, type integer not null)
+265|CREATE TABLE graves (usn integer not null, oid integer not null, type integer not null)
+266|CREATE INDEX ix_notes_usn on notes (usn)
+267|CREATE INDEX ix_cards_usn on cards (usn)
+268|CREATE INDEX ix_revlog_usn on revlog (usn)
+269|CREATE INDEX ix_cards_nid on cards (nid)
+270|CREATE INDEX ix_cards_sched on cards (did, queue, due)
+271|CREATE INDEX ix_revlog_cid on revlog (cid)
+272|CREATE INDEX ix_notes_csum on notes (csum)
+273|Kitnuvo card
+274|Card 1
+275|Default
+276|That isn't a Study Room backup.
+277|This deck uses Anki's newest packing. In Anki, export it again with “Support older Anki versions” ticked.
+278|No cards were found in this Anki file.
+279|This deck has no cards with words on both sides. Picture-only cards can't be used here.
+280|No cards were found. Use two columns: question, then answer.
+281|Again
+282|Hard
+283|Good
+284|Easy
+285|Cards done
+286|Undo last answer
+287|Undo last answer (Z)
+288|Learn 10 more a day (
+289|waiting)
+290|Undo last
+291|That's all for now
+292|Nothing to repeat right now
+293|You answered
+294|and remembered
+295|The next one comes back in
+296|Edit card (E)
+297|Pause card
+298|Don't show this card any more
+299|Card paused
+300|Your answer
+301|You wrote “
+302|That matches.
+303|Very close. Check the spelling.
+304|That's different.
+305|Show answer
+306|Type short answers
+307|Space shows the answer, 1 to 4 rates it, Z goes back
+308|These cards don't suit the kinds of question you chose. Tick another kind.
+309|A quiz needs at least 4 cards. Add notes or write a few cards first.
+310|Test yourself
+311|Questions
+312|Which cards
+313|All ({})
+314|Learnt so far
+315|The hard ones
+316|Kinds of question
+317|Choose the answer
+318|Type a word or number
+319|Write a short answer and mark it yourself
+320|Start the quiz
+321|No hard cards yet. Cards you forget while learning end up here.
+322|Learn some cards first.
+323|Last time:
+324|. Best:
+325|Everything right.
+326|Good. Go over the ones below.
+327|These need another look. Learn them again, then retry.
+328|{} card{} will come up first when you learn
+329|Learn these again
+330|Quiz only these
+331|New quiz
+332|You:
+333|Card:
+334|Check
+335|Write what you remember
+336|Compare with the card
+337|You wrote:
+338|The card says:
+339|Close enough. Check the spelling.
+340|That's different from the card.
+341|Key words:
+342|Were you right?
+343|Not yet
+344|See my score
+345|Next question
+346|My answer was right
+347|Questions come from your cards. If one looks wrong, trust your notes and edit the card.
+348|Learn
+349|Quiz
+350|Summary
+351|Options
+352|Focus time
+353|Break
+354|Timer settings
+355|Pause timer
+356|Start timer
+357|Go on
+358|Stop timer
+359|Focus
+360|Notification
+361|Tell me when I’m on another page
+362|{} card{} for today
+363|No cards waiting
+364|{} to repeat and {} new. About {} minutes.
+365|Add notes, take a quiz, or come back tomorrow.
+366|Start learning
+367|cards today
+368|min of focus
+369|in a row
+370|On your plan today
+371|Nothing planned today.
+372|Give a subject an exam date under Plan, and each day gets its own list.
+373|Exams
+374|Tomorrow
+375|{} days
+376|Daily goals
+377|Cards a day
+378|New cards a day, per subject
+379|{} deleted
+380|Colour {}
+381|Exam date
+382|Delete this subject
+383|Take your cards with you
+384|Anki deck (.apkg)
+385|Table for Excel or Quizlet (.csv)
+386|Full backup, with notes and progress
+387|Add cards from a deck or backup
+388|Everything here is kept in this browser only. If you clear its data, it is gone, so save a backup now and then. Pictures and sounds in Anki decks aren’t brought over.
+389|Reading the deck
+390|{} cards added to {}
+391|{} of {} · {}
+392|No words were found in {}.
+393|Opening your subjects
+394|{} cards added
+395|Notes added
+396|This browser isn’t letting Kitnuvo save, so your cards last only until you close this page. Save a backup under Options.
+397|Turn your notes into cards
+398|Drop a PDF, a Word file, a photo of a page or an Anki deck. Kitnuvo makes cards, quizzes and a plan, all on this device.
+399|Paste notes
+400|Study Room
+401|Subjects
+402|{} cards waiting
+403|Add a file
+404|Go on with timer
+405|That subject isn’t here any more.
+406|No cards in
+407|yet. Add a file or paste your notes to make some.
+408|This device has no space left, so your latest study changes aren't saved.
+409|My subject
+410|Card deleted
+411|{} card{}
+412|Write a card
+413|No cards yet. Add notes and Kitnuvo makes some, or write your own.
+414|Search cards
+415|To check ({})
+416|Paused
+417|Read each one against your notes. Change or delete any that aren’t right.
+418|All of these are right
+419|Use card again
+420|Delete card
+421|No cards here.
+422|Show more (
+423|left)
+424|Add notes
+425|No notes yet. Drop in a PDF, a Word file, a photo of a page, or paste text.
+426|min to read ·
+427|· read
+428|Notes deleted. Their cards stay.
+429|All notes
+430|Mark unread
+431|Mark as read
+432|Delete notes
+433|Save notes
+434|Lines with a card are underlined. Press any line to make a card from it.
+435|Card added
+436|Add notes first. The summary picks out their main lines.
+437|Copied
+438|Couldn't copy
+439|How much to keep
+440|lines, in your notes’ own words. It is chosen by rules, so something important may be left out.
+441|Key words
+442|Show in the notes
+443|Sun
+444|Mon
+445|Tue
+446|Wed
+447|Thu
+448|Fri
+449|Sat
+450|Read
+451|PRODID:-//Kitnuvo//Study Room//EN
+452|Exam dates
+453|Add a subject first.
+454|Exam date for {}
+455|No date
+456|Over
+457|{} day{}
+458|Study time a day
+459|Days off
+460|Your plan
+461|Add to my calendar
+462|There is a lot to do before the exam. The busiest day needs about
+463|minutes. Start early, study longer each day, or pause cards you already know.
+464|The plan reads your notes first, brings new cards in early and leaves the last two days for going over everything. It changes as you study.
+465|{} min
+466|Nothing planned
+467|Add an exam date above and the days before it are planned for you.
+468|Days in a row
+469|Cards answered
+470|Remembered
+471|Cards each day
+472|Coming back in the next two weeks
+473|Last 12 weeks
+474|Studied on {} days
+475|{}: {} cards, {} min
+476|A day counts for your row after 5 cards, 5 quiz questions or 5 minutes of focus. Days change at 4 in the morning.
+477|How well you know each subject
+478|No subjects yet.
+479|Known well
+480|Settling
+481|Learning
+482|This browser isn't letting Kitnuvo save. Use Save, Board file, before you close the page.
+483|Opening
+484|Think it out on an endless board
+485|Pens, sticky notes, shapes and arrows that stay joined. Saved on this device as you go.
+486|New board
+487|Open a picture or board
+488|Your boards
+489|items ·
+490|Copy {}
+491|{} copy
+492|Start from a layout
+493|{} isn't a picture that can be opened here.
+494|Another colour
+495|Rounded box
+496|Box
+497|Circle
+498|Diamond, for a choice
+499|Pill, for start or end
+500|Slanted box, for input
+501|Drum, for stored data
+502|Triangle
+503|Hexagon
+504|Cloud
+505|Square corners
+506|Curved
+507|Straight
+508|Opening the pictures
+509|Choose and move
+510|Move the board
+511|Pen
+512|Highlighter
+513|Eraser
+514|Sticky note
+515|Arrow
+516|Frame
+517|{} thick
+518|Arrow at the end
+519|Press where the text should go
+520|Rub over pen lines and arrows
+521|Drag a frame. It holds things together and can be a PDF page
+522|Change shape
+523|Arrow at the start
+524|Line
+525|Thickness
+526|Solid
+527|Dashed
+528|Text style
+529|Plain
+530|Handwritten
+531|Bookish
+532|Text {}
+533|in the middle
+534|on the {}
+535|Fit to note
+536|Branch
+537|Tidy the mind map
+538|Line up
+539|Left edges
+540|Middles, side to side
+541|Right edges
+542|Even gaps across
+543|Top edges
+544|Middles, up and down
+545|Bottom edges
+546|Even gaps down
+547|Put in neat rows
+548|Ungroup
+549|Group
+550|Lock in place
+551|Unlock
+552|All boards
+553|Board name
+554|Saved on this device
+555|Saving…
+556|Can't save here
+557|Add a layout
+558|Added beside what you have
+559|Board look
+560|Paper
+561|White
+562|Cream
+563|Pattern
+564|Dots
+565|Squares
+566|Keys
+567|Leave full screen
+568|Full screen
+569|Board tools
+570|Add a picture
+571|Double-press anywhere to write, or pick a tool. Two fingers or the wheel move around, and Ctrl with the wheel zooms.
+572|Zoom out
+573|Zoom to 100%
+574|Zoom in
+575|Show everything (Shift+1)
+576|Back to your work
+577|Choose, hand, pen, highlighter, eraser
+578|Note, shape, text, arrow, frame
+579|Space + drag
+580|Ctrl + wheel
+581|Zoom
+582|Shift + 1
+583|Show everything
+584|Alt + drag
+585|Make a copy
+586|Shift
+587|Keep it straight or in proportion
+588|Ctrl while moving
+589|Don't line up with other things
+590|Tab, Enter
+591|New branch, or one beside it, in a mind map
+592|Ctrl + D, G
+593|Duplicate, group
+594|Send to back, bring to front
+595|Ctrl + Z, Y
+596|Undo, redo
+597|Saving
+598|What
+599|What to save
+600|The whole board
+601|What I chose (
+602|Frame:
+603|Untitled
+604|Picture size
+605|Sharp
+606|Very sharp
+607|With paper
+608|See-through
+609|Picture saved: {} × {}, {}
+610|The board is too big for that sharpness, so it was saved as sharp as browsers allow.
+611|Picture (PNG)
+612|Drawing that stays sharp (SVG)
+613|PDF, one page
+614|PDF saved with {} pages, one for each frame
+615|PDF, a page for each frame
+616|Picture copied
+617|Copy as a picture
+618|Board file, to open here again
+619|Whiteboard with {} items
+620|Text on the board
+621|Ink
+622|Grey
+623|Red
+624|Orange
+625|Yellow
+626|Green
+627|Teal
+628|Blue
+629|Purple
+630|Pink
+631|There is nothing on the board to save yet.
+632|Add a frame first. Each frame becomes a page.
+633|That isn't a Kitnuvo board file.
+634|Why it matters
+635|Who needs it
+636|What changes
+637|What I know
+638|Ask the teacher
+639|Look up
+640|Next steps
+641|This week
+642|Mind map
+643|One idea and its branches
+644|Flowchart
+645|Steps and choices
+646|Brainstorm
+647|Collect notes, then sort them
+648|To do board
+649|To do, doing, done
+650|To do
+651|First task
+652|Second task
+653|Doing
+654|What I'm on now
+655|Strengths, weaknesses and more
+656|Strengths
+657|What goes well?
+658|Weaknesses
+659|What is hard?
+660|Opportunities
+661|What could help?
+662|Threats
+663|What could go wrong?
+664|Week plan
+665|A column for each day
+666|Monday
+667|Tuesday
+668|Wednesday
+669|Thursday
+670|Friday
+671|Weekend
+672|Study page
+673|Questions, notes and a summary
+674|Timeline
+675|Events in order
+676|First event
+677|Second event
+678|Third event
+679|Fourth event
+680|Fifth event
+681|Checking that hidden words are gone
+682|Some hidden words couldn't be removed safely, so nothing was saved. Try a larger block over them.
+683|Reading the fonts
+684|Putting pages together
+685|Resources
+686|Rotate
+687|Page {} of {}
+688|Thumb
+689|Metadata
+690|Keywords
+691|Author
+692|Helvetica
+693|Filter
+694|Part of this file is missing, so it can't be opened again. Open the original PDF.
+695|Pages
+696|Edit text
+697|Draw
+698|Mark up
+699|Sign
+700|Forms
+701|Find
+702|Caveat, cursive
+703|Georgia, serif
+704|Impact, 'Arial Narrow Bold', sans-serif
+705|“{}” isn't a page or range in this file. Try something like 1-3, 5.
+706|This page couldn't be drawn. {}
+707|Added {}
+708|A PDF needs at least one page.
+709|Removed {}
+710|Read {}. Check them: reading a picture can go wrong.
+711|No English words were found on this page.
+712|Type a password first, or turn the password off.
+713|Locking
+714|Type which pages to take, for example 1-3, 5.
+715|Saved {} PDFs in one zip
+716|Open the PDF to sign
+717|Open a PDF to mark up
+718|Open a PDF to arrange
+719|Open a PDF to edit
+720|Carry on where you left off
+721|, changed
+722|Forget {}
+723|Forget this
+724|Kept only in this browser, on this device.
+725|This page is a scan
+726|, a picture of paper, so it has no words to work with yet. Kitnuvo can read it (English, on this device).
+727|Read this page
+728|Read every scanned page
+729|{} selected.
+730|Drag pages to change their order. Click to select, double-click to open.
+731|Turn left
+732|Turn right
+733|Add another file
+734|Add a blank page
+735|Save only these
+736|Clear selection
+737|Every few pages
+738|Chosen pages
+739|Pages in each file
+740|Pages to take
+741|Split and save
+742|{} (original)
+743|As it was
+744|Closest match
+745|Type
+746|Put back
+747|Click any words on the page and type. Enter finishes, Esc cancels. Drag words to move them.
+748|Whole paragraphs
+749|Words move to the next line as you type
+750|There are no words on this page that can be changed.
+751|Its text is stored in an unusual way.
+752|Use Add to write something new.
+753|These words were read from a picture. When you change a line, it is painted over in the paper&apos;s colour and typed again in a similar font.
+754|Put back all text on this page
+755|Now click on the page
+756|Add text
+757|Move
+758|New text can be selected and searched in the saved file. Double-click it to change it.
+759|Marker
+760|Tick
+761|Cross
+762|Highlight
+763|Underline
+764|StrikeOut
+765|Strike out
+766|Comment
+767|Marker pen
+768|Click on the page to leave a comment. Other PDF apps show it too.
+769|Draw freely over anything. Hold Shift for a straight line.
+770|Drag things you added to move them.
+771|Drag across the words. Whole words are picked for you.
+772|Marks on this page
+773|Empty comment
+774|Place your signature again
+775|Make a new one
+776|Add your signature
+777|Today&apos;s date
+778|Drag the signature into place and pull a corner to resize it. This is a picture of your signature, not a certificate-based digital signature.
+779|No more form pages that way.
+780|This file has no form boxes yet. Make some below, or use Add to type on top of the page.
+781|Form page
+782|Lock the answers
+783|Saved answers become plain text nobody can change
+784|Long text
+785|Tick box
+786|Choices
+787|Click or drag on the page to place it.
+788|Pick a kind of box, then place it on the page. Others can fill it in with any PDF app.
+789|Name of this box
+790|Choices, one on each line
+791|Delete this box
+792|Words
+793|Block
+794|Drag across the words to hide.
+795|Drag over anything private.
+796|What is underneath is deleted from the saved file, not just covered, and the file is checked afterwards.
+797|Colour of the block
+798|Find a name and hide it everywhere
+799|Find words in this PDF
+800|Previous match
+801|{} of {}
+802|Not found
+803|Type above
+804|Next match
+805|Match capitals
+806|Whole words only
+807|is a scan and was
+808|are scans and were
+809|not searched.
+810|On
+811|, some letters or signs don&apos;t say what they are, so a few words may be missed. Look over the pages yourself.
+812|Replace with
+813|Replace this
+814|Replace all
+815|Hide all
+816|Highlight all
+817|Hiding looks at text only. Check pictures, and other spellings, yourself.
+818|Largest size
+819|Lock with a password
+820|Password for the saved file
+821|There is no way back in without it, so write it down.
+822|Lock the form answers
+823|Save PDF
+824|Your original file isn&apos;t touched.
+825|Unfinished work is kept in this browser until you forget it.
+826|This file isn't kept in the browser, because it was locked or there is no room.
+827|Open a different file
+828|Kept on this device
+829|Fit the page
+830|Previous page
+831|Next page
+832|Page {}
+833|Arial / Helvetica
+834|Source Sans (like Calibri)
+835|Open Sans
+836|Inter (like Roboto)
+837|Montserrat
+838|Poppins
+839|Lora
+840|Merriweather (like Georgia)
+841|Playfair
+842|Garamond style
+843|A font couldn't be loaded. Check your connection and try again.
+844|{}: no {}
+845|Change: {}
+846|Changed text: {}
+847|Change this text
+848|Sign here
+849|First choice
+850|Second choice
+851|Comment: {}
+852|Write a comment
+853|Delete comment
+854|{} couldn't be opened as a PDF.
+855|Choose a PDF or some pictures.
+856|Scan
+857|Everything happens on this device, so private papers stay private.
+858|Your signature
+859|Draw it
+860|Type it
+861|From a photo
+862|Type your name
+863|Photo of your signature on white paper
+864|Ink {}
+865|Use this
+866|Move page {} earlier
+867|Move page {} later
+868|This PDF is locked
+869|That password didn't open it. Try again.
+870|Type the password for {}. It is only used here, on this device.

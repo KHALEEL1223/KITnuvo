@@ -1,0 +1,831 @@
+0|Handwritten Notes to Text|Turn photos of handwritten notes into editable text with an on-device AI model.
+1|Image to Text (OCR)|Extract printed text from screenshots, scans and photos.
+2|Background Remover|Cut out people, products and pets in one click. Transparent PNG out.
+3|AI Summarizer|Shrink long notes, articles and chapters into key points.
+4|Speech to Text|Transcribe lectures, voice notes and videos with Whisper, on your device.
+5|AI Image Upscaler|Double the resolution of small or blurry images with a super-resolution model.
+6|AI Paraphraser|Rewrite text in fresh words while keeping the meaning.
+7|AI Grammar & Spelling Fixer|Fix grammar, spelling and punctuation without changing your voice.
+8|AI Email Writer|Turn a few notes into a clear, polite email.
+9|AI Tone Changer|Make text more formal, friendly, confident or polite.
+10|Explain Like I'm 5|Explain any topic or paragraph in simple words.
+11|AI Essay Outliner|A structured outline with intro, points and conclusion for any topic.
+12|AI Headline & Title Generator|10 catchy titles for a blog, video or project.
+13|AI Social Caption Writer|Instagram and LinkedIn captions with emojis and hashtags.
+14|AI Cover Letter Writer|A tailored cover letter from your skills and the job.
+15|AI Product Description|Short, persuasive product copy for shops and listings.
+16|AI Story Generator|Short stories from a prompt, in any genre.
+17|Meeting Notes → Action Items|Pull decisions, tasks and owners out of messy notes.
+18|AI Quiz Generator|Multiple-choice questions with answers from your notes.
+19|AI Flashcard Maker|Turn notes into question–answer flashcards to revise.
+20|AI Code Explainer|Explain what a piece of code does, line by line.
+21|AI Code Commenter|Add clear comments and docstrings to your code.
+22|AI Regex Generator|Describe a pattern in English, get a regular expression.
+23|AI Commit Message Writer|A conventional commit message from a diff or summary.
+24|AI SQL Explainer|Explain a SQL query in plain English.
+25|Offline AI Chat Assistant|Ask a small AI anything, fully offline. Good for drafts and ideas.
+26|AI Translator (Offline)|Translate between English and Hindi, French, German, Spanish, Arabic and more, on your device.
+27|Sentiment Analyzer|Is each review or comment positive or negative? With a score.
+28|Emotion Detector|Detect joy, anger, sadness, gratitude and 24 more emotions in text.
+29|Zero-Shot Text Classifier|Sort text into any categories you type, with no training.
+30|Named Entity Extractor|Find people, places and organisations in text.
+31|Ask a Question About Text|Paste a passage, ask a question, get the exact answer from it.
+32|AI Keyword Extractor|The key phrases that best describe a text, by meaning (KeyBERT-style).
+33|Text Similarity Checker|How similar in meaning are two texts? Separate them with a line of ===.
+34|Semantic Search in Text|Find the sentences that mean what you're looking for, not just matching words.
+35|AI Image Captioner / Alt Text|Describe a photo in a sentence, for alt text and captions.
+36|Photo to Hashtags|Hashtags and a caption idea from what's in your photo.
+37|AI Image Classifier|What's in this photo? Top 5 guesses from 1,000 categories.
+38|AI Object Detector|Find and box people, cars, animals and 80 everyday objects.
+39|AI Depth Map|Estimate depth from one photo: a 3D-looking depth map for edits and effects.
+40|AI Photo Sorter (Custom Labels)|Score photos against any labels you type, e.g. receipt, selfie, notes, meme.
+41|AI Subtitle Generator (SRT)|Auto-generate timed SRT subtitles for any video or audio, offline.
+42|AI Sound Identifier|What's that sound? Recognises 527 sounds: music, dogs, sirens, speech…
+43|Lecture Recording → Notes|Transcribe a class recording, then summarise it into revision notes.
+44|Ask Your PDF|Ask a question about a PDF and get the answer with its page number. Fully offline.
+45|Merge PDF|Combine several PDFs into one, in the order you choose.
+46|Split / Extract Pages|Pull out page ranges, or split every page into its own PDF.
+47|Compress PDF to Size|Any size you type, in KB or MB. Keeps text selectable whenever it can.
+48|PDF to Word (.docx)|An editable Word document with the headings, tables and pictures kept. Reads scanned pages too.
+49|Images to PDF|Turn photos or scans into a single, neat PDF.
+50|PDF to Images|Save every page as a sharp PNG or JPG.
+51|PDF to Text|Copy all the text out of a PDF, page by page.
+52|Text to PDF|Turn notes or any text into a clean, printable PDF.
+53|Rotate PDF|Turn all pages, or just some, by 90° steps.
+54|Add Page Numbers|Stamp neat page numbers or a watermark on every page.
+55|Exam Photo & Signature Resizer|Exact size and KB for NEET, JEE, UPSC, SSC, IBPS and passport forms, with name & date strip.
+56|Compress Image|Any size you like: pick a quality, type a limit in KB or MB, or set a from–to range.
+57|Resize Image|Set exact pixels or a percentage, keeping the shape if you like.
+58|Convert Image Format|PNG, JPG, WebP and AVIF, in any direction. HEIC and SVG in too.
+59|Rotate & Flip Image|Turn or mirror photos without losing quality.
+60|Social Media Image Resizer|Perfect sizes for Instagram, YouTube, LinkedIn, X and WhatsApp.
+61|Colour Palette from Image|Pull the main colours out of any photo, ready to copy as HEX.
+62|Remove Photo Location & EXIF|Wipe GPS location, camera and date data before you share a photo.
+63|Word & Character Counter|Words, characters, sentences, reading and speaking time.
+64|Case Converter|UPPER, lower, Title, Sentence, camelCase, snake_case and more.
+65|Sort, Dedupe & Clean Lines|Remove duplicates and blank lines, trim spaces, sort A–Z.
+66|CSV to JSON|Turn spreadsheets into clean JSON, with numbers typed correctly.
+67|JSON to CSV|Flatten a JSON array into a CSV you can open in Excel.
+68|JSON Formatter & Validator|Pretty-print, minify and validate JSON with exact error positions.
+69|SQL Formatter|Turn one-line SQL into readable, indented queries.
+70|JWT Decoder|Read a token's header, payload and expiry. Nothing leaves your device.
+71|Base64 Encode / Decode|Encode or decode Base64 text, Unicode-safe.
+72|URL Encode / Decode|Escape or unescape text for URLs and query strings.
+73|Password Generator|Strong random passwords or easy-to-say passphrases, with strength score.
+74|Hash Generator|SHA-1, SHA-256, SHA-384 and SHA-512 of any text.
+75|Encrypt / Decrypt Text|Lock a message with a password using AES-256-GCM.
+76|Create ZIP|Bundle any files into one compressed .zip.
+77|Extract ZIP|Open a .zip and download any file inside it.
+78|File Checksum|SHA-256 of any file, to verify downloads.
+79|QR Code Generator|Links, text, Wi-Fi or UPI into a crisp QR code.
+80|UUID & ID Generator|UUID v4, short IDs and random numbers in bulk.
+81|Hashtag Generator|Smart hashtags from your caption or post, ranked by relevance.
+82|Notes to Flashcards|Turn your notes into fill-in-the-blank flashcards to revise.
+83|Media File Inspector|Duration, resolution, type and size of any audio, video or image.
+84|Video to Frames / Thumbnails|Grab evenly spaced stills from a video, or a contact sheet.
+85|Audio Converter (to WAV)|Convert MP3, M4A, OGG or a video's sound to WAV.
+86|Audio Trimmer|Cut a clip by start and end time, with fade in and out.
+87|Text Compare (Diff)|See exactly which lines were added, removed or kept between two texts.
+88|Find & Replace|Replace words or regex patterns across a whole text at once.
+89|Lorem Ipsum Generator|Placeholder paragraphs, sentences or words for mock-ups.
+90|Slug Generator|Turn titles into clean URL slugs, one per line.
+91|CSV to SQL Inserts|CREATE TABLE plus INSERT statements from any CSV, ready for MySQL.
+92|Unix Timestamp Converter|Epoch seconds or milliseconds to dates (IST, UTC, ISO), and back.
+93|Number Base Converter|Binary, octal, decimal and hex, with 0b / 0o / 0x prefixes understood.
+94|HTML Entity Encode / Decode|Escape <, >, & and quotes for HTML, or turn entities back into text.
+95|Markdown to HTML|Headings, lists, links, code blocks and quotes to clean HTML, or a full page.
+96|CSS Minifier|Strip comments and whitespace from CSS and see the bytes saved.
+97|Colour Converter|HEX, RGB, HSL and CMYK from any colour name or code, with tints and shades.
+98|Contrast Checker (WCAG)|Is your text readable? Contrast ratio with AA / AAA pass or fail.
+99|Gradient Generator|Smooth CSS gradients from two or three colours, plus a wallpaper PNG.
+100|Crop Image|Centre-crop to 1:1, 4:5, 16:9, 3:4 or any custom ratio.
+101|Photo Filters|Black & white, sepia, vintage, vivid, invert, blur and brightness.
+102|Watermark Image|Stamp your name or © text on photos, in a corner or tiled.
+103|Favicon & App Icon Generator|One image to 16–512 px PNG icons, apple-touch-icon and the HTML tags, zipped.
+104|Delete PDF Pages|Remove blank, extra or private pages from a PDF.
+105|Reorder / Reverse PDF Pages|Type a new page order, or flip the whole document back to front.
+106|Edit PDF Title & Author|Set or wipe the title, author, subject and keywords stored in a PDF.
+107|Unit Converter|Length, weight, area (incl. cents, gaj, acres), volume, data, speed and temperature.
+108|Age & Date Difference|Exact age in years, months and days, or the gap between any two dates.
+109|Password Strength Checker|Entropy, crack-time estimate and what to fix. Nothing leaves your device.
+110|Thread Splitter|Split long text into numbered posts for X, Threads or LinkedIn limits.
+111|Audio Volume & Normalise|Make quiet recordings louder, or normalise peaks to a safe level.
+112|Audio Speed & Reverse|Speed up lectures 1.25–2×, slow down songs, or play audio backwards.
+113|Bulk File Renamer|Rename many files with a pattern like Notes-{n}, then download as a zip.
+114|Percentage & Discount Calculator|X% of Y, % change, marks percentage, discounts and profit margin in one place.
+115|Fancy Text Generator|Your text in 16 copy-paste font styles for Instagram, WhatsApp and bios.
+116|Bold Text Generator|Turn any text into bold Unicode letters you can paste anywhere.
+117|Italic Text Generator|Turn any text into italic Unicode letters you can paste anywhere.
+118|Bold Italic Text Generator|Turn any text into bold italic Unicode letters you can paste anywhere.
+119|Sans Bold Text Generator|Turn any text into sans bold Unicode letters you can paste anywhere.
+120|Cursive Script Text Generator|Turn any text into cursive script Unicode letters you can paste anywhere.
+121|Gothic (Fraktur) Text Generator|Turn any text into gothic (fraktur) Unicode letters you can paste anywhere.
+122|Double-Struck Text Generator|Turn any text into double-struck Unicode letters you can paste anywhere.
+123|Monospace Text Generator|Turn any text into monospace Unicode letters you can paste anywhere.
+124|Bubble Text Generator|Turn any text into bubble Unicode letters you can paste anywhere.
+125|Squared Text Generator|Turn any text into squared Unicode letters you can paste anywhere.
+126|Black Squared Text Generator|Turn any text into black squared Unicode letters you can paste anywhere.
+127|Small Caps Text Generator|Turn any text into small caps Unicode letters you can paste anywhere.
+128|Upside Down Text Generator|Turn any text into upside down Unicode letters you can paste anywhere.
+129|Strikethrough Text Generator|Turn any text into strikethrough Unicode letters you can paste anywhere.
+130|Underline Text Generator|Turn any text into underline Unicode letters you can paste anywhere.
+131|Vaporwave (Wide) Text Generator|Turn any text into vaporwave (wide) Unicode letters you can paste anywhere.
+132|Reverse Text|Flip text backwards, by characters, words or lines.
+133|Remove Accents|café → cafe. Strip diacritics so text is plain ASCII.
+134|Remove Punctuation|Delete commas, full stops, quotes and other symbols.
+135|Remove Numbers|Strip every digit from text.
+136|Remove Emojis|Clean emojis out of captions, chats or comments.
+137|Remove Extra Spaces|Collapse double spaces and trim every line.
+138|Remove Line Breaks|Join broken lines into flowing paragraphs, great for text copied from PDFs.
+139|Remove HTML Tags|Get just the readable text out of HTML.
+140|Invisible Character Remover|Find and delete zero-width spaces and hidden characters.
+141|Smart ↔ Straight Quotes|Convert curly quotes and dashes to plain ones, or the other way.
+142|Add Line Numbers|Number every line, with your choice of separator.
+143|Add Prefix / Suffix to Lines|Wrap every line, e.g. quotes for SQL lists or bullets.
+144|Sort Lines by Length|Shortest to longest, or the reverse.
+145|Shuffle Lines|Randomise the order of a list.
+146|Random Name Picker|Pick winners or volunteers fairly from a list.
+147|Text Repeater|Repeat a word or line many times.
+148|Lines to Comma List|Turn a column of items into a, b, c (with optional quotes).
+149|Comma List to Lines|Split text on commas, semicolons or any delimiter into lines.
+150|Word Wrap|Wrap long lines at a fixed width without breaking words.
+151|Tabs ↔ Spaces|Convert tabs to spaces or spaces back to tabs.
+152|Extract Emails|Pull every email address out of any text, deduplicated.
+153|Extract URLs|List every link found in a block of text.
+154|Extract Numbers|Pull every number out of text, with a total.
+155|Extract Phone Numbers|Find Indian and international phone numbers in text.
+156|Word Frequency Counter|Which words appear most? Great for essays and SEO.
+157|Character Frequency|Count how often each letter or symbol appears.
+158|Readability Score|Flesch reading ease and grade level, so you know who can read it.
+159|Duplicate Word Finder|Spot accidentally repeated words like “the the”.
+160|ROT13 Encoder|The classic letter-rotation cipher; run it twice to decode.
+161|Morse Code Translator|Text to Morse and Morse back to text.
+162|Text ↔ Binary|Convert text to 8-bit binary, or binary back to text.
+163|Text ↔ Hex|UTF-8 text to hex bytes, or hex back to text.
+164|NATO Phonetic Alphabet|Spell out names and codes: A → Alfa, B → Bravo…
+165|Pig Latin Translator|Have fun: “hello” → “ellohay”.
+166|Palindrome Checker|Is it the same backwards? Checks each line.
+167|Anagram Checker|Are two words anagrams? Put them on two lines.
+168|Bullet & Numbered List Maker|Turn lines into •, –, ✓, 1. 2. 3. or a) b) c) lists.
+169|Unicode Escape / Unescape|Text to \u escapes (for JSON/JS), or decode them back.
+170|Number to Words (Indian)|12,50,000 → “Twelve lakh fifty thousand”, also in English millions.
+171|Roman Numeral Converter|2026 ↔ MMXXVI, both ways.
+172|Post Length Checker|See if your text fits X, Instagram, LinkedIn, YouTube, SMS and SEO limits.
+173|Instagram Line Break Maker|Keep your blank lines and spacing when you paste a caption into Instagram.
+174|YouTube Tag Generator|Tags from your video title and description, within the 500-character limit.
+175|YouTube Chapters Formatter|Turn notes like “2m30 Intro” into valid YouTube timestamps starting at 0:00.
+176|WhatsApp Click-to-Chat Link|Make a wa.me link (with a pre-filled message) for bios, posters and QR codes.
+177|UTM Link Builder|Add utm_source, medium and campaign tags so you can track clicks.
+178|Hashtag & Mention Extractor|Pull all #hashtags and @mentions out of posts or comments.
+179|Social Bio Generator|Five ready-to-use Instagram / LinkedIn bios from a few keywords.
+180|JSON Minifier|Squash JSON onto one line and see the bytes saved.
+181|JSON Validator|Check JSON and get the exact line and column of any error.
+182|JSON to YAML|Convert JSON into clean, readable YAML.
+183|YAML to JSON|Turn YAML config files into formatted JSON.
+184|JSON to XML|Convert JSON objects into well-formed XML.
+185|XML to JSON|Turn XML (RSS, config, SOAP) into JSON. Attributes become @keys.
+186|XML Formatter|Pretty-print or minify XML with proper indentation.
+187|HTML Beautifier|Indent messy HTML so it is readable again.
+188|HTML Minifier|Strip comments and whitespace from HTML.
+189|JavaScript Minifier (light)|Remove comments and extra whitespace from JS safely (no renaming).
+190|CSS Beautifier|Re-indent minified CSS into one rule per line.
+191|JSON to TypeScript|Generate TypeScript interfaces from a JSON sample.
+192|Sort JSON Keys|Alphabetise object keys at every level, for clean diffs.
+193|JSON Path Query|Pull values out of JSON with a path like data.items[0].name or items[*].id.
+194|String Escape / Unescape|Escape text for JSON, JavaScript, SQL, CSV or regex, or unescape JSON strings.
+195|Base32 Encode / Decode|RFC 4648 Base32, used by 2FA secrets and more.
+196|Base58 Encode / Decode|Bitcoin-style Base58 with no confusing 0/O/I/l characters.
+197|URL Parser|Break a URL into protocol, host, path, query parameters and hash.
+198|Query String ↔ JSON|a=1&b=two ↔ {"a":"1","b":"two"}, both ways.
+199|User-Agent Parser|Browser, version, OS and device from any user-agent string (yours by default).
+200|cURL to fetch()|Convert a curl command into JavaScript fetch code.
+201|HTTP Status Code Lookup|What does 403 or 502 mean? Plain-English meaning of any status code.
+202|MIME Type Lookup|File extension ↔ Content-Type, e.g. .webp → image/webp.
+203|Chmod Calculator|755 ↔ rwxr-xr-x, with who can read, write and run.
+204|Line Ending Converter|Convert between Windows (CRLF) and Unix/Mac (LF) line endings.
+205|HTML to Markdown|Convert HTML (headings, links, lists, bold) into Markdown.
+206|SQL Minifier|Strip comments and whitespace from SQL queries.
+207|.gitignore Generator|A ready .gitignore for Node, Python, Java, Android, Flutter and OS junk.
+208|.env ↔ JSON|Convert KEY=value .env files to JSON and back.
+209|Meta & Open Graph Tags|SEO title, description and social share tags for any page, ready to paste.
+210|robots.txt Generator|Allow or block crawlers and AI bots, and point to your sitemap.
+211|Sitemap.xml Generator|Paste your page URLs and get a valid sitemap.xml file.
+212|JSON Compare|Find added, removed and changed keys between two JSON documents (separate with ===).
+213|Semver Compare|Compare two versions (e.g. 1.10.0 vs 1.9.3) and see which is newer.
+214|IP Subnet Calculator|CIDR to network, broadcast, mask, host range and host count.
+215|Regex Escape|Escape special characters so text matches literally in a regex.
+216|Mock JSON Data Generator|Realistic sample users, products or orders as JSON for testing APIs and UIs.
+217|CSV Viewer|Open any CSV as a clean, scrollable table.
+218|CSV to Markdown Table|Turn CSV into a GitHub-ready Markdown table.
+219|CSV to HTML Table|Clean HTML <table> markup from CSV, optionally with styling.
+220|Sort CSV|Sort rows by any column, A→Z or by number.
+221|Filter CSV Rows|Keep only rows where a column matches, contains, or is above / below a value.
+222|Remove Duplicate Rows|Drop repeated rows, either fully identical or by a key column.
+223|Pick & Reorder CSV Columns|Keep only the columns you need, in the order you want.
+224|Transpose CSV|Swap rows and columns.
+225|Change CSV Delimiter|Convert between comma, semicolon, tab (TSV) and pipe separated files.
+226|Group & Summarise CSV|Like a pivot: count, sum or average a column for each group.
+227|CSV Column Summary|For every column: type, empty cells, unique values, min, max and average.
+228|Clean CSV (Empty Rows & Spaces)|Remove blank rows and columns and trim stray spaces in every cell.
+229|Random Sample of Rows|Pick N random rows from a large CSV, for testing or surveys.
+230|JSON to Table|See a JSON array of objects as a table, and copy it as CSV.
+231|Flatten / Unflatten JSON|Nested JSON ↔ dotted keys like address.city, handy for spreadsheets.
+232|JSON Lines ↔ JSON Array|Convert .jsonl / NDJSON logs into a JSON array, or back.
+233|SQL INSERTs to CSV|Extract the rows from INSERT INTO statements into a CSV table.
+234|Fake Data Generator (CSV)|Indian names, emails, phones, cities, students or orders as CSV for practice.
+235|Statistics Calculator|Mean, median, mode, standard deviation, quartiles and more for a list of numbers.
+236|Correlation & Regression|Pearson r, R² and the best-fit line y = mx + c from two columns of numbers.
+237|Excel to CSV|Convert .xlsx sheets to CSV, one file per sheet. No Excel needed.
+238|Excel to JSON|Every sheet of an .xlsx as an array of row objects keyed by the header.
+239|CSV to Excel|Make a real .xlsx with a bold, frozen header row and sized columns.
+240|JSON to Excel|A JSON array of objects to a formatted .xlsx spreadsheet.
+241|Merge CSV Files|Stack several CSV files with the same columns into one.
+242|Split CSV File|Break a big CSV into smaller files of N rows each (header kept), zipped.
+243|Contacts (VCF) to CSV / Excel|Export phone contacts (.vcf) to a spreadsheet you can edit.
+244|CSV / Excel to Contacts (VCF)|Turn a name, phone, email list into a .vcf you can import on any phone.
+245|Simple Interest Calculator|Interest and total amount on a loan or deposit with simple interest.
+246|Compound Interest Calculator|Growth with yearly, quarterly, monthly or daily compounding.
+247|PPF Calculator|Public Provident Fund maturity over 15+ years at the current rate.
+248|EPF Calculator|Provident fund corpus at retirement from your basic salary and contributions.
+249|NPS Calculator|National Pension System corpus, lump sum and monthly pension estimate.
+250|HRA Exemption Calculator|How much of your HRA is tax-free (old regime), metro or non-metro.
+251|Gratuity Calculator|Gratuity payable after 5+ years of service (Payment of Gratuity Act).
+252|Retirement Planner|How big a corpus you need, and the monthly SIP to get there.
+253|Inflation Calculator|What today's money will be worth, or cost, in the future.
+254|CAGR Calculator|Compound annual growth rate between a start and end value.
+255|ROI Calculator|Return on investment, total and per year.
+256|Break-Even Calculator|Units you must sell to cover fixed costs, and the break-even revenue.
+257|Discount Calculator|Final price after one or two stacked discounts, and what you save.
+258|Bill Split & Tip|Split a restaurant bill with tip and tax among friends.
+259|VAT / Sales Tax Calculator|Add or remove VAT or sales tax at any rate (for non-GST countries).
+260|Depreciation Calculator|Straight-line or written-down value depreciation, year by year.
+261|Hourly ↔ Salary Converter|Turn an hourly rate into monthly and yearly pay, or the other way.
+262|Freelance Rate Calculator|What to charge per hour to hit your target income after costs and time off.
+263|Sukanya Samriddhi Calculator|SSY maturity for a girl child: 15 years of deposits, matures at 21.
+264|SWP Calculator|Systematic withdrawal: how long your corpus lasts with monthly withdrawals.
+265|Loan Prepayment Savings|How much interest and how many EMIs a part-prepayment saves.
+266|Rent vs Buy Calculator|Compare total wealth after N years if you rent and invest, or buy a home.
+267|Stock Average Calculator|Average buy price after buying more shares at different prices.
+268|Capital Gains Tax (Equity)|STCG 20% / LTCG 12.5% above ₹1.25 lakh on listed shares and equity funds.
+269|50/30/20 Budget Planner|Split your take-home pay into needs, wants and savings.
+270|Savings Goal Calculator|How much to save each month to reach a goal by a date.
+271|Gold Price by Karat|Price for 24K, 22K, 18K and 14K gold with making charges and GST.
+272|Credit Card Interest Calculator|What paying only the minimum costs you, and how long it takes.
+273|CM to Inches Converter|Convert cm to in instantly, with a handy table.
+274|Inches to CM Converter|Convert in to cm instantly, with a handy table.
+275|KG to Pounds Converter|Convert kg to lb instantly, with a handy table.
+276|Pounds to KG Converter|Convert lb to kg instantly, with a handy table.
+277|KM to Miles Converter|Convert km to mi instantly, with a handy table.
+278|Miles to KM Converter|Convert mi to km instantly, with a handy table.
+279|Feet to Meters Converter|Convert ft to m instantly, with a handy table.
+280|Meters to Feet Converter|Convert m to ft instantly, with a handy table.
+281|Celsius to Fahrenheit Converter|Convert °C to °F instantly, with a handy table.
+282|Fahrenheit to Celsius Converter|Convert °F to °C instantly, with a handy table.
+283|Acres to Cents Converter|Convert acre to cent instantly, with a handy table.
+284|Cents to Square Feet Converter|Convert cent to sq ft instantly, with a handy table.
+285|Square Feet to Square Meters Converter|Convert sq ft to m² instantly, with a handy table.
+286|Square Meters to Square Feet Converter|Convert m² to sq ft instantly, with a handy table.
+287|Hectares to Acres Converter|Convert ha to acre instantly, with a handy table.
+288|Gaj (Sq Yard) to Square Feet Converter|Convert gaj to sq ft instantly, with a handy table.
+289|Liters to Gallons (US) Converter|Convert L to gal instantly, with a handy table.
+290|Gallons (US) to Liters Converter|Convert gal to L instantly, with a handy table.
+291|ML to Cups Converter|Convert ml to cups instantly, with a handy table.
+292|Grams to Ounces Converter|Convert g to oz instantly, with a handy table.
+293|MB to GB Converter|Convert MB to GB instantly, with a handy table.
+294|GB to MB Converter|Convert GB to MB instantly, with a handy table.
+295|KM/H to MPH Converter|Convert km/h to mph instantly, with a handy table.
+296|MPH to KM/H Converter|Convert mph to km/h instantly, with a handy table.
+297|Height Converter (ft/in ↔ cm)|5 ft 8 in ↔ 172.7 cm, for forms, visas and matrimony profiles.
+298|Time Zone Converter|A time in India shown in London, New York, Dubai, Tokyo and more.
+299|Add / Subtract Days from a Date|What date is 90 days from today? Or 6 months before an exam?
+300|Working Days Calculator|Business days between two dates, skipping weekends (and Saturdays if you like).
+301|Week Number & Day of Year|ISO week number, day of the year and quarter for any date.
+302|Days Until (Countdown)|Days, weeks and hours left until an exam, birthday or trip.
+303|Random Number Generator|Fair random numbers in any range, with or without repeats.
+304|Dice Roller|Roll any number of dice (d4–d100) with totals.
+305|Coin Flip|Heads or tails? Flip one coin or a hundred.
+306|Random Team Generator|Split a list of names into fair random teams or groups.
+307|Fuel Cost & Mileage Calculator|Trip fuel cost, cost per km and cost split per person.
+308|Speed, Distance & Time|Enter any two and get the third.
+309|Which Pack Is Cheaper?|Compare price per kg / litre / unit across two pack sizes.
+310|Time Duration Calculator|Add up times like 1:45 + 2:30 + 0:50, or find the gap between two clock times.
+311|Shoe Size Converter|India/UK, US, EU and foot length in cm.
+312|BMI Calculator|Body mass index with the Asian-Indian cut-offs and a healthy weight range.
+313|Calorie (TDEE) Calculator|Daily calories to maintain, lose or gain weight (Mifflin-St Jeor).
+314|Water Intake Calculator|How much water to drink a day for your weight, activity and climate.
+315|Ideal Body Weight|Ideal weight by the Devine, Robinson and Miller formulas.
+316|Body Fat % (Navy Method)|Estimate body fat from a tape measure: neck, waist (and hip for women).
+317|Scientific Calculator|Type any expression: trig, logs, powers, roots, factorials, π and e.
+318|Marks Percentage Calculator|Percentage from marks scored, with the grade and what you need for the next one.
+319|Final Exam Score Needed|What you must score in the final to hit your target overall grade.
+320|Weighted Average Calculator|Average of scores with different weights or credits (value, weight per line).
+321|US GPA Calculator (4.0)|GPA on the 4.0 scale from letter grades and credits, for US applications.
+322|Quadratic Equation Solver|Roots of ax² + bx + c = 0, real or complex, with the discriminant and vertex.
+323|Simultaneous Equations Solver|Solve 2 or 3 linear equations like 2x + 3y = 13.
+324|Matrix Calculator|Determinant, inverse, transpose and A×B for matrices up to 6×6.
+325|Fraction Calculator|Add, subtract, multiply and divide fractions like 3/4 + 5/6, simplified.
+326|LCM & HCF (GCD) Calculator|Least common multiple and highest common factor of any list of numbers.
+327|Prime Checker & Factorisation|Is it prime? Prime factors, all divisors and the next prime.
+328|Permutations & Combinations|nPr, nCr, and with repetition, for probability homework.
+329|Probability Calculator|P(A and B), P(A or B), not A, and at-least-once over repeated trials.
+330|Percentage Error Calculator|Experimental vs true value: absolute, relative and percent error for lab reports.
+331|Significant Figures & Scientific Notation|Count sig figs, round to N sig figs and write numbers in scientific notation.
+332|Triangle Calculator|Area, perimeter, angles and type from three sides (Heron's formula).
+333|Area & Perimeter of Shapes|Circle, rectangle, square, triangle, trapezium, parallelogram and ellipse.
+334|Volume & Surface Area|Cube, cuboid, sphere, cylinder, cone, hemisphere and pyramid.
+335|AP & GP Series Calculator|nth term and sum of arithmetic and geometric progressions.
+336|Z-Score & Percentile|Standard score of a value and the percentile it falls at (normal curve).
+337|Ohm's Law Calculator|V = IR and power P = VI. Enter any two values (0 = solve).
+338|Kinematics (SUVAT) Solver|Motion with constant acceleration: final velocity, distance and time.
+339|Periodic Table Lookup|Atomic number, symbol, name and mass of any element, by name, symbol or number.
+340|Molar Mass Calculator|Molecular weight of formulas like H2SO4, Ca(OH)2 or C6H12O6.
+341|JPG to PNG|Convert JPG images to PNG in bulk.
+342|PNG to JPG|Convert PNG images to JPG in bulk, with a white background for transparency.
+343|WebP to JPG|Convert WebP images to JPG in bulk, with a white background for transparency.
+344|WebP to PNG|Convert WebP images to PNG in bulk.
+345|JPG to WebP|Convert JPG images to WebP in bulk.
+346|PNG to WebP|Convert PNG images to WebP in bulk.
+347|GIF to PNG|Convert GIF images to PNG in bulk.
+348|GIF to JPG|Convert GIF images to JPG in bulk, with a white background for transparency.
+349|BMP to JPG|Convert BMP images to JPG in bulk, with a white background for transparency.
+350|BMP to PNG|Convert BMP images to PNG in bulk.
+351|AVIF to JPG|Convert AVIF images to JPG in bulk, with a white background for transparency.
+352|AVIF to PNG|Convert AVIF images to PNG in bulk.
+353|SVG to PNG|Convert SVG images to PNG in bulk.
+354|SVG to JPG|Convert SVG images to JPG in bulk, with a white background for transparency.
+355|PNG to ICO|Convert PNG images to ICO in bulk (multi-size icon file).
+356|JPG to ICO|Convert JPG images to ICO in bulk (multi-size icon file).
+357|PNG to BMP|Convert PNG images to BMP in bulk.
+358|JPG to BMP|Convert JPG images to BMP in bulk.
+359|Flip / Mirror Image|Mirror photos horizontally (selfies!) or flip them vertically.
+360|Black & White Converter|Proper grayscale, or pure black-and-white for scanned documents.
+361|Round / Squircle Corners|Rounded or Apple-style squircle corners on any image, with transparency.
+362|Circle Crop|Crop a photo into a circle with a transparent background, ready for DPs.
+363|Add Border / Frame|Put a solid border around photos, in any colour and thickness.
+364|Make Square (No Crop)|Fit any photo into a square with blurred or solid padding, for Instagram/WhatsApp.
+365|Pixelate / Censor Image|Pixelate a whole image for a retro look, or to hide details.
+366|Sharpen Image|Make soft or slightly blurry photos crisper.
+367|Photo to Pencil Sketch|Turn a photo into a pencil drawing.
+368|Emboss Effect|Raised, metal-stamped look.
+369|Posterize|Reduce colours to a few flat bands, pop-art style.
+370|Duotone Effect|Two-colour Spotify-style duotone from any photo.
+371|Vignette|Darken the edges to draw the eye to the centre.
+372|Reduce Noise (Median)|Clean grainy low-light photos and scans with a median filter.
+373|Glitch Effect|RGB-split, scan-line glitch art for posters and thumbnails.
+374|Remove White Background|Make white (or any flat colour) transparent: perfect for signatures and logos.
+375|Photo Collage / Grid Maker|Arrange 2–16 photos into a neat grid with gaps and rounded corners.
+376|Join Images Side by Side|Stitch photos horizontally or vertically into one image (before/after, screenshots).
+377|Split Image into Grid (Instagram)|Cut one photo into a 3×1, 3×3 or any grid of tiles for a seamless Instagram profile.
+378|Meme Generator|Classic top and bottom meme text in bold white Impact-style letters.
+379|Add Text to Image|Captions, quotes or labels on photos, with a soft background band for readability.
+380|Image to ASCII Art|Turn a picture into text art made of characters.
+381|Image Info & Colours|Dimensions, megapixels, aspect ratio, file size and average colour of images.
+382|Compare Two Images (Diff)|Highlight every pixel that differs between two versions of an image.
+383|Change Image DPI|Set JPG DPI to 72, 150, 200 or 300 for print shops and form uploads, without resizing.
+384|Image to Base64|Data URI and CSS / HTML snippets for embedding small images in code.
+385|Base64 to Image|Paste a data URI or raw Base64 and get the image file back.
+386|YouTube Thumbnail Resizer|Resize any photo to 1280×720 for YouTube Thumbnail, cropped or padded with a blur.
+387|Instagram Post (4:5) Resizer|Resize any photo to 1080×1350 for Instagram Post (4:5), cropped or padded with a blur.
+388|Instagram / WhatsApp Story Resizer|Resize any photo to 1080×1920 for Instagram / WhatsApp Story, cropped or padded with a blur.
+389|WhatsApp DP (No Crop) Resizer|Resize any photo to 640×640 for WhatsApp DP (No Crop), cropped or padded with a blur.
+390|LinkedIn Banner Resizer|Resize any photo to 1584×396 for LinkedIn Banner, cropped or padded with a blur.
+391|X / Twitter Header Resizer|Resize any photo to 1500×500 for X / Twitter Header, cropped or padded with a blur.
+392|Facebook Cover Resizer|Resize any photo to 851×315 for Facebook Cover, cropped or padded with a blur.
+393|YouTube Channel Banner Resizer|Resize any photo to 2560×1440 for YouTube Channel Banner, cropped or padded with a blur.
+394|CSS Box Shadow Generator|Soft, layered shadows (like modern apps) with copy-ready CSS.
+395|Squircle Shape Generator|Apple-style continuous-corner squircle as SVG path and CSS (corner-shape) for icons and cards.
+396|Glassmorphism CSS Generator|Frosted-glass cards: blur, tint, border and shadow in one snippet.
+397|Neumorphism CSS Generator|Soft UI raised or pressed surfaces from one base colour.
+398|Colour Name Finder|The closest named colour (sage, terracotta, forest green…) to any hex code.
+399|Tints & Shades Generator|10 lighter tints and 10 darker shades of any colour.
+400|Colour Harmony (Complementary, Triadic…)|Complementary, analogous, triadic, split and tetradic schemes from one colour.
+401|Random Colour Generator|Random pleasant colours (pastel, vivid, earthy or any) with hex codes.
+402|HEX to RGB Converter|#4f8a5b → rgb(79, 138, 91), plus the CSS rgb() with alpha.
+403|RGB to HEX Converter|rgb(79, 138, 91) → #4f8a5b, one or many at a time.
+404|Colour Mixer / Blender|Blend two colours in any ratio and get every step between them.
+405|Tailwind / Material Colour Scale|Generate a 50–950 scale from one brand colour, as Tailwind config and CSS variables.
+406|Colour Blindness Simulator|See your design or chart as people with protanopia, deuteranopia or tritanopia do.
+407|Fluid Typography (CSS clamp)|Font sizes that scale smoothly between mobile and desktop using clamp().
+408|Type Scale Generator|Harmonious heading sizes (h1–h6) from a base size and ratio, as CSS.
+409|Aspect Ratio Calculator|Simplify a size to its ratio, or find the missing width/height (e.g. 16:9 at 1440 wide).
+410|PX ↔ REM / EM Converter|Convert pixel sizes to rem (and back) for any root font size.
+411|SVG Optimizer|Shrink SVG files: strip editor metadata, comments and extra precision.
+412|SVG to CSS Data URI|Use an SVG as a CSS background without a separate file (URL-encoded, smaller than Base64).
+413|Placeholder Image Generator|Dummy images of any size with dimensions printed on them, for mock-ups.
+414|Background Pattern Generator|Dots, grid, stripes and checks as pure CSS plus a tileable PNG.
+415|SVG Wave Generator|Smooth wave dividers for website sections, as SVG.
+416|Blob Shape Generator|Random organic blob shapes for backgrounds and avatars, as SVG.
+417|Letter / Emoji Icon Maker|Make an app icon or avatar from initials or an emoji on a squircle background.
+418|CSS Button Generator|Good-looking buttons (solid, soft, outline, gradient) with hover states.
+419|Gradient Text CSS|Colourful gradient headings with background-clip: text.
+420|CSS Triangle & Arrow|Pure CSS triangles for tooltips and arrows, in any direction.
+421|PDF to JPG|Save every PDF page as a JPG image, in the sharpness you need.
+422|PDF to PNG|Save every PDF page as a PNG image, in the sharpness you need.
+423|PDF to WebP|Save every PDF page as a WebP image, in the sharpness you need.
+424|JPG to PDF|Combine JPG images into one PDF, A4 or fitted to each image.
+425|PNG to PDF|Combine PNG images into one PDF, A4 or fitted to each image.
+426|WebP to PDF|Combine WebP images into one PDF, A4 or fitted to each image.
+427|PDF to Markdown|Readable Markdown from a PDF, with headings guessed from font size.
+428|PDF to HTML|A simple, clean HTML page with the text of each PDF page.
+429|PDF Table to Excel / CSV|Pull tables out of text-based PDFs (bank statements, mark sheets) into CSV and Excel.
+430|Markdown to PDF|Notes, READMEs or assignments in Markdown to a clean A4 PDF.
+431|CSV / Table to PDF|Print a CSV as a neat table PDF (landscape for wide tables).
+432|HTML to PDF|HTML and CSS to a printable PDF with real text, links, tables and pictures.
+433|Extract Odd / Even Pages|Keep only odd or only even pages (handy for manual double-sided printing).
+434|Insert Blank Pages|Add empty pages after every page, or at a page you choose (for notes or printing).
+435|Duplicate PDF Pages|Repeat pages N times, e.g. to print several copies of a form on one PDF.
+436|Split PDF Every N Pages|Cut a long PDF into equal chunks (e.g. every 2 pages), zipped.
+437|Merge Front & Back Scans|Interleave a fronts PDF and a backs PDF (even reversed) into one correctly ordered document.
+438|Split Scanned Pages in Half|Book scans with two pages per sheet → one page each (left/right split).
+439|Crop PDF Margins|Trim white margins from every page by a percentage.
+440|Resize PDF to A4 / Letter|Scale every page to one paper size so the whole document prints evenly.
+441|Multiple Pages per Sheet (N-up)|Put 2, 4, 6 or 9 pages on each A4 sheet to save paper when printing notes.
+442|Add Margins to PDF|Add white space around every page, e.g. for binding or annotations.
+443|Add Header & Footer to PDF|Stamp a header, footer and page numbers (e.g. “Roll no. 21AD001 · Page 3 of 10”).
+444|Bates Numbering|Legal-style sequential stamps (ABC000001…) on every page.
+445|PDF Background Colour|Put a soft background colour behind every page (e.g. sepia for easier reading).
+446|Add Signature / Logo to PDF|Place a signature, stamp or logo image on chosen pages of a PDF.
+447|Add QR Code to PDF|Stamp a QR code (link, ID or verification text) on every page.
+448|Flatten PDF Forms|Lock filled-in form fields into the page so they can't be edited.
+449|Remove PDF Annotations|Strip comments, highlights, links and sticky notes from every page.
+450|Fill PDF Form|List a PDF's form fields, then fill them from simple “Field: value” lines.
+451|PDF Info & Properties|Pages, page sizes, title, author, creator app, encryption and form fields.
+452|PDF Word Counter|Words, characters and reading time of a PDF, per page and in total.
+453|Search Inside PDF|Find every match of a word or phrase, with page numbers and context.
+454|Compare Two PDFs (Text)|Line-by-line text differences between two versions of a document.
+455|Extract Links from PDF|Every clickable link and URL mentioned in a PDF.
+456|PDF to Text Files (Per Page)|One .txt file per page, zipped. Good for feeding notes into other tools.
+457|PDF to One Long Image|Stack all pages into one tall image, easy to share on WhatsApp.
+458|PDF Page Thumbnails Sheet|All pages as a grid of thumbnails on one image, for a quick overview.
+459|PDF to Black & White|Convert a colour PDF to grayscale to save ink when printing.
+460|PDF Dark Mode|Invert pages for comfortable night reading (images stay mostly natural).
+461|Redact PDF (Black Out Text)|Permanently black out words like phone numbers or Aadhaar numbers. Pages become images so text can't be recovered.
+462|MP4 to WEBM|Open web format for sites and Discord.
+463|WEBM to MP4|Turn WebM screen recordings into MP4 that plays everywhere.
+464|MOV to MP4|iPhone and Mac videos to universal MP4.
+465|AVI to MP4|Old AVI clips to modern MP4.
+466|MKV to MP4|MKV movies to MP4 for phones and TVs.
+467|WMV to MP4|Windows Media video to MP4.
+468|FLV to MP4|Flash video to MP4.
+469|3GP to MP4|Old phone videos to MP4.
+470|MP4 to MOV|MP4 to QuickTime MOV for Apple apps.
+471|MP4 to MKV|MP4 to MKV container.
+472|MP4 to AVI|MP4 to AVI for older players.
+473|Video Converter|Any video to MP4, WebM, MOV, MKV or AVI.
+474|Compress Video|Type any size in KB or MB, choose a percentage, or pick a quality. No limits.
+475|Trim Video|Cut a clip out of a video by start and end time.
+476|Mute Video|Remove the sound from a video, instantly.
+477|Rotate Video|Fix sideways phone videos: rotate 90°, 180° or 270°.
+478|Flip / Mirror Video|Mirror a selfie video or flip it upside down.
+479|Resize Video|Scale a video to 1080p, 720p, 480p or a custom width.
+480|Crop Video|Crop to 9:16 Reels, 1:1 square, 4:5 or 16:9 from the centre.
+481|Change Video Speed|Slow motion or fast forward, with the sound kept in sync.
+482|Reverse Video|Play a clip backwards. Best for short clips under a minute.
+483|Loop Video|Repeat a clip 2 to 10 times in one file.
+484|Boomerang Maker|Forward then backward loop, like Instagram Boomerang.
+485|Video to GIF|Turn a clip into a crisp, small animated GIF.
+486|Video to Animated WebP|Animated WebP: smaller than GIF with full colour.
+487|Video to MP3|Pull the soundtrack out of any video as MP3.
+488|Extract Audio from Video|Save a video's sound as WAV, M4A, OGG or FLAC.
+489|Change Video FPS|Convert frame rate to 24, 30 or 60 fps.
+490|Vertical Video (Blur Background)|Fit a landscape clip into 9:16 with a blurred fill, for Reels and Shorts.
+491|Black & White Video|Classic monochrome or sepia look for any clip.
+492|Video Brightness & Contrast|Brighten dark clips, boost contrast or saturation.
+493|Video Denoiser|Clean grainy low-light footage.
+494|Timelapse Maker|Speed a long clip up 5× to 50× into a timelapse.
+495|Video Fade In / Out|Smooth fade from and to black, picture and sound.
+496|Blur Video|Blur the whole frame, e.g. for a background loop.
+497|Video Volume Booster|Make a quiet video louder, or turn it down.
+498|Video Thumbnail Grabber|Save one full-quality frame at any second as JPG or PNG.
+499|Merge Videos|Join clips end to end in the order you add them, scaled to match.
+500|Add / Replace Audio in Video|Put music or a voice-over on a video. Drop one video and one audio file.
+501|Watermark Video (Logo)|Stamp your logo on a video in any corner, with opacity.
+502|Split Video into Parts|Cut a long video into equal parts, e.g. 30-second WhatsApp Status clips.
+503|WAV to MP3|Convert WAV audio to MP3 that plays anywhere.
+504|M4A to MP3|Convert M4A audio to MP3 that plays anywhere.
+505|OGG to MP3|Convert OGG audio to MP3 that plays anywhere.
+506|FLAC to MP3|Convert FLAC audio to MP3 that plays anywhere.
+507|AAC to MP3|Convert AAC audio to MP3 that plays anywhere.
+508|OPUS to MP3|Convert OPUS audio to MP3 that plays anywhere.
+509|WMA to MP3|Convert WMA audio to MP3 that plays anywhere.
+510|WEBM to MP3|Convert WEBM audio to MP3 that plays anywhere.
+511|MP3 to WAV|Convert MP3 audio to WAV.
+512|MP3 to OGG|Convert MP3 audio to OGG.
+513|MP3 to M4A|Convert MP3 audio to M4A.
+514|WAV to FLAC|Convert WAV audio to FLAC, lossless.
+515|FLAC to WAV|Convert FLAC audio to WAV.
+516|M4A to WAV|Convert M4A audio to WAV.
+517|MP3 to FLAC|Convert MP3 audio to FLAC, lossless.
+518|Audio Converter|Any audio (or video) to MP3, WAV, M4A, OGG, FLAC or Opus.
+519|Compress Audio|Make MP3s any size you type, or choose a quality.
+520|Audio Fade In / Out|Smooth fade at the start and end of a track.
+521|Remove Silence|Cut long pauses and dead air from recordings.
+522|Stereo to Mono|Mix both channels into one (half the size).
+523|Bass Booster|Add punch to the low end of any song.
+524|Audio Equalizer|Quick bass, mid and treble control.
+525|Echo & Reverb|Add hall, room or canyon echo.
+526|Pitch Shifter|Change key without changing speed (−12 to +12 semitones).
+527|Voice Changer|Chipmunk, deep, robot, telephone, radio and more.
+528|Audio Noise Reduction|Reduce hiss, hum and background noise.
+529|8D Audio Maker|Spin the sound around your head (use headphones).
+530|Vocal Remover (Karaoke)|Cancel centred vocals for a karaoke track. Works best on stereo studio songs.
+531|Normalize Loudness|Even out volume to the streaming standard (−14 LUFS).
+532|Reverse Audio|Play any sound backwards.
+533|Dynamic Range Compressor|Tame peaks so quiet and loud parts sit together.
+534|Add Silence / Padding|Add quiet time before or after a track.
+535|Change Sample Rate|Resample to 8, 16, 22, 44.1 or 48 kHz.
+536|Ringtone Maker|Cut the best 30 seconds of a song into a ringtone, with fades (MP3 or iPhone M4R).
+537|Loop Audio|Repeat a track or beat 2 to 20 times.
+538|Audio Joiner|Join songs or voice clips into one file, with optional crossfade.
+539|Split Audio into Parts|Cut a long recording into equal chunks, e.g. 10-minute parts.
+540|Tone Generator|Pure sine, square, saw or triangle tones from 20 Hz to 20 kHz.
+541|White / Pink / Brown Noise|Sleep, focus and baby-calming noise, any length.
+542|Binaural Beats Generator|Delta, theta, alpha or beta beats for headphones.
+543|Metronome Track|A click track at any BPM and time signature, to practise with.
+544|Phone Keypad Tones (DTMF)|Turn a number into the beeps a phone keypad makes.
+545|Waveform Image|A clean PNG of a track's waveform, for covers, posts and thumbnails.
+546|Spectrogram|See the frequencies in a recording over time.
+547|BPM Detector|Find the tempo of a song in beats per minute.
+548|SRT to VTT|Convert SubRip subtitles to WebVTT for web players.
+549|VTT to SRT|Convert WebVTT captions to SRT for VLC and editors.
+550|Subtitle Sync / Shift|Fix out-of-sync subtitles by shifting every line.
+551|Subtitle Speed / FPS Fix|Stretch timings when subtitles drift (e.g. 25 → 23.976 fps).
+552|Subtitles to Transcript|Strip timings to get a clean, readable transcript.
+553|Text to SRT Subtitles|Turn a script into timed subtitles at a reading speed.
+554|Timecode Converter|Seconds ⇄ HH:MM:SS ⇄ frames at any frame rate.
+555|Video File Size Calculator|Estimate file size from bitrate and length, or the bitrate to hit a size.
+556|Audio Bitrate & Size Calculator|MP3/WAV size for a length, or minutes that fit in a size.
+557|Total Duration of Media Files|Add up the running time of many songs, lectures or clips.
+558|Photo EXIF Viewer|See camera, lens, settings, date and GPS hidden in a photo.
+559|GIF to MP4|Turn a heavy GIF into a tiny MP4 that plays everywhere.
+560|GIF to WebM|GIF to WebM video for websites.
+561|Compress GIF|Shrink a GIF to any size you type, or by quality.
+562|Change GIF Speed|Speed a GIF up or slow it down.
+563|Reverse GIF|Play a GIF backwards, or forward-and-back.
+564|Resize / Crop GIF|Resize a GIF, or crop it square, keeping the animation.
+565|Animated WebP to GIF|Convert animated WebP stickers to GIF.
+566|GIF to Frames (PNG)|Split a GIF into every frame as PNG images.
+567|Photo Slideshow Maker|Turn photos (plus an optional song) into an MP4 slideshow.
+568|Images to GIF|Make an animated GIF from a set of images.
+569|Audio + Image to Video|Put a song or podcast over a cover image, ready for YouTube.
+570|Screen Recorder|Record your screen, a window or a tab, with sound. No install, no watermark.
+571|Webcam Video Recorder|Record a video message from your camera and mic.
+572|Voice Recorder|Record your voice for notes, demos or voice-overs.
+573|Camera Photo Booth|Snap a photo from your webcam after a countdown, mirrored or not.
+574|Encrypt File|Lock any file with a password (AES-256-GCM). Only that password opens it.
+575|Decrypt File|Open a .tvenc file made by Encrypt File, with its password.
+576|HMAC Generator|HMAC-SHA256/384/512 signatures for webhooks and APIs.
+577|2FA Code Generator (TOTP)|Live 6-digit authenticator codes from a 2FA secret, like Google Authenticator.
+578|Passphrase Generator|Memorable multi-word passphrases with real entropy (diceware-style).
+579|Random PIN Generator|Secure random PINs that avoid easy patterns like 1234 or 1111.
+580|API Key / Token Generator|Random secrets in hex, Base64url or alphanumeric, with a prefix.
+581|RSA / EC Key Pair Generator|Generate public and private keys in PEM format, on your device.
+582|JWT Generator / Verifier|Sign a JSON payload as an HS256 JWT, or verify a token's signature.
+583|Hash Identifier|Guess what kind of hash a string is: MD5, SHA-1, bcrypt, SHA-256…
+584|Caesar Cipher|Shift letters to encode or decode, or brute-force every shift.
+585|Vigenère Cipher|Classic keyword cipher to encode or decode messages.
+586|Atbash & XOR Cipher|Mirror-alphabet Atbash, or XOR with a key (shown as hex).
+587|Hide Text in Image (Steganography)|Hide a secret message invisibly inside a PNG, or reveal one.
+588|Suspicious Link Checker|Spot red flags in a URL: look-alike domains, IP hosts, tricks. Offline heuristics.
+589|Email Header Analyzer|Trace an email's route and check SPF, DKIM and DMARC results.
+590|Personal Data Redactor|Mask emails, phones, cards, Aadhaar and PAN in text before you share it.
+591|SSL Certificate Decoder|Read a PEM certificate: domain, issuer, expiry and fingerprint.
+592|UUID / ULID Inspector|Validate a UUID and read its version, variant and timestamp (v1, v6, v7, ULID).
+593|Bulk Password List|Generate many passwords at once as CSV, e.g. for new class accounts.
+594|Card Number Validator|Check card numbers with the Luhn checksum and detect the brand.
+595|Aadhaar Number Validator|Check an Aadhaar number's format and Verhoeff checksum (offline).
+596|PAN Card Validator|Check a PAN's format and see the holder type.
+597|GSTIN Validator|Check a GST number's format and checksum, with state.
+598|IFSC Code Checker|Check an IFSC code's format and read the bank and branch code.
+599|IBAN Validator|Check an international bank account number (mod-97).
+600|ISBN Validator|Check ISBN-10 and ISBN-13 book numbers.
+601|Email Address Validator|Check email syntax and flag typos and throwaway domains (offline).
+602|Vehicle Number Checker (India)|Check an Indian number plate format and read the state.
+603|File to Base64|Encode any file as Base64 or a data: URL.
+604|Base64 to File|Turn Base64 or a data: URL back into a downloadable file.
+605|Hex Viewer|See the raw bytes of any file as a hex dump.
+606|True File Type Detector|Find what a file really is from its bytes, even if renamed.
+607|File Splitter|Cut a big file into smaller parts to send or upload.
+608|File Joiner|Join parts (.001, .002…) back into the original file.
+609|ZIP Contents Viewer|List every file inside a ZIP with sizes, without extracting.
+610|GZIP Compress / Decompress|Make .gz files, or open them.
+611|TAR / TAR.GZ Extractor|Open .tar and .tar.gz archives in the browser.
+612|Create TAR Archive|Bundle files into a .tar or .tar.gz.
+613|Text File Encoding Converter|Fix garbled text: convert UTF-16, Latin-1 or Windows-1252 files to UTF-8.
+614|Compare Two Files|Are two files identical? Shows hashes and the first differing byte.
+615|Duplicate File Finder|Drop many files to find exact duplicates by content, even with different names.
+616|File List to CSV|Make a spreadsheet of file names, types, sizes and dates.
+617|Code Line Counter|Count code, comment and blank lines across source files.
+618|Merge Text Files|Join many .txt/.csv/.md files into one, with optional headers.
+619|Split Text File by Lines|Break a big .txt, .csv or log into files of N lines (keeps CSV header).
+620|Change File Extension|Rename the extension of many files at once (contents unchanged).
+621|File Size Converter|Bytes, KB, MB, GB, TB in both decimal and binary (KiB, MiB).
+622|Download Time Calculator|How long a file takes to download or upload at your speed.
+623|Compress Anything|Drop photos, PDFs, videos, music and GIFs together. One size limit for all of them, in KB or MB.
+624|Voice Studio|28 natural English voices plus Hindi, Spanish and Italian. Give every line its own speaker, speed and pause, then export.
+625|Text to Speech|Paste text, pick a voice, get clear natural English as MP3, with optional subtitles.
+626|Podcast & Dialogue Maker|Write “Asha: hello” style lines. Each name gets its own voice, mixed into one episode.
+627|Audiobook Maker|Turn a PDF or text file into an audiobook, one MP3 per chapter.
+628|Read Aloud|Listen to any text or PDF while each word lights up. Click a sentence to jump there.
+629|Video Voice-over|Add a spoken narration to a video. Paste a script, or timed subtitles to match each scene.
+630|Subtitles to Speech|Turn an SRT file into audio that keeps every line at its own time.
+631|Pronunciation Guide|Hear any English word in American and British, slowly or at full speed, with its phonetic spelling.
+632|Voice Blender|Mix two voices into a brand-new one that nobody else has.
+633|Announcement Maker|Station-style announcements: chime, clear voice, hall echo and repeats.
+634|Spelling & Dictation Test|The voice reads your word list, you type, and it marks every answer.
+635|Voicemail & IVR Greetings|Ready-made phone greetings for a shop, clinic or office, spoken by a professional voice.
+636|Sleep Story & Meditation|A slow, soft voice over rain, ocean or a warm hum. Great for calm-down audio.
+637|Compare Voices|Hear the same line in many voices, side by side, to find the right one.
+638|Hindi Text to Speech|हिंदी में बोलने वाली आवाज़ें. Four natural Hindi voices for stories, notices and lessons.
+639|Spanish & Italian Voices|Natural Spanish and Italian speech for lessons, travel phrases and videos.
+640|Translate & Speak|Type English, hear it in Hindi, Spanish or Italian. Handy for travel and practice.
+641|Voice Enhancer|Clean up a recording: less hiss and rumble, clearer words, even volume.
+642|Teleprompter|Scrolling script for filming, with speed control, mirror mode and remote-friendly keys.
+643|Dictation Pad|Talk and it types. Keep adding takes to one note, then copy or save it.
+644|Speaking Pace Coach|Record a practice talk and see your words per minute, long pauses and filler words.
+645|Kitnuvo Studio|Design posts, posters, thumbnails, cards and slides: templates, layers, text effects, cut-outs, brand kit and every export you need.
+646|Whiteboard|An endless board for sticky notes, drawings, flowcharts and mind maps, with arrows that stay joined. Save it as a picture, SVG or PDF.
+647|Video Editor|Cut and join clips on a timeline, with titles, transitions, music, voice-over, automatic captions and MP4 or GIF export.
+648|Photo Editor|Looks, light and colour, crop, text, stickers, object eraser and background cut-out in one place.
+649|Object & Watermark Eraser|Paint over a person, wire, stamp or logo in your photo and it disappears.
+650|Blur & Redact|Blur, pixelate or black out faces, number plates and private details.
+651|Screenshot Studio|Turn a plain screenshot into a polished picture: backdrops, window frames, shadows, arrows and blur.
+652|Browser Mockup|Put any picture inside a clean browser window with your own web address.
+653|Mac Window Frame|Wrap a screenshot in a Mac-style window with a soft shadow.
+654|Windows Window Frame|Wrap a screenshot in a Windows-style title bar and border.
+655|Phone Mockup|Show your app or website inside a phone, ready for a portfolio or store page.
+656|Laptop Mockup|Place a screenshot on a laptop screen for a portfolio or presentation.
+657|Social Image Maker|Design posts, stories, thumbnails and posters from ready designs, with your own photos and text.
+658|Link Preview Image|Make the 1200 × 630 picture that shows when your link is shared.
+659|Profile Picture Maker|Circle crop, new background and a coloured ring for WhatsApp, LinkedIn and Instagram.
+660|PDF Editor|Change the words inside a PDF, fill in and make forms, sign, highlight, comment, move pages and really remove private parts.
+661|Sign PDF|Draw, type or photograph your signature, then place it with the date.
+662|PDF Annotator|Highlight, draw, tick and add notes on any page.
+663|PDF Page Organizer|See every page, drag them into order, turn, delete, copy or pull pages out.
+664|PDF Reader|Read a PDF with search, zoom, two-page view and a night mode.
+665|PDF Presentation Mode|Show PDF slides full screen with a laser pointer, timer and clicker keys.
+666|CSV Studio|Open CSV or Excel like a spreadsheet: edit, sort, filter, clean, chart and save in six formats.
+667|CSV Chart Maker|Column, line, area, ring and dot charts from any table, saved as a picture.
+668|CSV Analyzer|Every column at a glance: type, spread, averages, gaps and the most common values.
+669|JSON Studio|Write, check, repair and explore JSON, with a live tree and one-click YAML, CSV, SQL or TypeScript.
+670|JSON Viewer|Fold, search and copy paths from any JSON, however deep it is.
+671|Markdown Editor|Write on the left, read on the right. Tables, tick lists, formulas and coloured code, saved as a web page or PDF.
+672|Study Room|Turn notes, PDFs and photos into flashcards and quizzes, learn them on the right day and get a plan for every exam.
+673|LaTeX Formula Editor|Type or tap a formula and copy it as a sharp picture, SVG or a Word equation.
+674|Code Playground|HTML, CSS and JavaScript side by side with a live page, console and phone view.
+675|CSS Playground|Change the CSS and watch the page restyle itself straight away.
+676|JavaScript Playground|Run JavaScript and see the console, tables and errors with line numbers.
+677|Batch Image Studio|Resize, crop, recolour, watermark, rename and convert a whole folder of pictures in one go.
+678|Invoice Generator (GST)|A proper GST invoice with your logo, UPI QR code, totals in words and three designs.
+679|Quotation Maker|Send a clear price quote with validity, terms and tax worked out.
+680|Receipt Maker|Rent, fee and payment receipts with the amount in words and a signature line.
+681|Simple Bill Maker|A quick shop bill: items, quantity, price, total. Nothing more.
+682|Proforma Invoice Maker|Show the expected cost before goods are sent, ready for an advance payment.
+683|Purchase Order Maker|Order from a supplier with delivery date, address and approval signature.
+684|Packing Slip Maker|List what was ordered and packed, without prices, for every parcel.
+685|Credit Note Maker|Record a return or refund against an earlier invoice, tax included.
+686|Expense Report Maker|Add up trip or project spending and get a report to sign and claim.
+687|Timesheet Invoice Maker|Bill by the hour: list the work, hours and rate, and send one tidy invoice.
+688|Stopwatch|Laps with best and slowest marked, keyboard keys, and it keeps going if you leave.
+689|Countdown Timer|Run many timers side by side, each with a name, a ring and a gentle bell.
+690|Pomodoro Focus Timer|Focus rounds and breaks, a task list and a week of your focus time.
+691|World Clock & Meeting Planner|Live clocks for any city, and a slider that finds a good time to call.
+692|QR & Barcode Scanner|Scan with your camera or a picture. See where a link really goes before you open it.
+693|Picture Viewer|Flick through a folder of photos with deep zoom, slideshow and iPhone HEIC support.
+694|Folder Overview|See what fills a folder: sizes, file types, the biggest files and exact copies.
+695|Keyboard Tester|Press keys to test your keyboard and get the JavaScript key names.
+696|Browser & Device Info|Your browser, screen, graphics and features on one page, ready to copy into a bug report.
+697|SVG Viewer & Editor|Open or paste an SVG, change its colours with a tap and save it as a sharp picture.
+698|Code to Image|Turn code into a good-looking picture for posts, slides and reports.
+699|CSS Text Shadow Designer|Stack soft, long, neon or outlined shadows on text and copy the CSS.
+700|CSS Border Radius Designer|Drag the corners to make soft cards, leaves, drops and blobs.
+701|Neo-brutalism Designer|Thick lines, hard shadows and loud colours for buttons and cards.
+702|Spacing Scale Maker|A tidy set of spaces for your design, shown on a sample card, as CSS or Tailwind.
+703|Mesh Gradient Maker|Drag colour points to blend a smooth mesh background. Save it as CSS or a 4K picture.
+704|Background Maker|Fresh wallpapers and page backgrounds: waves, hills, bubbles, triangles, rays and more.
+705|Noise & Paper Texture Maker|Film grain, paper, fabric and clouds that repeat without a seam.
+706|Font Pairing Finder|Heading and body fonts that work together, shown in a real layout with your own words.
+707|Font Previewer|Try your words in many fonts at once, or open a font file to see every letter it has.
+708|HEIC to JPG|Open iPhone photos anywhere. Convert as many as you like at full size.
+709|HEIC to PNG|iPhone photos to PNG with nothing lost.
+710|Sepia Photo|Warm old-photograph brown tones, as light or strong as you like.
+711|Invert Colours|Turn a photo into its negative, or a white document into a dark one.
+712|Blur Image|Soften a whole photo, or only the background around the middle.
+713|Hue Shift|Spin every colour round the wheel to recolour a photo or logo.
+714|Gamma & Levels|Lift dark photos or tame bright ones without washing out the colours.
+715|Solarize|Darkroom effect that flips the bright parts of a photo.
+716|Black & White Threshold|Pure black and white for scans, stamps and laser cutting, with automatic shadow handling.
+717|Edge Detection|Find the outlines in a picture. Good for tracing and computer-vision homework.
+718|Halftone Dots|Comic-book and newspaper dots, in one colour or print colours.
+719|Tint with a Colour|Wash a photo or icon in one brand colour, keeping light and shade.
+720|Film Grain|Add natural-looking grain, like a photo shot on film.
+721|Colour-Blind View of a Picture|See your picture, chart or screen the way colour-blind people do.
+722|Signature Extractor|Photograph a signature on paper and get clean ink on a transparent background.
+723|Green Screen Remover|Take out a green, blue or any plain backdrop and leave clean, natural edges.
+724|Letter or Emoji Favicon|Type a letter or emoji and get a favicon in every size a website needs.
+725|App Icon Generator|One picture into every icon size for iPhone, Android, web and Windows, in ready-named folders.
+726|Sprite Sheet Maker|Pack many small pictures into one sheet, with the CSS and JSON positions written for you.
+727|Batch Crop to a Shape|Crop every photo to the same shape, 1:1, 4:5, 16:9 or your own, in one go.
+728|Stitch Screenshots|Join scrolling screenshots into one long picture. Overlapping parts are found and removed.
+729|Add a Caption|Put a clean caption bar above, below or over your photo, with the text sized to fit.
+730|Word to PDF|Turn .docx files into PDFs with their styles, tables, pictures and page layout.
+731|PowerPoint to PDF|One PDF page per slide, with text you can still select and search.
+732|Excel to PDF|Print-ready tables from every sheet, sized to fit the page with headings repeated.
+733|Password Protect PDF|Lock a PDF with a password using strong AES-256 encryption.
+734|Unlock PDF|Take the password off a PDF you can already open, so it stops asking.
+735|Change PDF Password|Swap the old password on a PDF for a new one.
+736|PDF Permissions|Let people read a PDF but not print, copy or edit it.
+737|Extract Images from PDF|Pull every photo and graphic out of a PDF at its original size.
+738|Remove PDF Watermark|Take repeated stamps such as DRAFT or CONFIDENTIAL off your own documents, keeping real text.
+739|PDF Booklet Maker|Rearrange pages so you can print both sides, fold and staple a real booklet.
+740|Add Date to PDF|Stamp today's date, or any date and note, on every page.
+741|PDF Font List|See which fonts a PDF uses and whether they are embedded for printing.
+742|PDF Attachments|Take out files hidden inside a PDF, or attach your own to it.
+743|PDF Structure Viewer|Look inside a PDF: bookmarks, layers, forms, tags and what each part contains.
+744|PDF Version Changer|Check the PDF version, or save it as another one when a printer or portal insists.
+745|PDF Page Sizes|List the size, direction and rotation of every page and spot the odd ones.
+746|Why Is My PDF So Big?|Find what takes up the space, pictures, fonts or hidden data, and how to shrink it.
+747|Profit Margin Calculator|Margin, markup and profit from your cost and selling price.
+748|Markup Calculator|Set a price from cost and markup, and see the margin that leaves you.
+749|Commission Calculator|Flat or stepped sales commission, with an optional base pay.
+750|Revenue Calculator|Work out sales for a month and a year from price, customers and growth.
+751|ROAS Calculator|Return on ad spend, and the lowest return at which you still make money.
+752|Conversion Rate Calculator|Visitors into customers, what each one costs, and what a small lift is worth.
+753|CTR Calculator|Click-through rate from views and clicks, or the clicks you need for a target.
+754|CPM Calculator|Cost per thousand views. Leave the unknown one as 0 and it's worked out.
+755|CPC Calculator|Cost per click, and how many clicks and sales your budget should bring.
+756|Rule of 72 Calculator|How long money takes to double, or lose half its worth to inflation.
+757|Screen Resolution Calculator|Megapixels, shape, sharpness (PPI) and file size for any screen or photo size.
+758|Prime Number Checker|Check numbers up to 40 digits, with the nearest primes on each side.
+759|Factorial Calculator|Exact factorials up to 5,000, every digit, plus zeros and digit count.
+760|Logarithm Calculator|Logs in any base, natural logs and antilogs, with the working shown.
+761|Powers & Roots Calculator|Any power, square root, cube root or nth root in one place.
+762|Modulo Calculator|Remainders for very large numbers, powers mod n and modular inverses.
+763|Random Name Generator|Believable Indian or international names, with emails and phone numbers for testing.
+764|Electricity Bill Calculator|What an appliance costs to run for an hour, a month and a year.
+765|Running Pace Calculator|Pace, speed, split times and finish-time guesses for 5K to a marathon.
+766|Relative Time Calculator|How long ago, or how far away, a date is, in every unit.
+767|Wi-Fi QR Code|Guests scan it and join your Wi-Fi without typing the password.
+768|Contact QR Code|Put your name, phone and email in a QR code that saves straight to contacts.
+769|Barcode Generator|Code 128 and Code 39 barcodes for stock, library cards and labels. One per line.
+770|EAN-13 Barcode|Product barcodes used in Indian and European shops, with the check digit worked out.
+771|UPC-A Barcode|Product barcodes for shops in the US and Canada, with the check digit worked out.
+772|Nano ID Generator|Short, safe, URL-friendly IDs, with the chance of a clash worked out.
+773|HTTP Headers Guide|What every common header does, for requests and responses.
+774|Git Command Finder|Search everyday Git commands by what you want to do.
+775|ASCII Table|All 128 ASCII characters with decimal, hex, octal, binary and names.
+776|Regex Pattern Library|Ready patterns for email, PAN, GSTIN, phone, dates, passwords and more.
+777|Regex Splitter|Break text into pieces wherever a pattern matches.
+778|Regex Extractor|Pull every match, or its groups, out of text and into a table.
+779|HTTP Request Code Maker|Describe a request once and get the code for seven languages.
+780|URL Cleaner|Strip tracking codes from links before you share them. One link or hundreds.
+781|Git Branch Name Maker|Turn a task title into a tidy branch name.
+782|Commit Message Builder|Clear commit messages in the Conventional Commits style.
+783|GitHub URL Parser|Split a GitHub link into owner, repo, branch and file, and get its raw and clone links.
+784|SQL IN List Maker|Turn a column of values into a ready IN (…) list.
+785|Subnet Splitter|Divide a network into equal smaller ones with every range listed.
+786|IP Range to CIDR|The smallest list of CIDR blocks that covers a range, or the range of a block.
+787|IPv6 Calculator|Shorten, expand and work out the range of any IPv6 address or prefix.
+788|IP Address Converter|One address as dotted, decimal, hex, octal, binary and IPv6.
+789|SSH Key Generator|Make an Ed25519 or RSA key pair on your own device, ready for GitHub or a server.
+790|Unicode Inspector|See every character's code point and bytes, and spot invisible or look-alike letters.
+791|Text to Octal|Text to octal codes and back again.
+792|Markdown Formatter|Tidy headings, lists, spacing and tables so Markdown reads well as plain text.
+793|Markdown Table of Contents|A clickable contents list from the headings in your Markdown.
+794|Markdown Link Extractor|Every link and picture in a Markdown file, with repeats and empty ones pointed out.
+795|Repeated Phrase Finder|Find word groups you use too often in an essay or post.
+796|Whitespace Viewer|Show spaces, tabs, line ends and hidden characters that cause odd bugs.
+797|Fancy Text to Plain|Turn 𝓯𝓪𝓷𝓬𝔂 or ⓢⓣⓨⓛⓔⓓ letters back into normal text that anyone can read or search.
+798|Mention Extractor|Collect every @username from comments or a caption, counted and tidy.
+799|Caption Formatter|Space out a caption, move hashtags to the end and check it fits each app.
+800|CSV Validator|Find broken rows, missing values, bad emails and repeats, with line numbers.
+801|Split CSV Column|Break one column into several, such as full name into first and last.
+802|Merge CSV Columns|Join two or more columns into one, with any text in between.
+803|JSON Schema Generator|Make a JSON Schema from sample data, with formats, required fields and lists worked out.
+804|JSON to SQL|CREATE TABLE and INSERT statements from a JSON list, with column types worked out.
+805|Percentile Calculator|The value at any percentile, or the percentile rank of your score.
+806|Token Inspector|Work out what a token or key is, when it expires and whether it looks risky to share.
+807|Random Bytes Generator|Secure random keys and secrets in hex, Base64, bytes or a file.
+808|File Inspector|Find out what a file really is from its contents, with its fingerprint and raw bytes.
+809|Frequency Sweep|A tone that glides from low to high, for testing speakers, headphones and your hearing.
+810|Tempo & BPM Finder|Find the beats per minute of a song, or change its tempo while keeping the pitch.
+811|Golden Ratio Calculator|Split any size by the golden ratio, with a ready scale for spacing.
+812|Viewport Unit Converter|Pixels to vw, vh, vmin, rem and back for any screen.
+813|Print Size & DPI Calculator|How big a photo can be printed, or how many pixels a poster needs.
+814|CGPA / GPA Calculator|Anna University, VTU, JNTU, Mumbai, DU, VIT, SRM, KTU and more, with % conversion and a target planner.
+815|Attendance Planner|Know exactly how many classes you can skip, or must attend, to stay above 75%.
+816|Timetable Maker|Build a colour-coded class timetable and print it.
+817|Citation Generator|APA 7, MLA 9, IEEE and Harvard references with a saved bibliography.
+818|Exam Study Planner|Enter exam dates and get a day-by-day plan weighted by difficulty.
+819|Regex Tester|Live match highlighting, groups and replace, with Indian presets (PAN, PIN, mobile).
+820|Cron Expression Explainer|Plain-English meaning and the next run times of any cron schedule.
+821|API Tester|Send GET/POST requests with headers and see status, timing and JSON.
+822|Text-to-SQL Assistant|Load a MySQL dump, CSV or Excel file, ask questions in English, get SQL, tables and charts.
+823|Colour Palette Generator|Harmonious palettes from one colour. Lock, shuffle with Space, export CSS.
+824|Passport Photo Maker|AI background removal, exact 35×45 mm framing and a printable 4×6 sheet.
+825|EMI Calculator|Loan EMI, total interest and a yearly breakdown chart.
+826|SIP & Lump Sum Calculator|Mutual fund growth with yearly step-up and animated charts.
+827|GST Calculator|Add or remove GST with CGST/SGST or IGST split.
+828|Income Tax: Old vs New|FY 2026-27 slabs, rebate, cess and which regime saves you more.
+829|FD & RD Calculator|Maturity value of fixed and recurring deposits, compounding included.
+830|Salary In-Hand Calculator|CTC to monthly take-home with PF, professional tax and income tax.
