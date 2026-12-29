@@ -38,7 +38,7 @@ export function EmiCalc() {
       }
       right={
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="Monthly EMI" value={inr(r.emi)} tone="var(--color-brand-500)" />
             <Big label="Total interest" value={inr(r.interest)} />
             <Big label="Total payable" value={inr(r.total)} />
@@ -96,7 +96,7 @@ export function SipCalc() {
       }
       right={
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="Future value" value={inr(r.value, true)} tone="var(--color-brand-500)" />
             <Big label="You invest" value={inr(r.invested, true)} />
             <Big label="Wealth gained" value={inr(r.gain, true)} tone="var(--ok)" sub={`${(r.value / Math.max(1, r.invested)).toFixed(1)}× your money`} />
@@ -138,7 +138,7 @@ export function GstCalc() {
       }
       right={
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="Net amount" value={inr(base)} />
             <Big label="GST" value={inr(tax)} tone="var(--color-brand-500)" />
             <Big label="Total" value={inr(total)} />
@@ -233,7 +233,7 @@ export function TaxCalc() {
               You save <b className="tabular text-[var(--ok)]">{inr(save)}</b> a year ({inr(save / 12)} a month).
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
             <Big label="New regime tax" value={inr(n.tax)} sub={`Taxable ${inr(n.taxable)} · ${((n.tax / Math.max(1, s.gross)) * 100).toFixed(1)}% effective`} tone={better === "new" ? "var(--ok)" : undefined} />
             <Big label="Old regime tax" value={inr(o.tax)} sub={`Taxable ${inr(o.taxable)} · ${((o.tax / Math.max(1, s.gross)) * 100).toFixed(1)}% effective`} tone={better === "old" ? "var(--ok)" : undefined} />
           </div>
@@ -303,7 +303,7 @@ export function FdRdCalc() {
       }
       right={
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="Maturity value" value={inr(r.value)} tone="var(--color-brand-500)" />
             <Big label="Total deposited" value={inr(r.invested)} />
             <Big label="Interest earned" value={inr(r.gain)} tone="var(--ok)" />
@@ -347,7 +347,7 @@ export function SalaryCalc() {
       }
       right={
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="In-hand / month" value={inr(r.monthly)} tone="var(--color-brand-500)" />
             <Big label="In-hand / year" value={inr(r.inHand)} />
             <Big label="Income tax / year" value={inr(r.tax)} />

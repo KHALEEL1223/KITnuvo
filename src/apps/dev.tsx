@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { Lock, Send, Shuffle, Unlock } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Badge, Button, CopyButton, Input, Label, Segmented, Select, cx, inputCls } from "@/components/ui";
 import { formatBytes } from "@/lib/helpers";
 import { dur, ease } from "@/lib/motion";
@@ -74,7 +74,7 @@ export function RegexTester() {
             <Label>Common patterns</Label>
             <div className="flex flex-wrap gap-1.5">
               {PRESETS.map(([n, p]) => (
-                <button key={n} onClick={() => set({ ...s, pattern: p })} className="rounded-none border border-line px-2.5 py-1 text-xs hover:bg-surface">
+                <button key={n} onClick={() => set({ ...s, pattern: p })} className="rounded-lg border border-line px-2.5 py-1 text-xs hover:bg-surface">
                   {n}
                 </button>
               ))}
@@ -227,7 +227,7 @@ export function CronExplainer() {
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-1.5">
           {examples.map(([e, l]) => (
-            <button key={e} onClick={() => setExpr(e)} className="rounded-none border border-line px-3 py-1 text-xs hover:bg-surface">
+            <button key={e} onClick={() => setExpr(e)} className="rounded-lg border border-line px-3 py-1 text-xs hover:bg-surface">
               <span className="font-mono">{e}</span> · {l}
             </button>
           ))}
@@ -237,7 +237,7 @@ export function CronExplainer() {
         <p className="rounded-2xl bg-[var(--bad)]/10 p-4 text-sm text-[var(--bad)]">{error}</p>
       ) : (
         parsed && (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
             <Panel title="In plain English">
               <motion.p key={expr} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur.base, ease }} className="font-display text-xl font-semibold leading-snug">
                 {describeCron(parsed)}.
@@ -304,7 +304,7 @@ export function ApiTester() {
           <Send className="size-4" /> {busy ? "Sending…" : "Send"}
         </Button>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
         <Panel title="Request">
           <Label>Headers (one per line)</Label>
           <textarea value={s.headers} onChange={(e) => set({ ...s, headers: e.target.value })} rows={4} className={cx(inputCls, "h-auto py-2 font-mono text-xs")} spellCheck={false} />
@@ -430,7 +430,7 @@ export function PaletteGenerator() {
             <button
               aria-label={s.locked.includes(i) ? "Unlock colour" : "Lock colour"}
               onClick={() => set({ ...s, locked: s.locked.includes(i) ? s.locked.filter((x) => x !== i) : [...s.locked, i] })}
-              className={cx("rounded-none p-2 transition", s.locked.includes(i) ? "bg-black/20" : "opacity-0 group-hover:opacity-100 hover:bg-black/15")}
+              className={cx("rounded-lg p-2 transition", s.locked.includes(i) ? "bg-black/20" : "opacity-0 group-hover:opacity-100 hover:bg-black/15")}
             >
               {s.locked.includes(i) ? <Lock className="size-4" /> : <Unlock className="size-4" />}
             </button>

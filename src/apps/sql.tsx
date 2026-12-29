@@ -3,12 +3,12 @@
 import { AnimatePresence, motion } from "motion/react";
 import { BarChart3, Database, Download, FileUp, Loader2, Play, Sparkles, Table2, Wand2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Button, CopyButton, Segmented, Toggle, cx, inputCls } from "@/components/ui";
 import { runAI } from "@/lib/ai";
-import { downloadBlob } from "@/lib/helpers";
+import { downloadBlob, readText } from "@/lib/helpers";
 import { dur, ease } from "@/lib/motion";
-import { csvToTable, englishToSql, loadSqlJs, mysqlToSqlite, readSchema, sampleSql, suggestQuestions, type Db, type Table } from "@/lib/sql-engine";
+import { csvToTable, rowsToTable, englishToSql, loadSqlJs, mysqlToSqlite, readSchema, sampleSql, suggestQuestions, type Db, type Table } from "@/lib/sql-engine";
 import { takePending } from "@/lib/store";
 
 type Result = { columns: string[]; rows: (string | number | null)[][]; ms: number };
@@ -81,29 +81,40 @@ export default function TextToSql() {
   const loadFiles = async (files: File[] | Blob[], names?: string[]) => {
     setLoading(true);
     setError("");
+    let next: Db | null = null;
     try {
       const SQL = await loadSqlJs();
       const list = files.map((f, i) => ({ f, name: names?.[i] ?? (f as File).name ?? "data.csv" }));
       const dbFile = list.find((x) => /\.(db|sqlite3?)$/i.test(x.name));
-      db.current?.close();
-      db.current = dbFile ? new SQL.Database(new Uint8Array(await dbFile.f.arrayBuffer())) : new SQL.Database();
+      next = dbFile ? new SQL.Database(new Uint8Array(await dbFile.f.arrayBuffer())) : new SQL.Database();
       for (const { f, name } of list) {
         if (f === dbFile?.f) continue;
-        const text = await f.text();
-        if (/\.csv$/i.test(name) || (!/\.sql$/i.test(name) && text.split("\n")[0].includes(","))) csvToTable(db.current, name, text);
+        if (/\.xls[xm]?$/i.test(name)) {
+          const { readXlsx } = await import("@/tools/gen/data"), sheets = (await readXlsx(f)).filter((s) => s.rows.length > 1);
+          if (!sheets.length) throw new Error(`${name}: needs a header row and data.`);
+          for (const s of sheets) rowsToTable(next, sheets.length > 1 ? s.name : name, s.rows);
+          continue;
+        }
+        const text = await readText(f);
+        if (/\.csv$/i.test(name) || (!/\.sql$/i.test(name) && text.split("\n")[0].includes(","))) csvToTable(next, name, text);
         else {
           try {
-            db.current.exec(mysqlToSqlite(text));
+            next.exec(mysqlToSqlite(text));
           } catch (e) {
             throw new Error(`Couldn't import ${name}: ${(e as Error).message}. Tip: export with "mysqldump --compatible=ansi --skip-extended-insert".`);
           }
         }
       }
+      // The old data goes only when the new file could be read.
+      db.current?.close();
+      db.current = next;
+      next = null;
       refresh(list.map((x) => x.name).join(", "));
       toast.success("Database loaded in your browser");
     } catch (e) {
       setError((e as Error).message);
     } finally {
+      next?.close();
       setLoading(false);
     }
   };
@@ -174,9 +185,9 @@ export default function TextToSql() {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside className="glass space-y-4 self-start rounded-3xl p-4">
-        <input ref={fileRef} type="file" multiple accept=".sql,.csv,.db,.sqlite,.sqlite3,text/csv" hidden onChange={(e) => e.target.files && loadFiles([...e.target.files])} />
+        <input ref={fileRef} type="file" multiple accept=".sql,.csv,.xlsx,.db,.sqlite,.sqlite3,text/csv" hidden onChange={(e) => e.target.files && loadFiles([...e.target.files])} />
         <div className="grid grid-cols-2 gap-2">
           <Button size="sm" variant="primary" onClick={() => fileRef.current?.click()} disabled={loading}>
             <FileUp className="size-3.5" /> Load file
@@ -185,7 +196,7 @@ export default function TextToSql() {
             <Database className="size-3.5" /> Sample
           </Button>
         </div>
-        <p className="text-[11px] leading-relaxed text-muted">MySQL dump (.sql), CSV files or SQLite (.db). Data is loaded into a database inside your browser and never uploaded.</p>
+        <p className="text-[11px] leading-relaxed text-muted">MySQL dump (.sql), CSV or Excel files, or SQLite (.db). Data is loaded into a database inside your browser and never uploaded.</p>
         <div>
           <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
             <span>Schema</span>
@@ -231,7 +242,7 @@ export default function TextToSql() {
           </form>
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {suggestions.map((s) => (
-              <button key={s} onClick={() => ask(s)} className="rounded-none border border-line bg-surface px-2.5 py-1 text-xs text-muted transition hover:border-brand-400/50 hover:text-fg">
+              <button key={s} onClick={() => ask(s)} className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-muted transition hover:border-brand-400/50 hover:text-fg">
                 {s}
               </button>
             ))}
@@ -248,7 +259,7 @@ export default function TextToSql() {
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold">SQL</span>
                 {explain.map((x) => (
-                  <span key={x} className="rounded-none bg-brand-500/10 px-2 py-0.5 text-[11px] text-brand-600 dark:text-brand-300">
+                  <span key={x} className="rounded-lg bg-brand-500/10 px-2 py-0.5 text-[11px] text-brand-600 dark:text-brand-300">
                     {x}
                   </span>
                 ))}

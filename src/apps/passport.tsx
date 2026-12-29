@@ -2,7 +2,7 @@
 
 import { Download, ImagePlus, Loader2, Sparkles, Wand2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Button, Label, Range, Segmented, Select, Toggle } from "@/components/ui";
 import { rgbaToBlob, runAI } from "@/lib/ai";
 import { canvasBlob, downloadBlob, formatBytes, loadBitmap, makeCanvas } from "@/lib/helpers";

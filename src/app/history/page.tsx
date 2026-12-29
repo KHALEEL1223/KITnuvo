@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Check, History as HIcon, Trash2, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { stagger } from "@/lib/motion";
 import { history, settings } from "@/lib/store";
 import { TOOL } from "@/tools";
-import { CatIcon, toolHref } from "@/components/tool-card";
+import { toolHref, ToolIcon } from "@/components/tool-card";
 import { Button, Toggle } from "@/components/ui";
 
 export default function HistoryPage() {
@@ -48,9 +48,9 @@ export default function HistoryPage() {
             return (
               <motion.li key={e.id} {...stagger(i)}>
                 <Link href={toolHref(e.toolId)} className="glass flex items-center gap-3 rounded-2xl p-3 transition hover:border-brand-400/40">
-                  {t && <CatIcon id={t.category} size="sm" />}
+                  {t && <ToolIcon t={t} size="sm" />}
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold">{e.label}</div>
+                    <div className="truncate text-sm font-semibold" translate="no">{e.label}</div>
                     <div className="truncate text-xs text-muted">
                       {e.inputs} → {e.outputs}
                     </div>

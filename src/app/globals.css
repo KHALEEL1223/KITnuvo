@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -33,59 +33,77 @@
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Square design: every box has crisp, square corners. */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  /* Gentle squircles: soft, never bubbly. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 9px;
+  --radius-xl: 11px;
+  --radius-2xl: 14px;
+  --radius-3xl: 18px;
+  --radius-4xl: 22px;
 }
 
 :root {
-  --bg: #f2f4f0;
-  --fg: #111a14;
-  --muted: #5b685f;
-  --line: rgb(17 26 20 / 0.08);
-  --line-strong: rgb(17 26 20 / 0.13);
-  --surface: rgb(17 26 20 / 0.035);
+  --s1: #2f8f55; --s2: #7a52c7; --s3: #e07a1f; --s4: #2a78c2; --s5: #c93a63; --s6: #a87a08;
+  --bg: #f4f6f1;
+  --fg: #121b15;
+  --muted: #53625a;
+  --line: rgb(18 27 21 / 0.09);
+  --line-strong: rgb(18 27 21 / 0.15);
+  --surface: rgb(18 27 21 / 0.045);
   --card: #ffffff;
-  --glass: rgb(255 255 255 / 0.72);
-  --glass-strong: rgb(255 255 255 / 0.9);
-  --glow-a: rgb(79 138 91 / 0.22);
-  --glow-b: rgb(143 185 150 / 0.22);
-  --glow-c: rgb(201 215 122 / 0.14);
-  --ok: #16a34a;
-  --warn: #d97706;
-  --bad: #e11d48;
+  --raise: #ffffff;
+  --side: #fbfcf9;
+  --glass: var(--card);
+  --glass-strong: #ffffff;
+  --ok: #116a32;
+  --warn: #b45309;
+  --bad: #d11a45;
+  --hue-ink: 74%;
+  --btn: #37784a;
+  --on-btn: #ffffff;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0a0f0c;
-  --fg: #eef3ef;
-  --muted: #9aab9f;
-  --line: rgb(238 243 239 / 0.09);
-  --line-strong: rgb(238 243 239 / 0.14);
-  --surface: rgb(238 243 239 / 0.045);
-  --card: #121a15;
-  --glass: rgb(20 30 23 / 0.62);
-  --glass-strong: rgb(20 30 23 / 0.9);
-  --glow-a: rgb(79 138 91 / 0.25);
-  --glow-b: rgb(143 185 150 / 0.1);
-  --glow-c: rgb(201 215 122 / 0.05);
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --bad: #fb7185;
+  --s1: #3fa565; --s2: #9274d8; --s3: #d9731a; --s4: #4a8fd6; --s5: #db5a80; --s6: #a98a1f;
+  --bg: #1c2520;
+  --fg: #f3f7f3;
+  --muted: #afbdb3;
+  --line: rgb(235 245 237 / 0.1);
+  --line-strong: rgb(235 245 237 / 0.17);
+  --surface: rgb(235 245 237 / 0.06);
+  --card: #26322b;
+  --raise: #3d4a42;
+  --side: #131a16;
+  --glass: var(--card);
+  --glass-strong: #3d4a42;
+  --ok: #5ee08d;
+  --warn: #fbc34a;
+  --bad: #ff8095;
+  --hue-ink: 52%;
   color-scheme: dark;
 }
 
-html,
-body {
+/* Only on html: a background on body would hide .backdrop. */
+html {
   background: var(--bg);
   color: var(--fg);
+}
+
+/* Superellipse corners where the browser supports them (Chrome, Edge). */
+@supports (corner-shape: squircle) {
+  :where([class*="rounded-"]):not([class*="rounded-full"]) {
+    corner-shape: squircle;
+  }
+  :root {
+    --radius-lg: 12px;
+    --radius-xl: 15px;
+    --radius-2xl: 19px;
+    --radius-3xl: 25px;
+    --radius-4xl: 30px;
+  }
 }
 
 body {
@@ -101,8 +119,63 @@ body {
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 55%);
-  opacity: 0.5;
+  opacity: 0.55;
 }
+
+/* ---------- settings (lib/look.ts sets these on <html>) ---------- */
+[data-backdrop="plain"] .backdrop { display: none; }
+[data-backdrop="dots"] .backdrop { background: radial-gradient(var(--line-strong) 1.3px, transparent 1.4px) 0 0 / 22px 22px; opacity: 1; mask-image: linear-gradient(to bottom, black, transparent 80%); }
+[data-backdrop="lines"] .backdrop { background: linear-gradient(transparent 31px, color-mix(in oklab, var(--color-brand-500) 22%, transparent) 31px) 0 0 / 100% 32px; opacity: 0.8; mask-image: none; }
+[data-backdrop="glow"] .backdrop { background: radial-gradient(60vmax 44vmax at 88% -8%, color-mix(in oklab, var(--color-brand-500) 34%, transparent), transparent 70%), radial-gradient(50vmax 40vmax at 26% 108%, color-mix(in oklab, var(--color-lime-spark) 20%, transparent), transparent 70%); opacity: 1; mask-image: none; }
+[data-backdrop="waves"] .backdrop { background: repeating-radial-gradient(circle at 100% 0, transparent 0 38px, color-mix(in oklab, var(--color-brand-500) 15%, transparent) 39px 40px); opacity: 1; mask-image: linear-gradient(to bottom left, black, transparent 60%); }
+
+html[data-corners="sharp"] { --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px; --radius-2xl: 0px; --radius-3xl: 0px; --radius-4xl: 0px; }
+html[data-corners="slight"] { --radius-xs: 2px; --radius-sm: 3px; --radius-md: 4px; --radius-lg: 5px; --radius-xl: 6px; --radius-2xl: 8px; --radius-3xl: 10px; --radius-4xl: 12px; }
+html[data-corners="round"] { --radius-xs: 6px; --radius-sm: 9px; --radius-md: 12px; --radius-lg: 15px; --radius-xl: 20px; --radius-2xl: 26px; --radius-3xl: 34px; --radius-4xl: 42px; }
+html[data-density="compact"] { --spacing: 0.225rem; }
+html[data-density="roomy"] { --spacing: 0.272rem; }
+
+/* The page frame: sidebar on either side, text size, page width. */
+.kit-side { width: 264px; border-right: 1px solid var(--line-strong); left: 0; }
+.kit-main { zoom: var(--zoom, 1); overflow-x: clip; }
+[data-pane] :is(.kit-side, .kit-top) { display: none; }
+/* Page changes (lib/glide.ts). */
+::view-transition-group(*) { animation-duration: 0.24s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+::view-transition-group(kit-logo) { z-index: 10; }
+/* The saved choice is known before React starts, so Kitnuvo's own page never flashes first. */
+[data-home="board"] [data-site] { visibility: hidden; }
+.kit-page { max-width: 1520px; margin-inline: auto; }
+[data-width="full"] .kit-page { max-width: none; }
+/* An open Studio project gets the whole page. */
+[data-studio] .kit-page { max-width: none; }
+[data-studio] :is([data-tool-head], [data-tool-more]) { display: none; }
+@media (min-width: 1024px) { [data-studio] .kit-main { padding-right: 1rem; padding-left: calc(264px / var(--zoom, 1) + 1rem); } [data-studio][data-side="right"] .kit-main { padding-left: 1rem; padding-right: calc(264px / var(--zoom, 1) + 1rem); } }
+@media (min-width: 1024px) {
+  .kit-main { padding-left: calc(264px / var(--zoom, 1) + 2.5rem); padding-right: 2.5rem; }
+  [data-side="right"] .kit-side { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--line-strong); }
+  [data-side="right"] .kit-main { padding-left: 2.5rem; padding-right: calc(264px / var(--zoom, 1) + 2.5rem); }
+}
+/* Workspace: fills the window, and each pane brings its own text size. */
+.kit-wide { --zoom: 1; }
+.kit-wide > .kit-page { max-width: none; height: 100%; }
+@media (min-width: 1024px) {
+  .kit-wide { padding-left: calc(264px + 1rem); padding-right: 1rem; }
+  [data-side="right"] .kit-wide { padding-left: 1rem; padding-right: calc(264px + 1rem); }
+  .kit-pane.kit-pane, [data-pane] .kit-main.kit-main { padding-inline: 0.75rem; }
+}
+/* With enough room, the open shelf sits beside the page instead of on top of it. */
+@media (min-width: 1180px) {
+  html[data-shelf-open]:not([data-side="right"]) .kit-main { padding-right: calc(320px / var(--zoom, 1) + 1rem); }
+  html[data-kit-open]:not([data-side="right"]) .kit-main { padding-right: calc(400px / var(--zoom, 1) + 1rem); }
+  html[data-kit-open][data-side="right"] .kit-main { padding-left: calc(400px / var(--zoom, 1) + 1rem); }
+  html[data-shelf-open][data-side="right"] .kit-main { padding-left: calc(320px / var(--zoom, 1) + 1rem); }
+}
+/* While a result is dragged over a tool. */
+html[data-kitdrop]::after { content: ""; position: fixed; inset: 6px; z-index: 60; pointer-events: none; border-radius: 14px; border: 2px dashed var(--color-brand-500); background: color-mix(in oklab, var(--color-brand-500) 7%, transparent); }
+html[data-kitdrop="no"]::after { border-color: var(--line-strong); background: color-mix(in oklab, var(--bg) 45%, transparent); }
+.kit-chip { position: fixed; top: -200px; left: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 12px; border-radius: 10px; background: var(--btn); color: var(--on-btn); font: 600 13px var(--font-geist), sans-serif; }
+html[data-motion="calm"] *, html[data-motion="calm"] *::before, html[data-motion="calm"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 
 /* Solid surfaces (no glass, no blur). */
 @utility glass {
@@ -111,32 +184,28 @@ body {
   box-shadow: 0 1px 2px rgb(17 26 20 / 0.05);
 }
 
-/* Solid card with a whisper of colour from --h (set per category/section). */
-/* Solid card with a whisper of colour from --h (set per category/section). */
+/* Solid card. --h (set per section) tints the edge. */
 @utility tile {
-  background:
-    linear-gradient(135deg, color-mix(in oklab, var(--h, var(--color-brand-500)) 7%, transparent), transparent 55%),
-    var(--card);
-  border: 1px solid color-mix(in oklab, var(--h, var(--color-brand-500)) 20%, var(--line-strong));
-  box-shadow: 0 1px 2px rgb(17 26 20 / 0.04);
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--h, var(--color-brand-500)) 16%, var(--line-strong));
+  box-shadow: 0 1px 2px rgb(10 20 14 / 0.06), 0 8px 20px -16px rgb(10 20 14 / 0.25);
 }
 
-/* Lift + coloured edge on hover for anything clickable. */
+/* Lift + coloured glow on hover for anything clickable. */
 @utility lift {
-  transition: transform 0.18s var(--ease-out-soft), box-shadow 0.18s var(--ease-out-soft), border-color 0.18s;
+  transition: transform 0.2s var(--ease-out-soft), box-shadow 0.2s var(--ease-out-soft), border-color 0.2s, background 0.2s;
   &:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--h, var(--color-brand-500)) 55%, transparent);
-    box-shadow: 4px 4px 0 0 color-mix(in oklab, var(--h, var(--color-brand-500)) 30%, transparent);
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--h, var(--color-brand-500)) 70%, transparent);
+    box-shadow: 0 16px 32px -18px color-mix(in oklab, var(--h, var(--color-brand-500)) 80%, black);
   }
   &:active {
-    transform: translateY(0);
-    box-shadow: none;
+    transform: translateY(-1px);
   }
 }
 
 @utility text-hue {
-  color: color-mix(in oklab, var(--h, var(--color-brand-500)) 82%, var(--fg));
+  color: color-mix(in oklab, var(--h, var(--color-brand-500)) var(--hue-ink), var(--fg));
 }
 
 @utility glass-strong {
@@ -164,25 +233,11 @@ body {
   text-transform: uppercase;
 }
 
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 140s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 .skeleton {
   background: linear-gradient(90deg, var(--surface) 0%, rgb(127 127 160 / 0.16) 50%, var(--surface) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.3s linear infinite;
-  border-radius: 0;
+  border-radius: 10px;
 }
 @keyframes shimmer {
   to {
@@ -197,8 +252,8 @@ body {
   background-position: 0 0, 0 9px, 9px -9px, -9px 0;
 }
 .dark .checker {
-  background-color: #1b1930;
-  background-image: linear-gradient(45deg, #24213d 25%, transparent 25%), linear-gradient(-45deg, #24213d 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #24213d 75%), linear-gradient(-45deg, transparent 75%, #24213d 75%);
+  background-color: #1d211f;
+  background-image: linear-gradient(45deg, #2a302c 25%, transparent 25%), linear-gradient(-45deg, #2a302c 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2a302c 75%), linear-gradient(-45deg, transparent 75%, #2a302c 75%);
 }
 
 .pulse-dot {
@@ -224,7 +279,7 @@ input[type="range"] {
 }
 
 ::selection {
-  background: rgb(79 138 91 / 0.28);
+  background: color-mix(in oklab, var(--color-brand-500) 30%, transparent);
 }
 
 .scroll-thin::-webkit-scrollbar {
@@ -261,3 +316,209 @@ input[type="range"] {
 .theme-anim * {
   transition: background-color 0.25s var(--ease-out-soft), border-color 0.25s var(--ease-out-soft), color 0.2s;
 }
+
+/* ---------- icons (tool-card.tsx) ----------
+   --ih section colour, --ia second colour. Each style only sets the variables below. */
+.ico {
+  --c: var(--ih);
+  --a: var(--ia);
+  --deep: color-mix(in oklab, var(--c) 40%, #0a120d);
+  --tile: var(--c);
+  --ink: #fff;
+  --tint: var(--a);
+  --word: var(--a);
+  --block: color-mix(in oklab, var(--c) 66%, #07100b);
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--ico-r, 30%);
+  background: var(--tile);
+  color: var(--ink);
+}
+.ico-svg { width: 62%; height: 62%; }
+.ico-tint { fill: var(--tint); }
+.ico-line { fill: var(--ink); }
+.ico-solo { fill: var(--word); }
+.ico-word { font-family: var(--font-bricolage), sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--word); white-space: nowrap; }
+.ico-pair { position: absolute; inset: 0; display: flex; flex-direction: column; font-family: var(--font-bricolage), sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-align: center; }
+.ico-pair > * { display: grid; place-items: center; font-weight: 800; }
+.ico-pair > span { height: 42%; background: var(--block); color: var(--ink); }
+.ico-pair > b { flex: 1; color: var(--word); }
+/* The block of darker colour behind the picture, in six shapes. */
+.ico::before { content: ""; position: absolute; z-index: -1; background: var(--block); }
+.ico[data-b="0"]::before { left: -16%; bottom: -26%; width: 90%; height: 90%; border-radius: 50%; }
+.ico[data-b="1"]::before { right: -22%; top: -22%; width: 92%; height: 92%; border-radius: 50%; }
+.ico[data-b="2"]::before { inset: 54% 0 0; }
+.ico[data-b="3"]::before { inset: 0 0 0 50%; }
+.ico[data-b="4"]::before { inset: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.ico[data-b="5"]::before { left: 12%; right: 12%; bottom: -10%; height: 78%; border-radius: 999px 999px 0 0; }
+.ico:has(> .ico-pair)::before { display: none; }
+.ico-ghost { --tint: color-mix(in oklab, var(--h) 20%, transparent); --ink: color-mix(in oklab, var(--h) 34%, transparent); }
+.group:hover .ico-ghost { --ink: color-mix(in oklab, var(--h) 60%, transparent); }
+
+/* Icon styles. html[data-icons] is the setting; data-s forces one tile (previews). */
+:where(html:not([data-icons="block"])[data-icons]) .ico:not([data-s])::before, .ico[data-s]:not([data-s="block"])::before { display: none; }
+:where(html[data-icons="pastel"]) .ico:not([data-s]), .ico[data-s="pastel"] { --tile: color-mix(in oklab, var(--c) 22%, #fffaf0); --ink: var(--deep); --word: var(--deep); --block: color-mix(in oklab, var(--c) 34%, #fffaf0); --tint: color-mix(in oklab, var(--c) 62%, white); }
+:where(html[data-icons="night"]) .ico:not([data-s]), .ico[data-s="night"] { --tile: var(--deep); --ink: var(--a); --tint: var(--c); --block: color-mix(in oklab, var(--c) 70%, #0a120d); }
+:where(html[data-icons="sticker"]) .ico:not([data-s]), .ico[data-s="sticker"] { --tile: var(--a); --ink: var(--deep); --word: var(--deep); --tint: color-mix(in oklab, var(--c) 82%, white); --block: color-mix(in oklab, var(--c) 45%, var(--a)); box-shadow: inset 0 0 0 max(1.5px, 0.055em) var(--deep), inset 0 -0.2em 0 color-mix(in oklab, var(--deep) 30%, transparent); }
+:where(html[data-icons="line"]) .ico:not([data-s]), .ico[data-s="line"] { --tile: transparent; --ink: color-mix(in oklab, var(--c) var(--hue-ink), var(--fg)); --word: var(--ink); --tint: color-mix(in oklab, var(--c) 28%, transparent); --block: color-mix(in oklab, var(--c) 18%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c) 55%, var(--line-strong)); }
+:where(html[data-icons="mono"]) .ico:not([data-s]), .ico[data-s="mono"] { --tile: color-mix(in oklab, var(--fg) 9%, var(--card)); --ink: var(--fg); --word: var(--fg); --tint: color-mix(in oklab, var(--fg) 24%, transparent); --block: color-mix(in oklab, var(--fg) 14%, transparent); }
+html[data-icon-colour="accent"] .ico:not([data-s]) { --c: var(--color-brand-600); --a: color-mix(in oklab, var(--color-brand-300) 65%, white); }
+html[data-icon-shape="circle"] { --ico-r: 50%; }
+html[data-icon-shape="square"] { --ico-r: 10%; }
+html[data-icon-shape="leaf"] { --ico-r: 50% 50% 50% 14%; }
+html[data-icon-shape="drop"] { --ico-r: 14% 46% 14% 46%; }
+@supports (corner-shape: squircle) {
+  html:not([data-icon-shape]) .ico, html[data-icon-shape="squircle"] .ico { corner-shape: squircle; --ico-r: 42%; }
+}
+
+/* ---------- animated previews (scenes.tsx) ---------- */
+.scene-bar { animation: sc-bar 1.2s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes sc-bar { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+.scene-row { background: color-mix(in oklab, var(--h) 22%, transparent); animation: sc-glow 2.4s ease-in-out infinite alternate; }
+@keyframes sc-glow { from { opacity: 0.72; } to { opacity: 1; } }
+.scene-caret { display: inline-block; width: 6px; height: 1.05em; margin-left: 3px; vertical-align: -2px; background: color-mix(in oklab, var(--h), white 40%); animation: sc-blink 1s steps(2) infinite; }
+@keyframes sc-blink { to { opacity: 0; } }
+.scene-wipe { animation: sc-wipe 5s var(--ease-out-soft) infinite alternate; }
+.scene-wipe-svg { animation: sc-wipe 5s var(--ease-out-soft) infinite alternate; }
+@keyframes sc-wipe { 0%, 15% { clip-path: inset(0 0 0 0); } 85%, 100% { clip-path: inset(0 100% 0 0); } }
+.scene-knob { animation: sc-knob 3.4s ease-in-out infinite alternate; }
+@keyframes sc-knob { from { transform: translateX(-70%); } to { transform: translateX(40%); } }
+.scene-shrink { animation: sc-shrink 3.6s var(--ease-out-soft) infinite; }
+@keyframes sc-shrink { 0%, 12% { width: 100%; } 60%, 100% { width: 9%; } }
+.scene-fan-a { animation: sc-fan-a 4s ease-in-out infinite alternate; }
+.scene-fan-b { animation: sc-fan-b 4s ease-in-out infinite alternate; }
+@keyframes sc-fan-a { from { transform: rotate(-3deg); } to { transform: rotate(-11deg) translateX(-14px); } }
+@keyframes sc-fan-b { from { transform: rotate(1deg); } to { transform: rotate(6deg) translateX(10px); } }
+.scene-draw { stroke-dasharray: 420; animation: sc-draw 4s ease-in-out infinite; }
+@keyframes sc-draw { 0% { stroke-dashoffset: 420; } 55%, 100% { stroke-dashoffset: 0; } }
+.scene-dot { animation: sc-dot 0.7s ease-in-out infinite alternate; }
+@keyframes sc-dot { to { transform: translateY(-4px); opacity: 0.5; } }
+.scene-progress { animation: sc-prog 6s linear infinite; }
+@keyframes sc-prog { from { width: 12%; } to { width: 92%; } }
+.scene-swatch { animation: sc-swatch 2s ease-in-out infinite alternate; }
+@keyframes sc-swatch { from { transform: scaleY(0.9); } to { transform: scaleY(1); } }
+.scene-mesh { background: radial-gradient(at 20% 20%, #ffb36b, transparent 55%), radial-gradient(at 80% 15%, #f27aa5, transparent 55%), radial-gradient(at 60% 90%, #57b894, transparent 60%), #ffe7c2; background-size: 160% 160%; animation: sc-mesh 7s ease-in-out infinite alternate; }
+@keyframes sc-mesh { from { background-position: 0 0; } to { background-position: 90% 70%; } }
+.scene-drop:nth-child(1) { left: 34px; animation: sc-drop 3s ease-in infinite; }
+.scene-drop:nth-child(2) { left: 86px; animation: sc-drop 3s ease-in 0.5s infinite; }
+.scene-drop:nth-child(3) { left: 138px; animation: sc-drop 3s ease-in 1s infinite; }
+@keyframes sc-drop { 0%, 30% { transform: translateY(0); opacity: 1; } 65%, 90% { transform: translateY(70px) scale(0.7); opacity: 0; } 100% { transform: translateY(-10px); opacity: 0; } }
+.scene-scan { animation: sc-scan 2.4s ease-in-out infinite alternate; }
+@keyframes sc-scan { from { top: 8%; } to { top: 90%; } }
+.scene-ring { stroke-dasharray: 100; animation: sc-ring 8s linear infinite; }
+@keyframes sc-ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+.scene-grow { transform-origin: bottom; animation: sc-grow 0.9s var(--ease-out-soft) both; }
+@keyframes sc-grow { from { transform: scaleY(0); } }
+.scene-beat { animation: sc-beat 1s ease-in-out infinite alternate; }
+@keyframes sc-beat { to { transform: scale(1.35); } }
+.scene-shackle { animation: sc-shackle 3s var(--ease-out-soft) infinite; }
+@keyframes sc-shackle { 0%, 20% { transform: translateY(-9px); } 45%, 100% { transform: translateY(0); } }
+.scene-play { animation: sc-play 4s linear infinite; }
+@keyframes sc-play { from { left: 18%; } to { left: 76%; } }
+.scene-slide { animation: sc-slide 2.6s ease-in-out infinite alternate; }
+@keyframes sc-slide { from { transform: translateY(-10px); } to { transform: translateY(10px); } }
+.scene-flip { animation: sc-flip 5s ease-in-out infinite; }
+@keyframes sc-flip { 0%, 40% { transform: rotate(3deg); } 55%, 90% { transform: rotate(3deg) translateY(-8px); } 100% { transform: rotate(3deg); } }
+.scene-sun { animation: sc-sun 5s ease-in-out infinite alternate; }
+@keyframes sc-sun { to { transform: translateY(-6px); } }
+
+/* ---------- opening animation (public/intro.js) ---------- */
+.pop { animation: pop 0.6s cubic-bezier(0.25, 1.25, 0.4, 1) calc(0.05s + var(--d, 0) * 55ms) backwards; }
+@keyframes pop { from { transform: translateY(14px) scale(0.82); opacity: 0; } 60% { opacity: 1; } }
+/* The home page icons wait until the black screen lifts. */
+.intro-on:not(.intro-out) .pop { animation-play-state: paused; }
+.intro-on [data-logo] { opacity: 0; }
+.intro-on body { overflow: hidden; }
+#intro { position: fixed; inset: 0; z-index: 200; display: none; overflow: hidden; cursor: pointer; }
+.intro-on #intro { display: block; }
+.intro-out #intro { pointer-events: none; }
+.kin-bg, #intro:empty { position: absolute; inset: 0; background: #0b110d; }
+#intro:empty { position: fixed; }
+.kin-glow { position: absolute; inset: 0; margin: auto; width: min(620px, 120vw); aspect-ratio: 1; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-500) 26%, transparent), transparent); }
+.kin-logo { position: absolute; inset: 0; margin: auto; overflow: visible; will-change: transform; }
+.kin-spark { transform-box: fill-box; transform-origin: center; }
+
+/* Fonts offered in Settings. The browser only loads the one in use. */
+@font-face { font-family: "KN Archivo Black"; src: url("/vendor/fonts/archivo-black-400.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "KN Space Grotesk"; src: url("/vendor/fonts/space-grotesk-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Space Grotesk"; src: url("/vendor/fonts/space-grotesk-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Syne"; src: url("/vendor/fonts/syne-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Syne"; src: url("/vendor/fonts/syne-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Playfair Display"; src: url("/vendor/fonts/playfair-display-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Playfair Display"; src: url("/vendor/fonts/playfair-display-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Fraunces"; src: url("/vendor/fonts/fraunces-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Fraunces"; src: url("/vendor/fonts/fraunces-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Nunito"; src: url("/vendor/fonts/nunito-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Nunito"; src: url("/vendor/fonts/nunito-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Inter"; src: url("/vendor/fonts/inter-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Inter"; src: url("/vendor/fonts/inter-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Poppins"; src: url("/vendor/fonts/poppins-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Poppins"; src: url("/vendor/fonts/poppins-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Source Sans 3"; src: url("/vendor/fonts/source-sans-3-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Source Sans 3"; src: url("/vendor/fonts/source-sans-3-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "KN Lora"; src: url("/vendor/fonts/lora-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "KN Lora"; src: url("/vendor/fonts/lora-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+
+/* Code colours */
+:root { --hl-kw: #8a2f7a; --hl-str: #1f7a3f; --hl-num: #b35309; --hl-com: #7b877f; --hl-fn: #1c62a8; --hl-type: #8a6400; }
+.dark { --hl-kw: #e29ad6; --hl-str: #9fd6a4; --hl-num: #f2b375; --hl-com: #8d9a92; --hl-fn: #8cc0f2; --hl-type: #e0c36a; }
+.hl-kw { color: var(--hl-kw); } .hl-str { color: var(--hl-str); } .hl-num { color: var(--hl-num); } .hl-com { color: var(--hl-com); } .hl-fn { color: var(--hl-fn); } .hl-type { color: var(--hl-type); }
+
+/* Rendered documents (Markdown preview) */
+.doc { font-size: 15.5px; line-height: 1.68; overflow-wrap: anywhere; }
+.doc > :first-child { margin-top: 0; }
+.doc h1, .doc h2, .doc h3, .doc h4 { font-weight: 680; line-height: 1.25; margin: 1.5em 0 .5em; }
+.doc h1 { font-size: 1.9em; } .doc h2 { font-size: 1.45em; border-bottom: 1px solid var(--line); padding-bottom: .25em; } .doc h3 { font-size: 1.18em; }
+.doc p, .doc ul, .doc ol, .doc blockquote, .doc pre, .doc table { margin: .8em 0; }
+.doc ul { list-style: disc; padding-left: 1.5em; } .doc ol { list-style: decimal; padding-left: 1.6em; } .doc li { margin: .25em 0; }
+.doc li:has(> input) { list-style: none; margin-left: -1.4em; } .doc input[type=checkbox] { accent-color: var(--color-brand-500); margin-right: .45em; }
+.doc a { color: var(--color-brand-600); text-decoration: underline; text-underline-offset: 3px; } .dark .doc a { color: var(--color-brand-300); }
+.doc pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+.doc code { font-family: var(--font-mono), ui-monospace, monospace; } .doc :not(pre) > code { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .1em .35em; font-size: .88em; }
+.doc blockquote { border-left: 4px solid var(--color-brand-400); padding: .1em 1em; color: var(--muted); }
+.doc table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; } .doc th, .doc td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; } .doc th { background: var(--surface); }
+.doc img { max-width: 100%; border-radius: 10px; } .doc hr { border: 0; border-top: 1px solid var(--line); margin: 1.8em 0; }
+.doc kbd { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: .05em .4em; font-size: .85em; } .doc mark { background: color-mix(in oklab, var(--warn) 35%, transparent); color: inherit; border-radius: 3px; }
+.doc .math { overflow-x: auto; overflow-y: hidden; }
+
+/* Hindi and Tamil. The Hindi letters come first and cover only Hindi, so English words keep the theme's own fonts. */
+@font-face { font-family: "Kit Hindi"; src: url("/vendor/fonts/poppins-devanagari-400.woff2") format("woff2"); font-weight: 400 500; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Kit Hindi"; src: url("/vendor/fonts/poppins-devanagari-600.woff2") format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+/* Tamil letters use the device's own Tamil font, which Windows, Android, iPhone and Mac all have. */
+@font-face { font-family: "Kit Tamil"; src: local("Nirmala UI"), local("Noto Sans Tamil"), local("Tamil Sangam MN"), local("Latha"); font-weight: 400 500; unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Kit Tamil"; src: local("Nirmala UI Bold"), local("NirmalaUI-Bold"), local("Noto Sans Tamil Bold"), local("NotoSansTamil-Bold"), local("TamilSangamMN-Bold"), local("Latha Bold"); font-weight: 600 900; unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; }
+:root:is(:lang(hi), :lang(ta)) {
+  & body, & .font-sans { font-family: "Kit Hindi", "Kit Tamil", var(--font-sans); }
+  & .font-display { font-family: "Kit Hindi", "Kit Tamil", var(--font-display); }
+  & .font-grotesk { font-family: "Kit Hindi", "Kit Tamil", var(--font-grotesk); }
+  & .font-serif { font-family: "Kit Hindi", "Kit Tamil", var(--font-serif); }
+  & .font-hand { font-family: "Kit Hindi", "Kit Tamil", var(--font-hand); }
+}
+/* Tamil words are long, so the largest words step down a size. */
+:root:lang(ta) { & main h1 { zoom: 0.76; } & main h2 { zoom: 0.88; } & main .font-hand { font-size: 20px; } & aside .truncate { font-size: 0.9em; } }
+@media (max-width: 639px) { :root:lang(ta) main .text-lg.font-display { font-size: 16px; } :root:lang(ta) main .text-xl.font-grotesk { font-size: 14px; } }
+/* /tools?kit=… starts from the full list, which stays hidden until the right one is there. */
+html[data-ask] [data-plain] { visibility: hidden; }
+html[data-lang-wait] body > *:not(#intro) { visibility: hidden; }
+/* Pages with a Hindi or Tamil address already carry their own words, so those show at once. */
+html[data-lang-wait] [data-own-lang] { visibility: visible; }
+:root:is(:lang(hi), :lang(ta)) {
+  /* These letters are taller and join up, so they need room above and below and no squeezing. */
+  & :is([class*="tracking-"], h1, h2, h3, .eyebrow) { letter-spacing: 0; }
+  & :is(.leading-none, .leading-tight, .leading-\[0\.95\], .leading-\[1\]) { line-height: 1.35; }
+  & :is(h1, h2, h3) { line-height: 1.24; }
+  & .font-hand { line-height: 1.3; }
+  & .truncate { padding-block: 0.08em; }
+  & :is(.line-clamp-1, .line-clamp-2, .line-clamp-3) { padding-block: 0.06em; }
+}
+/* Drop-down lists (components/menu.tsx) sit in the top layer; this takes off what the browser adds. */
+.kit-menu { position: fixed; inset: auto; margin: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* The "more below" arrow on the home page. */
+.kit-bob { animation: kit-bob 1.5s ease-in-out infinite alternate; }
+.kit-bob:hover, .kit-bob:focus-visible { animation-play-state: paused; }
+@keyframes kit-bob { to { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .kit-bob { animation: none; } }

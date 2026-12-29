@@ -15,14 +15,16 @@ export function usePersist<T>(key: string, initial: T) {
     loaded.current = true;
   }, [key]);
   useEffect(() => {
-    if (loaded.current) localStorage.setItem(`tv.app.${key}`, JSON.stringify(v));
+    try {
+      if (loaded.current) localStorage.setItem(`tv.app.${key}`, JSON.stringify(v));
+    } catch {}
   }, [key, v]);
   return [v, setV] as const;
 }
 
 export function Split({ left, right, className }: { left: React.ReactNode; right: React.ReactNode; className?: string }) {
   return (
-    <div className={cx("grid gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]", className)}>
+    <div className={cx("grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]", className)}>
       <div className="glass space-y-4 self-start rounded-3xl p-5">{left}</div>
       <div className="min-w-0 space-y-4">{right}</div>
     </div>

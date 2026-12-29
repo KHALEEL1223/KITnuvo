@@ -1,9 +1,10 @@
 "use client";
 
+import { calendarDay, isoDay } from "@/lib/helpers";
 import { AnimatePresence, motion } from "motion/react";
 import { CalendarDays, Check, Download, Plus, Printer, RotateCcw, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { Button, CopyButton, Input, Label, NumberField, Range, Segmented, Select, cx, inputCls } from "@/components/ui";
 import { dur, ease } from "@/lib/motion";
 import { Big, Panel, Split, uid, usePersist } from "./kit";
@@ -147,7 +148,7 @@ export function CgpaCalc() {
       }
       right={
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="CGPA" value={cgpa.toFixed(2)} tone="var(--color-brand-500)" sub={`${totals.c} credits`} />
             <Big label="Percentage" value={scale.pct ? `${Math.max(0, scale.pct.f(cgpa)).toFixed(1)}%` : "–"} sub={scale.pct?.label ?? "No official formula"} />
             <Big
@@ -279,7 +280,7 @@ export function AttendancePlanner() {
               </div>
             </div>
           </Panel>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
             <Big label="Best possible by end" value={`${endMax.toFixed(1)}%`} sub="if you attend every class left" tone={endMax >= s.target ? "var(--ok)" : "var(--bad)"} />
             <Big label="Can skip in the rest of sem" value={endMax >= s.target ? String(skipInRemaining) : "0"} sub={`of ${s.remaining} remaining classes`} />
             <Big label="Missed so far" value={String(s.total - s.attended)} />
@@ -381,7 +382,7 @@ export function TimetableMaker() {
         {subjects.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             {subjects.map((x) => (
-              <span key={x} className="flex items-center gap-1.5 rounded-none border border-line px-2.5 py-1">
+              <span key={x} className="flex items-center gap-1.5 rounded-lg border border-line px-2.5 py-1">
                 <span className="size-2 rounded-full" style={{ background: color(x) }} />
                 {x} · {Object.values(s.cells).filter((c) => c === x).length}/week
               </span>
@@ -397,7 +398,7 @@ export function TimetableMaker() {
 /* ======================= Citations ======================= */
 
 type Src = { type: "book" | "website" | "journal"; authors: string; title: string; year: string; publisher: string; url: string; journal: string; volume: string; issue: string; pages: string; accessed: string; city: string };
-const blank: Src = { type: "website", authors: "", title: "", year: "", publisher: "", url: "", journal: "", volume: "", issue: "", pages: "", accessed: new Date().toISOString().slice(0, 10), city: "" };
+const blank: Src = { type: "website", authors: "", title: "", year: "", publisher: "", url: "", journal: "", volume: "", issue: "", pages: "", accessed: isoDay(), city: "" };
 
 function names(a: string) {
   return a
@@ -414,7 +415,7 @@ const ini = (f: string) => f.split(/\s+/).filter(Boolean).map((x) => `${x[0]}.`)
 export function cite(s: Src, style: string): string {
   const A = names(s.authors);
   const yr = s.year || "n.d.";
-  const date = s.accessed ? new Date(s.accessed).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const date = s.accessed ? calendarDay(s.accessed).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
   if (style === "apa") {
     const au = A.length ? A.map((a) => `${a.last}, ${ini(a.first)}`).join(A.length > 2 ? ", " : " & ").replace(/, ([^,]*)$/, A.length > 2 ? ", & $1" : ", $1") : "";
     if (s.type === "book") return `${au} (${yr}). *${s.title}*. ${s.publisher}.`.trim();
@@ -530,22 +531,22 @@ type Task = { id: string; date: string; subject: string; kind: "study" | "revise
 
 export function makePlan(exams: Exam[], hoursPerDay: number, start = new Date()): Task[] {
   const day0 = new Date(start.toDateString());
-  const valid = exams.filter((e) => e.subject && e.date && new Date(e.date) > day0).sort((a, b) => +new Date(a.date) - +new Date(b.date));
+  const valid = exams.filter((e) => e.subject && e.date && calendarDay(e.date) > day0).sort((a, b) => +calendarDay(a.date) - +calendarDay(b.date));
   const tasks: Task[] = [];
-  const last = valid.length ? new Date(valid[valid.length - 1].date) : day0;
+  const last = valid.length ? calendarDay(valid[valid.length - 1].date) : day0;
   for (let d = new Date(day0); d < last; d.setDate(d.getDate() + 1)) {
-    const iso = d.toISOString().slice(0, 10);
-    const upcoming = valid.filter((e) => new Date(e.date) > d);
+    const iso = isoDay(d);
+    const upcoming = valid.filter((e) => calendarDay(e.date) > d);
     if (!upcoming.length) continue;
     const next = upcoming[0];
-    const daysToNext = Math.round((+new Date(next.date) - +d) / 864e5);
+    const daysToNext = Math.round((+calendarDay(next.date) - +d) / 864e5);
     if (daysToNext === 1) {
       tasks.push({ id: uid(), date: iso, subject: next.subject, kind: "revise", hours: hoursPerDay });
       continue;
     }
     // Weight: harder subjects and nearer exams get more time.
     const w = upcoming.map((e) => {
-      const days = Math.max(1, (+new Date(e.date) - +d) / 864e5);
+      const days = Math.max(1, (+calendarDay(e.date) - +d) / 864e5);
       return { e, w: e.difficulty / Math.sqrt(days) };
     });
     const total = w.reduce((a, b) => a + b.w, 0);
@@ -564,7 +565,7 @@ export function makePlan(exams: Exam[], hoursPerDay: number, start = new Date())
 }
 
 export function StudyPlanner() {
-  const inDays = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const inDays = (n: number) => isoDay(new Date(Date.now() + n * 864e5));
   const [s, set] = usePersist("study", {
     hours: 4,
     exams: [
@@ -631,8 +632,8 @@ export function StudyPlanner() {
         ) : (
           <>
             <Panel title="Progress" action={<Button size="sm" variant="ghost" onClick={() => set({ ...s, plan: s.plan.map((t) => ({ ...t, done: false })) })}><RotateCcw className="size-3.5" /> Reset</Button>}>
-              <div className="h-3 overflow-hidden rounded-none bg-surface">
-                <motion.div className="h-full rounded-none bg-gradient-to-r from-brand-500 to-cyan-glow" animate={{ width: `${(done / Math.max(1, all)) * 100}%` }} transition={{ duration: dur.slow, ease }} />
+              <div className="h-3 overflow-hidden rounded-lg bg-surface">
+                <motion.div className="h-full rounded-lg bg-gradient-to-r from-brand-500 to-cyan-glow" animate={{ width: `${(done / Math.max(1, all)) * 100}%` }} transition={{ duration: dur.slow, ease }} />
               </div>
               <div className="mt-2 text-sm text-muted">
                 {done} of {all} sessions done
@@ -641,7 +642,7 @@ export function StudyPlanner() {
             <div className="space-y-3">
               {grouped.map(([date, tasks]) => (
                 <div key={date} className="glass rounded-2xl p-4">
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{new Date(date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</div>
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{calendarDay(date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</div>
                   <div className="space-y-1.5">
                     {tasks.map((t) =>
                       t.kind === "exam" ? (
