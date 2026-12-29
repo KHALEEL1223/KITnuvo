@@ -3,8 +3,8 @@
 import { AnimatePresence, motion, Reorder } from "motion/react";
 import { Camera, FileText, GripVertical, Mic, Square, Upload, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
-import { formatBytes } from "@/lib/helpers";
+import { toast } from "@/lib/toast";
+import { formatBytes, readText } from "@/lib/helpers";
 import { dur, ease } from "@/lib/motion";
 import type { FileItem, InputSpec, Item, OptionField, Options } from "@/lib/types";
 import { Button, Input, Label, Range, Select, Toggle, cx, inputCls } from "./ui";
@@ -83,7 +83,7 @@ export function InputArea({ spec, items, setItems }: { spec: InputSpec; items: I
               if (f) {
                 e.preventDefault();
                 e.stopPropagation();
-                setItems([{ kind: "text", text: await f.text(), name: f.name }]);
+                setItems([{ kind: "text", text: await readText(f), name: f.name }]);
               }
             }}
           />
@@ -92,7 +92,7 @@ export function InputArea({ spec, items, setItems }: { spec: InputSpec; items: I
           </span>
         </div>
         <div className="mt-2 flex flex-wrap gap-2">
-          <input ref={fileRef} type="file" accept=".txt,.md,.csv,.json,.sql,.log,text/*" hidden onChange={async (e) => e.target.files?.[0] && setItems([{ kind: "text", text: await e.target.files[0].text(), name: e.target.files[0].name }])} />
+          <input ref={fileRef} type="file" accept=".txt,.md,.csv,.json,.sql,.log,text/*" hidden onChange={async (e) => e.target.files?.[0] && setItems([{ kind: "text", text: await readText(e.target.files[0]), name: e.target.files[0].name }])} />
           <Button size="sm" variant="soft" onClick={() => fileRef.current?.click()}>
             <FileText className="size-3.5" /> Open text file
           </Button>
@@ -165,7 +165,7 @@ export function InputArea({ spec, items, setItems }: { spec: InputSpec; items: I
                 {spec.multiple && files.length > 1 && <GripVertical className="size-4 shrink-0 cursor-grab text-muted" />}
                 <Thumb f={f} />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-medium">{f.name}</div>
+                  <div className="truncate text-sm font-medium" translate="no">{f.name}</div>
                   <div className="tabular text-xs text-muted">{formatBytes(f.blob.size)}</div>
                 </div>
                 <button aria-label={`Remove ${f.name}`} onClick={() => setItems(files.filter((x) => x !== f))} className="rounded-lg p-1 text-muted hover:bg-[var(--line)] hover:text-fg">
@@ -181,14 +181,56 @@ export function InputArea({ spec, items, setItems }: { spec: InputSpec; items: I
   );
 }
 
+/** A size in KB with a KB / MB switch. Any number is allowed. */
+function SizeField({ label, value, onChange, picks = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 25000] }: { label: string; value: number; onChange: (kb: number) => void; picks?: number[] }) {
+  const [unit, setUnit] = useState<"KB" | "MB">(value >= 1000 ? "MB" : "KB");
+  const shown = unit === "MB" ? +(value / 1000).toFixed(3) : value;
+  const [draft, setDraft] = useState(String(shown));
+  useEffect(() => {
+    setDraft((d) => (Number(d) === shown ? d : String(shown)));
+  }, [shown]);
+  return (
+    <div>
+      <Label>{label}</Label>
+      <div className="flex gap-1.5">
+        <Input
+          aria-label={label}
+          inputMode="decimal"
+          value={draft}
+          onChange={(e) => {
+            setDraft(e.target.value);
+            const n = Number(e.target.value);
+            if (n > 0) onChange(unit === "MB" ? n * 1000 : n);
+          }}
+          className="tabular min-w-0 flex-1"
+        />
+        <div className="flex rounded-xl border border-line bg-surface p-0.5">
+          {(["KB", "MB"] as const).map((u) => (
+            <button key={u} type="button" aria-pressed={unit === u} onClick={() => (setUnit(u), Number(draft) > 0 && onChange(u === "MB" ? Number(draft) * 1000 : Number(draft)))} className={cx("rounded-lg px-2.5 text-xs font-semibold transition", unit === u ? "bg-brand-600 text-white" : "text-muted hover:text-fg")}>
+              {u}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        {picks.map((k) => (
+          <button key={k} type="button" onClick={() => (setUnit(k >= 1000 ? "MB" : "KB"), onChange(k))} className={cx("rounded-lg border px-2 py-0.5 text-[11.5px] font-medium transition", value === k ? "border-brand-500 bg-brand-500/15 text-fg" : "border-line text-muted hover:text-fg")}>
+            {k >= 1000 ? `${k / 1000} MB` : `${k} KB`}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function OptionsForm({ fields, values, onChange }: { fields: OptionField[]; values: Options; onChange: (v: Options) => void }) {
   const set = (k: string, v: string | number | boolean) => onChange({ ...values, [k]: v });
   // Hide options that don't apply to the current mode.
-  const hidden = (k: string) => (k === "quality" && values.mode === "kb") || (k === "kb" && values.mode === "quality") || (k === "percent" && values.by === "px") || ((k === "w" || k === "h") && values.by === "percent");
+  const hidden = (f: OptionField) => (f.when ? !f.when.slice(1).includes(String(values[f.when[0]])) : (f.key === "percent" && values.by === "px") || ((f.key === "w" || f.key === "h") && values.by === "percent"));
   return (
     <div className="space-y-3.5">
       {fields
-        .filter((f) => !hidden(f.key))
+        .filter((f) => !hidden(f))
         .map((f) => {
           const v = values[f.key] ?? f.default;
           if (f.type === "select")
@@ -214,6 +256,24 @@ export function OptionsForm({ fields, values, onChange }: { fields: OptionField[
                   <Input type="number" value={Number(v)} min={f.min} max={f.max} step={f.step} onChange={(e) => set(f.key, +e.target.value)} className="tabular pr-20" />
                   {f.suffix && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">{f.suffix}</span>}
                 </div>
+              </label>
+            );
+          if (f.type === "size") return <SizeField key={f.key} label={f.label} value={Number(v)} picks={f.picks} onChange={(x) => set(f.key, x)} />;
+          if (f.type === "color")
+            return (
+              <label key={f.key} className="flex items-center justify-between gap-3 text-sm">
+                <span className="text-[13px] font-medium text-muted">{f.label}</span>
+                <span className="flex items-center gap-2 rounded-xl border border-line bg-[var(--glass-strong)] py-1 pl-1 pr-2.5 font-mono text-xs">
+                  <input type="color" value={String(v)} onChange={(e) => set(f.key, e.target.value)} className="size-7 cursor-pointer rounded-lg border-0 bg-transparent p-0" />
+                  {String(v)}
+                </span>
+              </label>
+            );
+          if (f.type === "area")
+            return (
+              <label key={f.key} className="block">
+                <Label>{f.label}</Label>
+                <textarea value={String(v)} rows={f.rows ?? 4} placeholder={f.placeholder} onChange={(e) => set(f.key, e.target.value)} className={cx(inputCls, "h-auto resize-y py-2.5 leading-relaxed")} />
               </label>
             );
           return (

@@ -94,7 +94,7 @@ export function StackBars({ labels, series, height = 200 }: { labels: string[]; 
                     initial={{ height: 0 }}
                     animate={{ height: `${h}%` }}
                     transition={{ duration: 0.45, ease, delay: i * 0.012 }}
-                    className="w-full first:rounded-none last:rounded-none"
+                    className="w-full first:rounded-lg last:rounded-lg"
                     style={{ background: s.color, opacity: hover === null || hover === i ? 1 : 0.45 }}
                   />
                 );
@@ -144,8 +144,8 @@ export function CompareBars({ items }: { items: { label: string; value: number; 
             <span>{it.label}</span>
             <span className="tabular font-semibold">{inr(it.value)}</span>
           </div>
-          <div className="h-3 overflow-hidden rounded-none bg-surface">
-            <motion.div className="h-full rounded-none" style={{ background: it.color }} initial={{ width: 0 }} animate={{ width: `${(it.value / max) * 100}%` }} transition={{ duration: 0.5, ease }} />
+          <div className="h-3 overflow-hidden rounded-lg bg-surface">
+            <motion.div className="h-full rounded-lg" style={{ background: it.color }} initial={{ width: 0 }} animate={{ width: `${(it.value / max) * 100}%` }} transition={{ duration: 0.5, ease }} />
           </div>
           {it.note && <div className="mt-1 text-xs text-muted">{it.note}</div>}
         </div>

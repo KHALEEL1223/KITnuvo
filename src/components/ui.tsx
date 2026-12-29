@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Check, ChevronDown, Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { dur, ease } from "@/lib/motion";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -24,7 +24,7 @@ export function Button({
         size === "md" && "h-10 px-4 text-sm",
         size === "lg" && "h-12 px-6 text-[15px]",
         variant === "primary" &&
-          "bg-brand-600 text-white shadow-[3px_3px_0_0_var(--color-brand-800)] hover:-translate-y-px hover:bg-brand-500 hover:shadow-[4px_4px_0_0_var(--color-brand-800)] active:translate-y-0 active:shadow-none",
+          "bg-[var(--btn)] text-[var(--on-btn)] shadow-[0_8px_18px_-10px_var(--btn)] hover:-translate-y-px hover:brightness-110 active:translate-y-0",
         variant === "ghost" && "text-fg hover:bg-surface",
         variant === "soft" && "border border-line bg-surface text-fg hover:bg-[var(--line)]",
         variant === "danger" && "bg-[var(--bad)]/10 text-[var(--bad)] hover:bg-[var(--bad)]/20",
@@ -52,7 +52,7 @@ export function Badge({ children, tone = "brand", className }: { children: React
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-none px-2 py-0.5 text-[11px] font-semibold tracking-wide",
+        "inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold tracking-wide",
         tone === "brand" && "bg-brand-500/12 text-brand-600 dark:text-brand-300",
         tone === "ok" && "bg-[var(--ok)]/12 text-[var(--ok)]",
         tone === "warn" && "bg-[var(--warn)]/12 text-[var(--warn)]",
@@ -76,7 +76,7 @@ export function Label({ children, hint }: { children: React.ReactNode; hint?: st
 }
 
 export const inputCls =
-  "h-10 w-full rounded-xl border border-line bg-[var(--glass-strong)] px-3 text-sm text-fg outline-none transition-[border,box-shadow] duration-200 placeholder:text-muted/70 focus:border-brand-400 focus:shadow-[0_0_0_4px_rgb(79_138_91/0.15)]";
+  "h-10 w-full rounded-xl border border-line bg-[var(--glass-strong)] px-3 text-sm text-fg outline-none transition-[border,box-shadow] duration-200 placeholder:text-muted/70 focus:border-brand-400 focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-brand-500)_16%,transparent)]";
 
 export function Input(p: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...p} className={cx(inputCls, p.className)} />;
@@ -104,16 +104,7 @@ export function NumberField({ label, value, onChange, min, max, step, suffix, pr
   );
 }
 
-export function Select({ value, onChange, children, className }: { value: string; onChange: (v: string) => void; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={cx("relative", className)}>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={cx(inputCls, "appearance-none pr-9")}>
-        {children}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-    </div>
-  );
-}
+export { Select } from "./menu";
 
 export function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
   return (
@@ -122,8 +113,8 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
         <span className="block text-sm">{label}</span>
         {hint && <span className="block text-xs text-muted">{hint}</span>}
       </span>
-      <span className={cx("relative h-6 w-10 shrink-0 rounded-none transition-colors duration-200", checked ? "bg-brand-500" : "bg-[var(--line)]")}>
-        <motion.span layout transition={{ duration: dur.base, ease }} className={cx("absolute top-0.5 size-5 rounded-none bg-white shadow", checked ? "right-0.5" : "left-0.5")} />
+      <span className={cx("relative h-6 w-10 shrink-0 rounded-full transition-colors duration-200", checked ? "bg-brand-500" : "bg-[var(--line)]")}>
+        <motion.span layout transition={{ duration: dur.base, ease }} className={cx("absolute top-0.5 size-5 rounded-full bg-white shadow", checked ? "right-0.5" : "left-0.5")} />
       </span>
     </button>
   );
@@ -146,9 +137,9 @@ export function Range({ label, value, onChange, min, max, step = 1, suffix = "" 
 
 export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: React.ReactNode }[]; className?: string }) {
   return (
-    <div className={cx("relative flex rounded-xl border border-line bg-surface p-1", className)}>
+    <div className={cx("relative flex min-w-0 max-w-full flex-wrap rounded-xl border border-line bg-surface p-1", className)}>
       {options.map((o) => (
-        <button key={o.value} type="button" onClick={() => onChange(o.value)} className={cx("relative z-10 flex-1 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors", value === o.value ? "text-fg" : "text-muted hover:text-fg")}>
+        <button key={o.value} type="button" onClick={() => onChange(o.value)} className={cx("relative z-10 flex-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors", value === o.value ? "text-fg" : "text-muted hover:text-fg")}>
           {value === o.value && <motion.span layoutId={`seg-${options.map((x) => x.value).join("")}`} transition={{ duration: dur.slow, ease }} className="absolute inset-0 -z-10 rounded-lg bg-[var(--glass-strong)] shadow-sm" />}
           {o.label}
         </button>
