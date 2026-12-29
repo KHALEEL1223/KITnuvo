@@ -3,6 +3,7 @@
 // Privacy meter: watches every network call the page makes and counts bytes SENT.
 // Your files are processed in the browser, so this should stay at 0 B.
 import { useSyncExternalStore } from "react";
+import { embedded, here, root } from "./bridge";
 
 type Ev = { at: number; kind: "upload" | "download"; url: string; bytes: number; note: string };
 type State = { uploaded: number; requests: number; modelBytes: number; events: Ev[] };
@@ -30,6 +31,7 @@ function bodySize(body: unknown): number {
 }
 
 function record(url: string, bytes: number, how: string) {
+  if (embedded) root().kitPrivacy?.(url, bytes, how);
   state = { ...state, requests: state.requests + 1, uploaded: state.uploaded + bytes };
   if (bytes > 0) push({ at: Date.now(), kind: "upload", url, bytes, note: how });
   emit();
@@ -39,6 +41,8 @@ let installed = false;
 export function installPrivacyMeter() {
   if (installed || typeof window === "undefined") return;
   installed = true;
+  here().kitPrivacy = record;
+  here().kitModel = addModelDownload;
   const f = window.fetch.bind(window);
   window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
@@ -63,6 +67,7 @@ export function installPrivacyMeter() {
 
 export function addModelDownload(bytes: number, note: string) {
   if (bytes <= 0) return;
+  if (embedded) root().kitModel?.(bytes, note);
   state = { ...state, modelBytes: state.modelBytes + bytes };
   push({ at: Date.now(), kind: "download", url: "huggingface.co", bytes, note });
   emit();

@@ -1,5 +1,6 @@
 import { baseName, canvasBlob, drawTo, file, formatBytes, loadBitmap, makeCanvas, MIME_EXT, needFiles, text, withExt } from "@/lib/helpers";
-import type { Item, Tool } from "@/lib/types";
+import { atLeast, atMost, encodeImage, fitImage, goalOf, sizeFields } from "@/lib/compress";
+import type { FileItem, Item, Options, RunContext, Tool } from "@/lib/types";
 
 const IMAGES = "image/*";
 
@@ -9,57 +10,73 @@ export async function jpegInRange(canvas: HTMLCanvasElement, minKB: number, maxK
     hi = 0.98,
     best: Blob | null = null;
   const top = await canvasBlob(canvas, "image/jpeg", hi);
-  if (top.size <= maxKB * 1024) return top; // even max quality fits
+  if (top.size <= atMost(maxKB)) return top; // even max quality fits
   for (let i = 0; i < 9; i++) {
     const q = (lo + hi) / 2;
     const b = await canvasBlob(canvas, "image/jpeg", q);
-    if (b.size > maxKB * 1024) hi = q;
+    if (b.size > atMost(maxKB)) hi = q;
     else {
       best = b;
       lo = q;
     }
   }
   if (!best) best = await canvasBlob(canvas, "image/jpeg", 0.05);
-  if (best.size < minKB * 1024) best = top.size <= maxKB * 1024 ? top : best;
+  if (best.size < atLeast(minKB, maxKB)) best = top.size <= atMost(maxKB) ? top : best;
   return best;
 }
 
-/** Shrink dimensions until JPEG fits under maxKB. */
-async function underKB(canvas: HTMLCanvasElement, maxKB: number) {
-  let c = canvas;
-  for (let i = 0; i < 8; i++) {
-    const b = await jpegInRange(c, 0, maxKB);
-    if (b.size <= maxKB * 1024) return b;
-    c = drawTo(c, c.width * 0.8, c.height * 0.8, true).canvas;
-  }
-  return canvasBlob(c, "image/jpeg", 0.3);
-}
+export const IMG_FORMATS = [
+  { value: "same", label: "Same as original" },
+  { value: "image/jpeg", label: "JPG" },
+  { value: "image/webp", label: "WebP (smallest)" },
+  { value: "image/png", label: "PNG (keeps transparency)" },
+];
+
+const fitUnder = (c: HTMLCanvasElement, kb: number) => fitImage(c, "image/jpeg", { min: 0, max: atMost(kb) });
 
 const compress: Tool = {
   id: "compress-image",
   name: "Compress Image",
   category: "images",
-  blurb: "Make photos much smaller with a quality slider or an exact KB target.",
-  keywords: ["compress", "reduce size", "smaller", "optimize", "kb", "shrink photo", "image size"],
+  blurb: "Any size you like: pick a quality, type a limit in KB or MB, or set a from–to range.",
+  keywords: ["compress", "reduce size", "smaller", "optimize", "kb", "mb", "shrink photo", "image size", "batch compressor", "image compressor", "image optimizer"],
   input: { kind: "files", accept: IMAGES, multiple: true, label: "Images" },
   output: "image",
-  options: [
-    { key: "mode", label: "Mode", type: "select", default: "quality", choices: [{ value: "quality", label: "By quality" }, { value: "kb", label: "Under a size (KB)" }] },
-    { key: "quality", label: "Quality", type: "range", min: 10, max: 95, default: 72, suffix: "%" },
-    { key: "kb", label: "Max size", type: "number", min: 5, max: 5000, default: 100, suffix: "KB" },
-    { key: "format", label: "Output", type: "select", default: "image/jpeg", choices: [{ value: "image/jpeg", label: "JPG" }, { value: "image/webp", label: "WebP (smallest)" }] },
-  ],
-  async run(items, o) {
+  options: [...sizeFields({ max: 100 }), { key: "format", label: "Save as", type: "select", default: "same", choices: IMG_FORMATS }, { key: "maxSide", label: "Longest side (0 = keep)", type: "number", min: 0, default: 0, suffix: "px" }],
+  async run(items, o, ctx) {
     const out: Item[] = [];
-    for (const f of needFiles(items, "images")) {
-      const bmp = await loadBitmap(f.blob);
-      const { canvas } = drawTo(bmp, bmp.width, bmp.height, o.format === "image/jpeg");
-      const blob = o.mode === "kb" ? await underKB(canvas, Number(o.kb)) : await canvasBlob(canvas, String(o.format), Number(o.quality) / 100);
-      out.push(file(blob, withExt(`${baseName(f.name)}-min`, o.mode === "kb" ? "jpg" : MIME_EXT[String(o.format)])));
+    const fs = needFiles(items, "images");
+    for (const [i, f] of fs.entries()) {
+      ctx.progress(i / fs.length, `Compressing ${f.name}`);
+      // A moving GIF keeps moving.
+      if (f.blob.type === "image/gif" && (!o.format || o.format === "same") && (await moves(f.blob))) out.push(await (await import("./gen/av")).compressGif(f, o, ctx));
+      else out.push(await compressImage(f, o, ctx));
     }
     return out;
   },
 };
+
+/** True for a GIF with more than one picture in it. */
+async function moves(b: Blob) {
+  const d = new Uint8Array(await b.arrayBuffer());
+  let n = 0;
+  for (let i = 0; i < d.length - 9 && n < 2; i++) if (d[i] === 0x21 && d[i + 1] === 0xf9 && d[i + 2] === 4 && d[i + 7] === 0) n++;
+  return n > 1;
+}
+
+export async function compressImage(f: FileItem, o: Options, ctx: RunContext): Promise<FileItem> {
+  const type = o.format && o.format !== "same" ? String(o.format) : ["image/png", "image/webp"].includes(f.blob.type) ? f.blob.type : "image/jpeg";
+  const bmp = await loadBitmap(f.blob);
+  const side = Number(o.maxSide) || 0;
+  const k = side ? Math.min(1, side / Math.max(bmp.width, bmp.height)) : 1;
+  const { canvas } = drawTo(bmp, bmp.width * k, bmp.height * k, type === "image/jpeg");
+  const goal = goalOf(o, f.blob.size);
+  const sameType = type === f.blob.type && k === 1;
+  if (goal && sameType && f.blob.size <= goal.max && f.blob.size >= goal.min) return f;
+  let blob = goal ? await fitImage(canvas, type, goal, ctx.signal) : await encodeImage(canvas, type, Number(o.quality) / 100);
+  if (!goal && sameType && blob.size >= f.blob.size) blob = f.blob; // already smaller than we can make it
+  return file(blob, withExt(`${baseName(f.name)}-min`, MIME_EXT[type]));
+}
 
 const resize: Tool = {
   id: "resize-image",
@@ -85,7 +102,7 @@ const resize: Tool = {
         w = Number(o.w);
         h = Number(o.h) || (bmp.height * w) / bmp.width;
       }
-      const type = f.blob.type === "image/jpeg" ? "image/jpeg" : "image/png";
+      const type = f.blob.type === "image/webp" ? "image/webp" : f.blob.type === "image/jpeg" || /\.(heic|heif)$/i.test(f.name) ? "image/jpeg" : "image/png";
       out.push(file(await canvasBlob(drawTo(bmp, w, h, type === "image/jpeg").canvas, type, 0.92), withExt(`${baseName(f.name)}-${Math.round(w)}x${Math.round(h)}`, MIME_EXT[type])));
     }
     return out;
@@ -215,12 +232,21 @@ const examPhoto: Tool = {
     ctx.drawImage(bmp, (W - dw) / 2, dy, dw, dh);
     ctx.restore();
     if (p.kind === "sign" && o.clean) {
-      const id = ctx.getImageData(0, 0, W, H);
-      for (let i = 0; i < id.data.length; i += 4) {
-        const g = 0.3 * id.data[i] + 0.59 * id.data[i + 1] + 0.11 * id.data[i + 2];
-        const v = g > 150 ? 255 : Math.max(0, g - 60);
-        id.data[i] = id.data[i + 1] = id.data[i + 2] = v;
-      }
+      // Ink is what is darker than the paper right around it, so a shadow over the page disappears.
+      const id = ctx.getImageData(0, 0, W, H), g = new Float32Array(W * H), sum = new Float64Array((W + 1) * (H + 1)), r = Math.max(10, Math.round(H / 5));
+      for (let y = 0; y < H; y++)
+        for (let x = 0, row = 0; x < W; x++) {
+          const i = y * W + x;
+          g[i] = 0.3 * id.data[i * 4] + 0.59 * id.data[i * 4 + 1] + 0.11 * id.data[i * 4 + 2];
+          row += g[i];
+          sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row;
+        }
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) {
+          const a = Math.max(0, x - r), b = Math.min(W, x + r + 1), c = Math.max(0, y - r), d = Math.min(H, y + r + 1);
+          const paper = (sum[d * (W + 1) + b] - sum[c * (W + 1) + b] - sum[d * (W + 1) + a] + sum[c * (W + 1) + a]) / ((b - a) * (d - c)), i = y * W + x, k = g[i] / Math.max(1, paper);
+          id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = k > 0.84 ? 255 : Math.max(0, Math.min(255, (k - 0.45) * 300));
+        }
       ctx.putImageData(id, 0, 0);
     }
     if (strip) {
@@ -236,11 +262,11 @@ const examPhoto: Tool = {
     }
     let blob = await jpegInRange(canvas, p.min, p.max);
     // If still too small, re-encode at a larger pixel size (forms reject tiny files).
-    if (blob.size < p.min * 1024) {
+    if (blob.size < atLeast(p.min, p.max)) {
       const big = drawTo(canvas, W * 1.6, H * 1.6, true).canvas;
       blob = await jpegInRange(big, p.min, p.max);
     }
-    if (blob.size > p.max * 1024) blob = await underKB(canvas, p.max);
+    if (blob.size > atMost(p.max)) blob = await fitUnder(canvas, p.max);
     return [
       file(blob, `${String(o.preset)}.jpg`),
       text(`${p.label}\nOutput: ${W}×${H} px, ${formatBytes(blob.size)} (allowed ${p.min}–${p.max} KB).${p.note ? `\nTip: ${p.note}` : ""}\nAlways double-check the latest official notice for your exam.`, { name: "check.txt" }),

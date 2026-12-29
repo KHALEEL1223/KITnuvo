@@ -18,8 +18,8 @@ const wordCount: Tool = {
     const kw = keywords(t, 5).map((k) => k.word);
     const stats = [
       { label: "Words", value: w.toLocaleString() },
-      { label: "Characters", value: t.length.toLocaleString() },
-      { label: "No spaces", value: t.replace(/\s/g, "").length.toLocaleString() },
+      { label: "Characters", value: [...t].length.toLocaleString() },
+      { label: "No spaces", value: [...t.replace(/\s/g, "")].length.toLocaleString() },
       { label: "Sentences", value: String(sentences(t).length) },
       { label: "Paragraphs", value: String(t.split(/\n\s*\n/).filter((p) => p.trim()).length) },
       { label: "Reading time", value: `${Math.max(1, Math.round(w / 230))} min` },
@@ -49,13 +49,13 @@ const caseConvert: Tool = {
   ],
   async run(items, o) {
     const t = needText(items);
-    const parts = (s: string) => s.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const parts = (s: string) => s.replace(/(\p{Ll}|\d)(\p{Lu})/gu, "$1 $2").replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, "$1 $2").toLowerCase().replace(/['’]/g, "").split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
     const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
     const map: Record<string, (s: string) => string> = {
       upper: (s) => s.toUpperCase(),
       lower: (s) => s.toLowerCase(),
-      title: (s) => s.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()),
-      sentence: (s) => s.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g, (m) => m.toUpperCase()),
+      title: (s) => s.toLowerCase().replace(/(?<![\p{L}\p{M}\p{N}]|\p{L}['’])\p{L}/gu, (m) => m.toUpperCase()),
+      sentence: (s) => s.toLowerCase().replace(/(^[^\p{L}\p{N}]*|[.!?]["”’)]?\s+["“‘(]?|\n\s*)(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\bi\b(?!\.)/g, "I"),
       camel: (s) => parts(s).map((w, i) => (i ? cap(w) : w)).join(""),
       pascal: (s) => parts(s).map(cap).join(""),
       snake: (s) => parts(s).join("_"),
@@ -101,7 +101,11 @@ const cleanLines: Tool = {
 /* ================= Data ================= */
 
 export function parseCsv(src: string, delim?: string): string[][] {
-  const d = delim || ([",", ";", "\t", "|"].map((c) => [c, src.split("\n")[0].split(c).length] as const).sort((a, b) => b[1] - a[1])[0][0]);
+  // Excel sometimes writes the separator on a line of its own.
+  const sep = /^\uFEFF?sep=(.)\r?\n/i.exec(src);
+  src = sep ? src.slice(sep[0].length) : src.replace(/^\uFEFF/, "");
+  const first = src.slice(0, 20000).replace(/"(?:[^"]|"")*"/g, "").split("\n")[0];
+  const d = delim || sep?.[1] || ([",", ";", "\t", "|"].map((c) => [c, first.split(c).length] as const).sort((a, b) => b[1] - a[1])[0][0]);
   const rows: string[][] = [];
   let row: string[] = [],
     cell = "",
@@ -137,10 +141,8 @@ const csvToJson: Tool = {
   async run(items) {
     const rows = parseCsv(needText(items));
     if (rows.length < 2) throw new Error("Need a header row and at least one data row.");
-    const [head, ...body] = rows;
-    const typed = (v: string) => (v !== "" && !isNaN(+v) ? +v : v === "true" ? true : v === "false" ? false : v);
-    const json = body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim() || `col${i + 1}`, typed((r[i] ?? "").trim())])));
-    return [text(JSON.stringify(json, null, 2), { format: "json", name: "data.json", view: { type: "table", head, rows: body.slice(0, 50) } })];
+    const { fromRows, toJson } = await import("@/lib/table"), t = fromRows(rows), { head, rows: body } = t;
+    return [text(toJson(t), { format: "json", name: "data.json", view: { type: "table", head, rows: body.slice(0, 50) } })];
   },
 };
 
@@ -191,7 +193,9 @@ const jsonFormat: Tool = {
     const src = needText(items);
     let data: unknown;
     try {
-      data = JSON.parse(src);
+      JSON.parse(src);
+      // Long ids, 1.0 and 1e5 would change when read as numbers, so they travel as they were typed.
+      data = JSON.parse(src.replace(/"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (m) => (m[0] === '"' || String(Number(m)) === m ? m : `"\\u0001${m}"`)));
     } catch (e) {
       const m = /position (\d+)/.exec((e as Error).message);
       if (m) {
@@ -203,7 +207,8 @@ const jsonFormat: Tool = {
     }
     const sortKeys = (v: unknown): unknown => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys((v as Record<string, unknown>)[k])])) : v);
     if (o.sort) data = sortKeys(data);
-    return [text(o.mode === "min" ? JSON.stringify(data) : JSON.stringify(data, null, Number(o.mode)), { format: "json", name: "formatted.json" })];
+    const keepNumbers = (json: string) => json.replace(/"\\u0001([^"]+)"/g, "$1");
+    return [text(keepNumbers(o.mode === "min" ? JSON.stringify(data) : JSON.stringify(data, null, Number(o.mode))), { format: "json", name: "formatted.json" })];
   },
 };
 
@@ -218,7 +223,7 @@ const base64: Tool = {
   options: [{ key: "dir", label: "Direction", type: "select", default: "enc", choices: [{ value: "enc", label: "Encode" }, { value: "dec", label: "Decode" }] }],
   async run(items, o) {
     const t = needText(items);
-    if (o.dir === "enc") return [text(btoa(String.fromCharCode(...new TextEncoder().encode(t))))];
+    if (o.dir === "enc") return [text(btoa(Array.from(new TextEncoder().encode(t), (c) => String.fromCharCode(c)).join("")))];
     try {
       const bin = atob(t.replace(/\s/g, "").replace(/-/g, "+").replace(/_/g, "/"));
       return [text(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))))];

@@ -110,11 +110,26 @@ function findLines(ink: Uint8Array, w: number, h: number) {
     .filter((r) => r.w > 10 && r.h > 6);
 }
 
-async function tesseractRead(canvas: HTMLCanvasElement, ctx: RunContext) {
+export async function tesseractRead(canvas: HTMLCanvasElement, ctx: RunContext) {
   const worker = await ocrWorker((p, s) => ctx.progress(p, s));
   checkAbort(ctx.signal);
-  const { data } = await worker.recognize(canvas);
-  return { text: data.text.trim(), confidence: data.confidence };
+  type Page = Awaited<ReturnType<typeof worker.recognize>>["data"];
+  // Specks at the edge of the paper come out as lone, doubtful letters.
+  const words = (d: Page) => (d.blocks ?? []).map((b) => b.paragraphs.map((p) => p.lines.map((l) => l.words.filter((w) => w.confidence > 60 || /[\p{L}\p{N}]{2}/u.test(w.text) || (w.confidence > 35 && /[aI&\d]/.test(w.text) && w !== l.words.at(-1))).map((w) => w.text).join(" ")).filter(Boolean).join("\n")).filter(Boolean).join("\n\n")).filter(Boolean).join("\n\n").trim();
+  const read = async (c: HTMLCanvasElement) => { const { data } = await worker.recognize(c, {}, { blocks: true, text: true }); return { text: words(data), confidence: data.confidence }; };
+  let best = await read(canvas);
+  // Sideways or upside down: turn the picture until the words make sense.
+  for (const deg of [180, 90, 270]) {
+    if (best.confidence > 62 && best.text) break;
+    checkAbort(ctx.signal);
+    const side = deg % 180 !== 0, { canvas: c, ctx: x } = makeCanvas(side ? canvas.height : canvas.width, side ? canvas.width : canvas.height);
+    x.translate(c.width / 2, c.height / 2);
+    x.rotate((deg * Math.PI) / 180);
+    x.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+    const next = await read(c);
+    if (next.text && next.confidence > best.confidence + 12) best = next;
+  }
+  return best;
 }
 
 /* ---------- tools ---------- */
@@ -187,12 +202,18 @@ const imageOcr: Tool = {
     let conf = 0;
     for (const f of imgs) {
       const { canvas } = await cleanForOcr(f.blob, 2600, !!o.clean);
-      const r = await tesseractRead(canvas, ctx);
+      let r = await tesseractRead(canvas, ctx);
+      if (r.confidence < 72 && !o.clean) {
+        // Probably a photo of paper: lift the shadows off and read it again.
+        const again = await tesseractRead((await cleanForOcr(f.blob, 2600, true)).canvas, ctx);
+        if (again.confidence > r.confidence) r = again;
+      }
       out.push(r.text);
       conf += r.confidence;
     }
     const t = out.join("\n\n").trim();
     if (!t) throw new Error("No text found in this image.");
+    if (conf / imgs.length < 45) throw new Error("The words couldn't be read well enough to be useful. Kitnuvo reads printed English here, not Hindi or Tamil yet. If it is English, try a sharper, brighter photo, or switch on “Clean up photo first”.");
     return [
       text(t, {
         name: `${baseName(imgs[0].name)}.txt`,
@@ -211,7 +232,7 @@ const removeBg: Tool = {
   input: { kind: "files", accept: IMAGES, multiple: true, label: "Photos" },
   output: "image",
   badge: "ai",
-  ai: { model: "RMBG 1.4", size: "≈ 45 MB" },
+  ai: { model: "ormbg", size: "≈ 44 MB" },
   options: [
     {
       key: "bg",

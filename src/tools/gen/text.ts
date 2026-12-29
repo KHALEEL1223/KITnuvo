@@ -124,8 +124,8 @@ const textTools: Tool[] = [
   T("split-to-lines", "Comma List to Lines", "Split text on commas, semicolons or any delimiter into lines.", ["split", "delimiter", "comma to lines", "explode"], (t, o) => t.split(String(o.sep) === "\\t" ? "\t" : String(o.sep)).map((s) => s.trim()).filter(Boolean).join("\n"), { options: [txt("sep", "Split on", ",")] }),
   T("wrap-text", "Word Wrap", "Wrap long lines at a fixed width without breaking words.", ["wrap", "line width", "column", "hard wrap"], (t, o) => lines(t).map((l) => l.replace(new RegExp(`(?![^\\n]{1,${Number(o.w)}}$)([^\\n]{1,${Number(o.w)}})\\s`, "g"), "$1\n")).join("\n"), { options: [{ key: "w", label: "Width", type: "number", min: 10, default: 60, suffix: "chars" }] }),
   T("tabs-spaces", "Tabs ↔ Spaces", "Convert tabs to spaces or spaces back to tabs.", ["tabs", "spaces", "indent", "indentation"], (t, o) => (o.to === "spaces" ? t.replace(/\t/g, " ".repeat(Number(o.n))) : t.replace(new RegExp(` {${Number(o.n)}}`, "g"), "\t")), { options: [sel("to", "Convert to", "spaces", [["spaces", "Spaces"], ["tabs", "Tabs"]]), { key: "n", label: "Spaces per tab", type: "number", default: 2 }] }),
-  T("extract-emails", "Extract Emails", "Pull every email address out of any text, deduplicated.", ["email extractor", "find emails", "scrape emails"], extract(/[\w.+-]+@[\w-]+\.[\w.-]+/g)),
-  T("extract-urls", "Extract URLs", "List every link found in a block of text.", ["url extractor", "links", "find links"], extract(/https?:\/\/[^\s<>"')\]]+/g)),
+  T("extract-emails", "Extract Emails", "Pull every email address out of any text, deduplicated.", ["email extractor", "find emails", "scrape emails"], extract(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)),
+  T("extract-urls", "Extract URLs", "List every link found in a block of text.", ["url extractor", "links", "find links"], extract(/https?:\/\/[^\s<>"')\]]*[^\s<>"')\].,;:!?]/g)),
   T("extract-numbers", "Extract Numbers", "Pull every number out of text, with a total.", ["numbers", "digits", "sum numbers"], (t) => {
     const n = (t.match(/-?\d[\d,]*\.?\d*/g) ?? []).map((x) => Number(x.replace(/,/g, ""))).filter((x) => !isNaN(x));
     if (!n.length) throw new Error("No numbers found.");
@@ -215,7 +215,7 @@ textTools.find((t) => t.id === "roman-numerals")!.category = "utilities";
 
 const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
-function numberWords(n: number, intl = false): string {
+export function numberWords(n: number, intl = false): string {
   const two = (x: number) => (x < 20 ? ONES[x] : TENS[Math.floor(x / 10)] + (x % 10 ? "-" + ONES[x % 10] : ""));
   const three = (x: number) => (x >= 100 ? `${ONES[Math.floor(x / 100)]} hundred${x % 100 ? " and " + two(x % 100) : ""}` : two(x));
   if (n === 0) return "Zero";
@@ -263,10 +263,9 @@ const socialTools: Tool[] = [
   }, { sample: "How to calculate CGPA in Anna University | Easy method for engineering students" }),
   S("youtube-chapters", "YouTube Chapters Formatter", "Turn notes like “2m30 Intro” into valid YouTube timestamps starting at 0:00.", ["youtube chapters", "timestamps", "video chapters", "time stamps"], (t) => {
     const out = lines(t).filter((l) => l.trim()).map((l) => {
-      const m = l.match(/(?:(\d+)\s*h)?\s*(?:(\d+)\s*[m:])?\s*(\d+)\s*s?\s*[-–:)]?\s*(.*)/i) ?? [];
-      const h = +(m[1] ?? 0), mi = +(m[2] ?? 0), s = +(m[3] ?? 0);
-      const tot = h * 3600 + mi * 60 + s;
-      return { tot, title: (m[4] || l).trim() };
+      const c = /^\W*(?:(\d+):)?(\d+):(\d{1,2})\b\s*[-–:)\]]?\s*(.*)/.exec(l), w = /^\W*(?=\d)(?:(\d+)\s*h(?:rs?|ours?)?\s*)?(?:(\d+)\s*m(?:ins?|inutes?)?(?![a-z])\s*|(\d+)\s*m(?=\d))?(?:(\d+)\s*(?:s(?:ecs?|econds?)?(?![a-z]))?\s*)?[-–:)]?\s*(.*)/i.exec(l);
+      const [h, mi, x, title] = c ? [c[1], c[2], c[3], c[4]] : w ? [w[1], w[2] ?? w[3], w[4], w[5]] : [0, 0, 0, l], tot = Number(h ?? 0) * 3600 + Number(mi ?? 0) * 60 + Number(x ?? 0);
+      return { tot, title: (title || l).trim() };
     }).sort((a, b) => a.tot - b.tot);
     if (out[0]?.tot !== 0) out.unshift({ tot: 0, title: "Intro" });
     const f = (x: number) => (x >= 3600 ? `${Math.floor(x / 3600)}:${String(Math.floor((x % 3600) / 60)).padStart(2, "0")}` : `${Math.floor(x / 60)}`) + `:${String(x % 60).padStart(2, "0")}`;

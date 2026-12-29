@@ -56,7 +56,7 @@ export async function encodeIco(bmp: ImageBitmap | HTMLCanvasElement, sizes = [1
   });
   return new Blob([head.buffer, ...pngs.map((p) => p as BlobPart)], { type: "image/x-icon" });
 }
-async function loadAny(f: FileItem): Promise<ImageBitmap | HTMLImageElement> {
+export async function loadAny(f: FileItem): Promise<ImageBitmap | HTMLImageElement> {
   if (/svg/.test(f.blob.type) || /\.svg$/i.test(f.name)) {
     const url = URL.createObjectURL(f.blob);
     try {
@@ -112,14 +112,15 @@ const converters: Tool[] = CONVERSIONS.map(([from, to]) => ({
 /* ---------- Pixel helpers ---------- */
 type Px = (d: Uint8ClampedArray, w: number, h: number, o: Options) => void;
 type Dr = (ctx: CanvasRenderingContext2D, b: ImageBitmap, o: Options) => void | HTMLCanvasElement;
-const draw = (id: string, name: string, blurb: string, keywords: string[], fn: Dr, options: OptionField[] = []) => base(id, name, blurb, keywords, fn, options, true);
-const effect = (id: string, name: string, blurb: string, keywords: string[], fn: Px, options: OptionField[] = []) => base(id, name, blurb, keywords, fn, options, false);
+export const draw = (id: string, name: string, blurb: string, keywords: string[], fn: Dr, options: OptionField[] = []) => base(id, name, blurb, keywords, fn, options, true);
+export const effect = (id: string, name: string, blurb: string, keywords: string[], fn: Px, options: OptionField[] = []) => base(id, name, blurb, keywords, fn, options, false);
 function base(id: string, name: string, blurb: string, keywords: string[], px: Px | Dr, options: OptionField[] = [], canvasMode = false): Tool {
   return {
     id, name, category: "images", blurb, keywords,
     input: { kind: "files", accept: IMG, multiple: true, label: "Images" },
     output: "image",
     options,
+    live: true,
     async run(items, o) {
       const out = [];
       for (const f of needFiles(items, "an image")) {
@@ -140,7 +141,7 @@ function base(id: string, name: string, blurb: string, keywords: string[], px: P
     },
   };
 }
-function convolve(d: Uint8ClampedArray, w: number, h: number, k: number[], div = 1) {
+export function convolve(d: Uint8ClampedArray, w: number, h: number, k: number[], div = 1) {
   const src = new Uint8ClampedArray(d), s = Math.sqrt(k.length), half = Math.floor(s / 2);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -158,7 +159,7 @@ function convolve(d: Uint8ClampedArray, w: number, h: number, k: number[], div =
       d[o + 2] = b / div;
     }
 }
-const gray = (d: Uint8ClampedArray, i: number) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+export const gray = (d: Uint8ClampedArray, i: number) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
 export function squirclePath(ctx: CanvasRenderingContext2D, w: number, h: number, r: number, n = 5) {
   // Apple-like continuous corners: each corner is a quarter superellipse.
   const centers = [[w - r, h - r], [r, h - r], [r, r], [w - r, r]];

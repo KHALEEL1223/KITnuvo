@@ -13,7 +13,7 @@ export function getFFmpeg(ctx?: RunContext): Promise<FFmpeg> {
       const { FFmpeg } = await import("@ffmpeg/ffmpeg");
       const f = new FFmpeg();
       const base = `${location.origin}/vendor/ffmpeg`;
-      await f.load({ coreURL: `${base}/ffmpeg-core.js`, wasmURL: `${base}/ffmpeg-core.wasm`, classWorkerURL: `${base}/worker.js` });
+      await f.load({ coreURL: `${base}/ffmpeg-core.js`, wasmURL: `${base}/ffmpeg-core.wasm`, classWorkerURL: `${base}/worker.js?v=4` });
       return f;
     })().catch((e) => {
       ff = null;
@@ -24,6 +24,34 @@ export function getFFmpeg(ctx?: RunContext): Promise<FFmpeg> {
 }
 
 export type FFInput = { name: string; data: Blob | Uint8Array };
+
+/** Plain words for the usual reasons a file can't be used. */
+function why(said: string, last: string) {
+  if (/does not contain any stream|matches no streams/i.test(said)) return !/Stream #\d+:\d+.*Audio:/.test(said.split("Output #")[0]) ? "This file has no sound in it." : "This file has no picture in it, only sound.";
+  if (/moov atom not found|Invalid data found|End of file|EBML header parsing failed/i.test(said)) return "This file is damaged or wasn't saved completely, so it can't be opened.";
+  if (/memory|Cannot enlarge/i.test(said)) return "This file is too big for the memory this browser may use. Trim it into shorter parts first.";
+  return "This file couldn't be processed. " + last.slice(0, 160);
+}
+/** Length and size read by the video engine, for kinds of file the browser itself can't open. */
+export function ffInfo(input: FFInput, ctx?: RunContext): Promise<{ duration?: number; width?: number; height?: number }> {
+  const job = busy.then(async () => {
+    const f = await getFFmpeg(ctx), name = `info${++seq}${ext(input.name)}`;
+    let said = "";
+    const onLog = ({ message }: { message: string }) => void (said += message + "\n");
+    await f.writeFile(name, input.data instanceof Blob ? new Uint8Array(await input.data.arrayBuffer()) : input.data);
+    f.on("log", onLog);
+    try {
+      await f.exec(["-hide_banner", "-i", name]);
+    } finally {
+      f.off("log", onLog);
+      await f.deleteFile(name).catch(() => {});
+    }
+    const d = /Duration: (\d+):(\d+):([\d.]+)/.exec(said), s = /Video:.*?, (\d{2,5})x(\d{2,5})/.exec(said), turned = /rotation of -?(90|270)/.test(said);
+    return { duration: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : undefined, width: s ? +s[turned ? 2 : 1] : undefined, height: s ? +s[turned ? 1 : 2] : undefined };
+  });
+  busy = job.catch(() => {});
+  return job;
+}
 
 let seq = 0;
 /**
@@ -50,9 +78,10 @@ export function runFFMulti(inputs: FFInput[], args: string[], outName: string, c
     const onProg = ({ progress }: { progress: number }) => {
       if (progress >= 0 && progress <= 1) ctx?.progress(0.05 + progress * 0.9, `Processing… ${Math.round(progress * 100)}%`);
     };
-    let last = "";
+    let last = "", said = "";
     const onLog = ({ message }: { message: string }) => {
-      last = message;
+      if (message.trim() && !/^Aborted/.test(message)) last = message;
+      if (said.length < 60_000) said += message + "\n";
       if ((globalThis as { __ffLog?: boolean }).__ffLog) console.log("[ff]", message);
       const m = duration && /time=(\d+):(\d+):([\d.]+)/.exec(message);
       if (m && duration) ctx?.progress(Math.min(0.95, (+m[1] * 3600 + +m[2] * 60 + +m[3]) / duration), "Processing…");
@@ -64,7 +93,7 @@ export function runFFMulti(inputs: FFInput[], args: string[], outName: string, c
     try {
       const full = ["-hide_banner", "-y", ...args.map((a) => a.replace(/\{in(\d+)\}/g, (_, i) => names[+i]).replace("{out}", out))];
       const code = await f.exec(full);
-      if (code !== 0) throw new Error("ffmpeg couldn't process this file. " + last.slice(0, 160));
+      if (code !== 0) throw new Error(why(said, last));
       if (multi) made = (await f.listDir("/")).filter((n) => !n.isDir && n.name.startsWith(`out${id}_`)).map((n) => n.name).sort();
       const res: { name: string; data: Uint8Array }[] = [];
       for (const n of made) res.push({ name: n.replace(`out${id}_`, ""), data: (await f.readFile(n)) as Uint8Array });

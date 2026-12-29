@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 // All on-device AI runs here, off the main thread, so the UI stays smooth.
 // Models download once from the Hugging Face hub, then load from the browser cache (works offline).
-import { env, pipeline, RawImage, Tensor, TextStreamer } from "@huggingface/transformers";
+import { AutoTokenizer, env, pipeline, RawImage, StyleTextToSpeech2Model, Tensor, TextStreamer } from "@huggingface/transformers";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
@@ -12,12 +12,16 @@ const origin = self.location.origin;
   wasm: `${origin}/vendor/ort/ort-wasm-simd-threaded.asyncify.wasm`,
 };
 
+(env.backends.onnx as { wasm?: { numThreads?: number } }).wasm!.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+
 export const MODELS = {
   summarize: "Xenova/distilbart-cnn-6-6",
   asr: "Xenova/whisper-tiny",
   upscale: "Xenova/swin2SR-classical-sr-x2-64",
-  removebg: "briaai/RMBG-1.4",
-  removebgFallback: "Xenova/modnet",
+  // Cut-outs: the first handles any subject on any computer, the second only knows people.
+  // (BiRefNet lite was tried too, but it runs out of memory on ordinary laptop graphics.)
+  removebg: "onnx-community/ormbg-ONNX", // Apache 2.0
+  removebgPeople: "Xenova/modnet", // Apache 2.0
   handwriting: "Xenova/trocr-small-handwritten",
   sql: "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
   chat: "onnx-community/Qwen2.5-0.5B-Instruct",
@@ -78,6 +82,43 @@ function load(task: string, model: string, id: number, opts: Record<string, unkn
   return cache.get(key)!;
 }
 
+type Kokoro = { model: (i: Record<string, unknown>) => Promise<{ waveform: Tensor }>; tokenizer: (t: string, o: object) => { input_ids: Tensor } };
+let kokoro: Promise<Kokoro> | null = null;
+const KOKORO = "onnx-community/Kokoro-82M-v1.0-ONNX";
+function loadKokoro(id: number): Promise<Kokoro> {
+  kokoro ??= (async () => {
+    const model = await StyleTextToSpeech2Model.from_pretrained(KOKORO, {
+      // Half precision is the fastest on a laptop CPU; phones get the smaller 92 MB version.
+      dtype: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "q8" : "fp16", device: "wasm",
+      progress_callback: (x: { status: string; progress?: number; loaded?: number; total?: number; file?: string }) => {
+        if (x.status === "progress" && x.file?.endsWith(".onnx")) post(id, "progress", { progress: (x.progress ?? 0) / 100, status: "Downloading the voice model (first time only)", loaded: x.loaded, total: x.total });
+      },
+    } as never);
+    const tokenizer = await AutoTokenizer.from_pretrained(KOKORO);
+    return { model, tokenizer } as unknown as Kokoro;
+  })().catch((e) => {
+    kokoro = null;
+    throw e;
+  });
+  return kokoro;
+}
+const voiceMem = new Map<string, Float32Array>();
+async function voiceData(v: string): Promise<Float32Array> {
+  if (!/^[a-z]{2}_[a-z]+$/.test(v)) throw new Error("Unknown voice.");
+  if (!voiceMem.has(v)) {
+    const url = `https://huggingface.co/${KOKORO}/resolve/main/voices/${v}.bin`;
+    const store = await caches.open("kitnuvo-voices").catch(() => null);
+    let res = await store?.match(url);
+    if (!res) {
+      res = await fetch(url);
+      if (!res.ok) throw new Error("Couldn't download this voice. Check your connection and try again.");
+      await store?.put(url, res.clone());
+    }
+    voiceMem.set(v, new Float32Array(await res.arrayBuffer()));
+  }
+  return voiceMem.get(v)!;
+}
+
 function post(id: number, type: string, data: Record<string, unknown>, transfer: Transferable[] = []) {
   (self as unknown as DedicatedWorkerGlobalScope).postMessage({ id, type, ...data }, transfer);
 }
@@ -86,6 +127,33 @@ async function toRgba(img: RawImage) {
   const rgba = img.channels === 4 ? img : img.rgba();
   const data = new Uint8ClampedArray(rgba.data as Uint8ClampedArray);
   return { data, width: rgba.width, height: rgba.height };
+}
+
+/* ---------- object eraser (MI-GAN, MIT licence) ---------- */
+const MIGAN = "https://huggingface.co/andraniksargsyan/migan/resolve/main/migan_pipeline_v2.onnx";
+type Ort = typeof import("onnxruntime-web/wasm");
+let migan: Promise<{ ort: Ort; s: import("onnxruntime-web/wasm").InferenceSession }> | null = null;
+async function fetchModel(url: string, id: number, status: string): Promise<Uint8Array> {
+  const store = await caches.open("kitnuvo-models").catch(() => null);
+  const hit = await store?.match(url);
+  if (hit) return new Uint8Array(await hit.arrayBuffer());
+  const res = await fetch(url);
+  if (!res.ok || !res.body) throw new Error("Couldn't download the model. Check your internet connection for this first run.");
+  const total = Number(res.headers.get("content-length")) || 0;
+  const parts: Uint8Array[] = [];
+  let loaded = 0;
+  for (const r = res.body.getReader(); ; ) {
+    const { done, value } = await r.read();
+    if (done) break;
+    parts.push(value);
+    loaded += value.length;
+    post(id, "progress", { progress: total ? loaded / total : 0, status, loaded, total });
+  }
+  const all = new Uint8Array(loaded);
+  let p = 0;
+  for (const x of parts) (all.set(x, p), (p += x.length));
+  await store?.put(url, new Response(all)).catch(() => {});
+  return all;
 }
 
 const handlers: Record<string, (id: number, p: Record<string, unknown>) => Promise<unknown>> = {
@@ -124,16 +192,21 @@ const handlers: Record<string, (id: number, p: Record<string, unknown>) => Promi
   },
 
   async removebg(id, p) {
-    let pipe: AnyPipe;
-    try {
-      pipe = await load("background-removal", p.portrait ? MODELS.removebgFallback : MODELS.removebg, id);
-    } catch {
-      pipe = await load("background-removal", MODELS.removebgFallback, id);
-    }
-    post(id, "progress", { progress: 0.7, status: "Cutting out the subject" });
     const img = await RawImage.fromBlob(p.blob as Blob);
-    const out = (await pipe(img)) as RawImage | RawImage[];
-    return toRgba(Array.isArray(out) ? out[0] : out);
+    const people: [string, object] = [MODELS.removebgPeople, {}], any: [string, object] = [MODELS.removebg, { gpu: false, dtype: "q8" }];
+    let bad: unknown;
+    for (const [model, opts] of p.portrait ? [people, any] : [any, people]) {
+      try {
+        const pipe = await load("background-removal", model, id, opts as Record<string, unknown>);
+        post(id, "progress", { progress: 0.7, status: "Cutting out the subject" });
+        const out = (await pipe(img)) as RawImage | RawImage[];
+        return toRgba(Array.isArray(out) ? out[0] : out);
+      } catch (e) {
+        console.warn(`Cut-out model ${model} didn't run`, e);
+        bad = e;
+      }
+    }
+    throw bad;
   },
 
   async sql(id, p) {
@@ -156,6 +229,53 @@ const handlers: Record<string, (id: number, p: Record<string, unknown>) => Promi
     const input = p.input instanceof Blob ? await RawImage.fromBlob(p.input) : p.input;
     const r = await pipe(input, ...((p.args as unknown[]) ?? []), p.opts ?? {});
     return { out: await plain(r) };
+  },
+
+  /** Kokoro-82M: natural speech. { text, lang, voices: [[id, weight]…], speed } -> 24 kHz mono audio. */
+  async speak(id, p) {
+    const k = await loadKokoro(id);
+    const { toPhonemes } = await import("./phonemes");
+    const ph = (p.phonemes as string) || (await toPhonemes(p.text as string, (p.lang as string) ?? "a"));
+    const { input_ids } = k.tokenizer(ph, { truncation: true });
+    const n = Math.min(Math.max((input_ids.dims.at(-1) as number) - 2, 0), 509);
+    const style = new Float32Array(256);
+    const mix = p.voices as [string, number][];
+    const sum = mix.reduce((a, [, w]) => a + w, 0) || 1;
+    for (const [v, w] of mix) {
+      const d = await voiceData(v);
+      for (let i = 0; i < 256; i++) style[i] += (d[n * 256 + i] * w) / sum;
+    }
+    const r = await k.model({ input_ids, style: new Tensor("float32", style, [1, 256]), speed: new Tensor("float32", [Number(p.speed) || 1], [1]) });
+    return { audio: new Float32Array(r.waveform.data as Float32Array), phonemes: ph };
+  },
+
+  /** Fill the masked area from its surroundings. rgba: picture; mask: one byte per pixel, >0 = remove. */
+  async inpaint(id, p) {
+    migan ??= (async () => {
+      const ort = await import("onnxruntime-web/wasm");
+      ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+      ort.env.wasm.wasmPaths = `${origin}/vendor/ort/`;
+      const model = await fetchModel(MIGAN, id, "Downloading the eraser model (first time only)");
+      return { ort, s: await ort.InferenceSession.create(model, { executionProviders: ["wasm"] }) };
+    })().catch((e) => {
+      migan = null;
+      throw e;
+    });
+    const { ort, s } = await migan;
+    const w = p.width as number, h = p.height as number, n = w * h;
+    const rgba = p.rgba as Uint8ClampedArray, mask = p.mask as Uint8Array;
+    const img = new Uint8Array(n * 3), m = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      img[i] = rgba[i * 4];
+      img[n + i] = rgba[i * 4 + 1];
+      img[2 * n + i] = rgba[i * 4 + 2];
+      m[i] = mask[i] ? 0 : 255; // the model expects 255 for pixels to keep
+    }
+    const r = await s.run({ [s.inputNames[0]]: new ort.Tensor("uint8", img, [1, 3, h, w]), [s.inputNames[1]]: new ort.Tensor("uint8", m, [1, 1, h, w]) });
+    const d = r[s.outputNames[0]].data as Uint8Array;
+    const out = new Uint8ClampedArray(rgba);
+    for (let i = 0; i < n; i++) if (mask[i]) (out[i * 4] = d[i]), (out[i * 4 + 1] = d[n + i]), (out[i * 4 + 2] = d[2 * n + i]);
+    return { data: out, width: w, height: h };
   },
 
   /** Small on-device chat model for writing tools. */

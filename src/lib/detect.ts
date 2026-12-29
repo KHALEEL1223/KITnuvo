@@ -42,7 +42,7 @@ const TEXT_SUGGEST: Partial<Record<Kind, string[]>> = {
   csv: ["text-to-sql", "csv-to-json", "clean-lines"],
   json: ["json-formatter", "json-to-csv"],
   sql: ["text-to-sql", "sql-formatter"],
-  text: ["summarize", "word-counter", "flashcards", "text-to-pdf", "case-converter"],
+  text: ["summarize", "word-counter", "study-room", "flashcards", "text-to-pdf", "case-converter"],
 };
 const APP_SUGGEST: Partial<Record<Kind, string[]>> = { image: ["passport-photo"] };
 const STAR: Partial<Record<Kind, string[]>> = {

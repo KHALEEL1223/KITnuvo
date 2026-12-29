@@ -1,5 +1,5 @@
 // Security, files and validators. Crypto runs on the Web Crypto API, so nothing leaves the device.
-import { baseName, canvasBlob, file, formatBytes, loadBitmap, makeCanvas, needFiles, needText, text } from "@/lib/helpers";
+import { baseName, canvasBlob, file, formatBytes, loadBitmap, makeCanvas, needFiles, needText, text, readText } from "@/lib/helpers";
 import type { FileItem, Item, OptionField, Tool } from "@/lib/types";
 import { calcTool, nf, sel, statsItem, textTool, tog, txt } from "./factory";
 
@@ -550,7 +550,7 @@ const FILES: Tool[] = [
     id: "file-splitter", name: "File Splitter", blurb: "Cut a big file into smaller parts to send or upload.", keywords: ["split file", "file splitter", "chunks", "large file", "divide file"], multiple: false, output: "files",
     options: [range("mb", "Part size", 1, 100, 10, "MB")],
     async run(items, o) {
-      const [f] = needFiles(items, "a file"), size = Number(o.mb) * 1024 * 1024, n = Math.ceil(f.blob.size / size);
+      const [f] = needFiles(items, "a file"), size = Number(o.mb) * 1e6, n = Math.ceil(f.blob.size / size);
       if (n > 200) throw new Error("That would make over 200 parts. Pick a bigger part size.");
       return Array.from({ length: n }, (_, i) => file(f.blob.slice(i * size, (i + 1) * size), `${f.name}.${String(i + 1).padStart(3, "0")}`));
     },
@@ -569,7 +569,7 @@ const FILES: Tool[] = [
       const e = unzipSync(await bytesOf(f));
       const rows = Object.entries(e).filter(([n]) => !n.endsWith("/")).map(([n, d]) => [n, formatBytes(d.length)]);
       const total = Object.values(e).reduce((a, d) => a + d.length, 0);
-      return [text(`${rows.length} files, ${formatBytes(total)} unpacked (${formatBytes(f.blob.size)} zipped, ${nf((1 - f.blob.size / Math.max(1, total)) * 100, 0)}% saved)`, { view: { type: "table", head: ["Path", "Size"], rows } })];
+      return [text(`${rows.length} files, ${formatBytes(total)} unpacked (${formatBytes(f.blob.size)} zipped, ${nf(Math.max(0, 1 - f.blob.size / Math.max(1, total)) * 100, 0)}% saved)`, { view: { type: "table", head: ["Path", "Size"], rows } })];
     },
   }),
   fileTool({
@@ -671,7 +671,7 @@ const FILES: Tool[] = [
       const rows: (string | number)[][] = [];
       let T = [0, 0, 0];
       for (const f of needFiles(items, "source files")) {
-        const lines = (await f.blob.text()).split("\n");
+        const lines = (await readText(f.blob)).split("\n");
         let blank = 0, com = 0, inBlock = false;
         for (const l of lines.map((x) => x.trim())) {
           if (!l) blank++;
@@ -690,7 +690,7 @@ const FILES: Tool[] = [
     id: "merge-text-files", name: "Merge Text Files", blurb: "Join many .txt/.csv/.md files into one, with optional headers.", keywords: ["merge text files", "combine txt", "join files", "concatenate"], accept: ".txt,.md,.csv,.log,.json,text/*", output: "files",
     options: [tog("head", "Add a file-name header before each", true)],
     async run(items, o) {
-      const parts = await Promise.all(needFiles(items, "text files").map(async (f) => (o.head ? `===== ${f.name} =====\n` : "") + (await f.blob.text()).trimEnd()));
+      const parts = await Promise.all(needFiles(items, "text files").map(async (f) => (o.head ? `===== ${f.name} =====\n` : "") + (await readText(f.blob)).trimEnd()));
       return [file(new Blob([parts.join("\n\n")], { type: "text/plain" }), "merged.txt")];
     },
   }),
@@ -698,7 +698,7 @@ const FILES: Tool[] = [
     id: "split-text-file", name: "Split Text File by Lines", blurb: "Break a big .txt, .csv or log into files of N lines (keeps CSV header).", keywords: ["split text file", "split log", "split by lines", "chunk csv"], accept: ".txt,.csv,.log,text/*", multiple: false, output: "files",
     options: [{ key: "n", label: "Lines per file", type: "number", default: 1000, min: 1 }, tog("header", "Repeat the first line (CSV header)", true)],
     async run(items, o) {
-      const [f] = needFiles(items, "a text file"), lines = (await f.blob.text()).split("\n"), head = o.header ? lines.shift()! : null, n = Number(o.n), out: Item[] = [];
+      const [f] = needFiles(items, "a text file"), lines = (await readText(f.blob)).split("\n"), head = o.header ? lines.shift()! : null, n = Number(o.n), out: Item[] = [];
       for (let i = 0; i < lines.length; i += n) out.push(file(new Blob([[...(head != null ? [head] : []), ...lines.slice(i, i + n)].join("\n")], { type: "text/plain" }), `${baseName(f.name)}-${out.length + 1}.${f.name.split(".").pop()}`));
       if (out.length > 300) throw new Error("Too many parts. Use more lines per file.");
       return out;

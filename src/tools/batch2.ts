@@ -1,6 +1,7 @@
 // Batch 2: fills the thinner categories. All tools run fully in the browser.
 import { strToU8, zipSync } from "fflate";
-import { baseName, canvasBlob, decodeAudio, encodeWav, file, loadBitmap, makeCanvas, needFiles, needText, parseRanges, pdfLib, text, withExt } from "@/lib/helpers";
+import { baseName, canvasBlob, decodeAudio, encodeWav, file, loadBitmap, makeCanvas, needFiles, needText, parseRanges, pdfLib, text, withExt, calendarDay, isoDay } from "@/lib/helpers";
+import { loadPdf } from "@/lib/pdfsafe";
 import type { Tool } from "@/lib/types";
 
 const mkc = (w: number, h: number) => makeCanvas(w, h).canvas;
@@ -343,8 +344,10 @@ const colorConv: Tool = {
   input: { kind: "text", placeholder: "#4f8a5b, rgb(10 20 30), teal…", sample: "#4f8a5b" },
   output: "text",
   async run(items) {
-    const c = parseColor(needText(items));
-    if (!c) throw new Error("That isn't a colour I recognise.");
+    const all = needText(items).split("\n").map((l) => l.trim().replace(/[;,]$/, "")).filter(Boolean);
+    return all.map((line) => {
+    const c = parseColor(line) ?? parseColor(`#${line}`);
+    if (!c) throw new Error(all.length > 1 ? `“${line.slice(0, 40)}” isn't a colour I recognise.` : "That isn't a colour I recognise.");
     const [r, g, b] = c;
     const [h, s, l] = rgbToHsl(r, g, b);
     const k = 1 - Math.max(r, g, b) / 255;
@@ -352,7 +355,8 @@ const colorConv: Tool = {
     const mix = (t: number, to: number) => hex(r + (to - r) * t, g + (to - g) * t, b + (to - b) * t);
     const colors = [0.8, 0.6, 0.4, 0.2].map((t) => mix(t, 255)).concat(hex(r, g, b), [0.2, 0.4, 0.6].map((t) => mix(t, 0)));
     const out = `HEX  ${hex(r, g, b).toUpperCase()}\nRGB  rgb(${r}, ${g}, ${b})\nHSL  hsl(${h}, ${s}%, ${l}%)\nCMYK ${cmyk.join("%, ")}%\nOn white: ${(1.05 / (lum(c) + 0.05)).toFixed(2)}:1 · On black: ${((lum(c) + 0.05) / 0.05).toFixed(2)}:1`;
-    return [text(out, { view: { type: "palette", colors } })];
+    return text(out, { view: { type: "palette", colors } });
+    });
   },
 };
 
@@ -491,7 +495,7 @@ const watermarkImg: Tool = {
   input: { kind: "files", accept: IMG, multiple: true, label: "Images" },
   output: "image",
   options: [
-    { key: "text", label: "Text", type: "text", default: "© Khaleel" },
+    { key: "text", label: "Text", type: "text", default: "© Your name" },
     { key: "pos", label: "Position", type: "select", default: "br", choices: [{ value: "br", label: "Bottom right" }, { value: "bl", label: "Bottom left" }, { value: "c", label: "Centre" }, { value: "tile", label: "Tiled" }] },
     { key: "opacity", label: "Opacity", type: "range", min: 10, max: 100, default: 55, suffix: "%" },
     { key: "size", label: "Size", type: "range", min: 2, max: 12, default: 4, suffix: "%" },
@@ -567,7 +571,7 @@ const pdfDelete: Tool = {
   async run(items, o) {
     const [f] = needFiles(items, "a PDF");
     const { PDFDocument } = await pdfLib();
-    const doc = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true });
+    const doc = await loadPdf(f.blob);
     const del = parseRanges(String(o.pages), doc.getPageCount()).sort((a, b) => b - a);
     if (del.length >= doc.getPageCount()) throw new Error("That would delete every page.");
     del.forEach((i) => doc.removePage(i));
@@ -587,7 +591,7 @@ const pdfReorder: Tool = {
   async run(items, o) {
     const [f] = needFiles(items, "a PDF");
     const { PDFDocument } = await pdfLib();
-    const src = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true });
+    const src = await loadPdf(f.blob);
     const n = src.getPageCount();
     const spec = String(o.order).trim().toLowerCase();
     const order = spec === "reverse" ? [...Array(n).keys()].reverse() : parseRanges(spec, n);
@@ -614,7 +618,7 @@ const pdfMeta: Tool = {
   async run(items, o) {
     const [f] = needFiles(items, "a PDF");
     const { PDFDocument } = await pdfLib();
-    const doc = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
+    const doc = await loadPdf(f.blob, { updateMetadata: false });
     doc.setTitle(String(o.title));
     doc.setAuthor(String(o.author));
     doc.setSubject(String(o.subject));
@@ -680,14 +684,13 @@ const ageCalc: Tool = {
     { key: "to", label: "As on / end date", type: "text", default: "today", placeholder: "today or YYYY-MM-DD" },
   ],
   async run(_, o) {
-    const a = new Date(String(o.from));
-    const b = String(o.to).trim().toLowerCase() === "today" || !String(o.to).trim() ? new Date() : new Date(String(o.to));
+    const a = calendarDay(o.from), b = calendarDay(o.to);
     if (isNaN(a.getTime()) || isNaN(b.getTime())) throw new Error("Use dates like 2007-06-15.");
     const [s, e] = a <= b ? [a, b] : [b, a];
     let y = e.getFullYear() - s.getFullYear(), m = e.getMonth() - s.getMonth(), d = e.getDate() - s.getDate();
     if (d < 0) (m--, (d += new Date(e.getFullYear(), e.getMonth(), 0).getDate()));
     if (m < 0) (y--, (m += 12));
-    const days = Math.floor((e.getTime() - s.getTime()) / 86400000);
+    const days = Math.round((e.getTime() - s.getTime()) / 86400000);
     const next = new Date(e.getFullYear(), s.getMonth(), s.getDate());
     if (next < e) next.setFullYear(e.getFullYear() + 1);
     const stats = [
@@ -695,7 +698,7 @@ const ageCalc: Tool = {
       { label: "Total months", value: (y * 12 + m).toLocaleString("en-IN") },
       { label: "Total weeks", value: Math.floor(days / 7).toLocaleString("en-IN") },
       { label: "Total days", value: days.toLocaleString("en-IN") },
-      { label: "Next anniversary in", value: `${Math.ceil((next.getTime() - e.getTime()) / 86400000)} days (${next.toLocaleDateString("en-IN", { weekday: "long" })})` },
+      { label: "Next anniversary in", value: `${Math.round((next.getTime() - e.getTime()) / 86400000)} days (${next.toLocaleDateString("en-IN", { weekday: "long" })})` },
       { label: "Born on a", value: s.toLocaleDateString("en-IN", { weekday: "long" }) },
     ];
     return [text(stats.map((x) => `${x.label}: ${x.value}`).join("\n"), { view: { type: "stats", stats } })];
@@ -710,7 +713,7 @@ const strength: Tool = {
   category: "security",
   blurb: "Entropy, crack-time estimate and what to fix. Nothing leaves your device.",
   keywords: ["password strength", "check password", "secure password", "entropy", "crack time"],
-  input: { kind: "text", placeholder: "Type a password…", sample: "Khaleel@2007" },
+  input: { kind: "text", placeholder: "Type a password…", sample: "Sunflower@2007" },
   output: "text",
   async run(items) {
     const p = needText(items).replace(/\n$/, "");
@@ -846,7 +849,7 @@ const renamer: Tool = {
   async run(items, o) {
     const fs = needFiles(items, "some files");
     const z: Record<string, Uint8Array> = {};
-    const date = new Date().toISOString().slice(0, 10);
+    const date = isoDay();
     for (const [i, f] of fs.entries()) {
       const ext = f.name.includes(".") ? f.name.split(".").pop() : "";
       let n = String(o.pattern).replace(/\{n\}/g, String(Number(o.start) + i).padStart(Number(o.pad), "0")).replace(/\{name\}/g, baseName(f.name)).replace(/\{date\}/g, date).replace(/[\\/:*?"<>|]/g, "_");
@@ -887,88 +890,6 @@ const percent: Tool = {
   },
 };
 
-const invoice: Tool = {
-  id: "invoice-generator",
-  name: "Invoice Generator (GST)",
-  category: "business",
-  blurb: "Type items as lines, get a clean GST invoice PDF with totals in words.",
-  keywords: ["invoice", "bill", "gst invoice", "receipt", "quotation", "billing"],
-  input: { kind: "text", placeholder: "Item, qty, rate\nWebsite design, 1, 15000", sample: "Website design, 1, 15000\nLogo pack, 2, 2500\nHosting (1 year), 1, 3999" },
-  output: "pdf",
-  options: [
-    { key: "from", label: "From (your business)", type: "text", default: "Khaleel Studio, Chennai" },
-    { key: "to", label: "Bill to", type: "text", default: "Client name" },
-    { key: "no", label: "Invoice no.", type: "text", default: "INV-001" },
-    { key: "gst", label: "GST rate", type: "select", default: "18", choices: ["0", "5", "12", "18", "28"].map((v) => ({ value: v, label: `${v}%` })) },
-  ],
-  async run(items, o) {
-    const rows = needText(items)
-      .split("\n")
-      .map((l) => l.split(",").map((s) => s.trim()))
-      .filter((r) => r[0])
-      .map(([d, q, r]) => ({ d, q: Number(q) || 1, r: Number(String(r ?? "0").replace(/[₹,\s]/g, "")) || 0 }));
-    if (!rows.length) throw new Error("Add at least one line: item, qty, rate");
-    const { PDFDocument, StandardFonts, rgb } = await pdfLib();
-    const doc = await PDFDocument.create();
-    const page = doc.addPage([595, 842]);
-    const font = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold);
-    const ink = rgb(0.07, 0.06, 0.12), mute = rgb(0.4, 0.4, 0.47), brand = rgb(0.49, 0.36, 1);
-    const tx = (s: string, x: number, y: number, size = 10, f = font, color = ink) => page.drawText(s, { x, y, size, font: f, color });
-    const money = (n: number) => "Rs. " + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const right = (s: string, x: number, y: number, size = 10, f = font) => tx(s, x - f.widthOfTextAtSize(s, size), y, size, f);
-    page.drawRectangle({ x: 0, y: 792, width: 595, height: 50, color: brand });
-    tx("INVOICE", 40, 810, 20, bold, rgb(1, 1, 1));
-    page.drawText(String(o.no), { x: 555 - bold.widthOfTextAtSize(String(o.no), 12), y: 812, size: 12, font: bold, color: rgb(1, 1, 1) });
-    tx("From", 40, 760, 9, font, mute);
-    tx(String(o.from), 40, 746, 11, bold);
-    tx("Bill to", 320, 760, 9, font, mute);
-    tx(String(o.to), 320, 746, 11, bold);
-    tx(`Date: ${new Date().toLocaleDateString("en-IN")}`, 40, 726, 9, font, mute);
-    let y = 690;
-    page.drawRectangle({ x: 40, y: y - 6, width: 515, height: 22, color: rgb(0.95, 0.94, 1) });
-    tx("Item", 48, y, 9, bold);
-    right("Qty", 380, y, 9, bold);
-    right("Rate", 465, y, 9, bold);
-    right("Amount", 547, y, 9, bold);
-    let sub = 0;
-    for (const r of rows) {
-      y -= 24;
-      const amt = r.q * r.r;
-      sub += amt;
-      tx(r.d.slice(0, 55), 48, y);
-      right(String(r.q), 380, y);
-      right(money(r.r), 465, y);
-      right(money(amt), 547, y);
-      page.drawLine({ start: { x: 40, y: y - 8 }, end: { x: 555, y: y - 8 }, thickness: 0.5, color: rgb(0.9, 0.9, 0.93) });
-    }
-    const g = (sub * Number(o.gst)) / 100, total = sub + g;
-    y -= 34;
-    const line = (l: string, v: string, b = false) => (right(l, 465, y, b ? 11 : 10, b ? bold : font), right(v, 547, y, b ? 11 : 10, b ? bold : font), (y -= 18));
-    line("Subtotal", money(sub));
-    if (Number(o.gst)) (line(`CGST ${Number(o.gst) / 2}%`, money(g / 2)), line(`SGST ${Number(o.gst) / 2}%`, money(g / 2)));
-    line("Total", money(total), true);
-    tx(`Amount in words: ${inWords(Math.round(total))} rupees only`, 40, y - 14, 9, font, mute);
-    tx("Generated offline with Kitnuvo", 40, 40, 8, font, mute);
-    return [file(pdfBlob(await doc.save()), `${String(o.no) || "invoice"}.pdf`)];
-  },
-};
-
-function inWords(n: number): string {
-  const a = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
-  const b = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
-  const two = (x: number) => (x < 20 ? a[x] : `${b[Math.floor(x / 10)]}${x % 10 ? "-" + a[x % 10] : ""}`);
-  const three = (x: number) => (x >= 100 ? `${a[Math.floor(x / 100)]} hundred${x % 100 ? " " + two(x % 100) : ""}` : two(x));
-  if (!n) return "Zero";
-  const parts: string[] = [];
-  const cr = Math.floor(n / 1e7), lk = Math.floor((n % 1e7) / 1e5), th = Math.floor((n % 1e5) / 1000), rest = n % 1000;
-  if (cr) parts.push(`${three(cr)} crore`);
-  if (lk) parts.push(`${two(lk)} lakh`);
-  if (th) parts.push(`${two(th)} thousand`);
-  if (rest) parts.push(three(rest));
-  const s = parts.join(" ");
-  return s[0].toUpperCase() + s.slice(1);
-}
-
 export const BATCH2_TOOLS: Tool[] = [
   textDiff, findReplace, lorem, slugify,
   csvToSql,
@@ -981,5 +902,5 @@ export const BATCH2_TOOLS: Tool[] = [
   thread,
   audioVolume, audioSpeed,
   renamer,
-  percent, invoice,
+  percent,
 ].map((t) => ({ ...t, badge: t.badge ?? "new" }));

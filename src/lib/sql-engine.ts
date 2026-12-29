@@ -3,6 +3,7 @@
 // 2) Turns an English question into SQL with a schema-aware rule engine (instant, no download).
 
 import { parseCsv } from "@/tools/basic";
+import { fromHeader } from "./table";
 
 type SqlJs = { Database: new (data?: Uint8Array) => Db };
 export type Db = {
@@ -55,13 +56,28 @@ export function mysqlToSqlite(dump: string): string {
   return s;
 }
 
+// Letters of every script are kept, so Hindi and Tamil headings stay readable.
+const ident = (s: string, lead: string) => s.trim().replace(/[^\p{L}\p{M}\p{N}_]+/gu, "_").replace(/^(\d)/, `${lead}$1`).toLowerCase();
+/** 0098765 and very long ids are names, not amounts. */
+const amount = (s: string) => !isNaN(+s) && !/^\s*[-+]?0\d/.test(s) && s.replace(/\D/g, "").length < 16;
 export function csvToTable(db: Db, name: string, text: string) {
-  const rows = parseCsv(text);
+  return rowsToTable(db, name, parseCsv(text));
+}
+export function rowsToTable(db: Db, name: string, all: string[][]) {
+  // Excel's own error marks (#DIV/0!, #N/A) are empty here, so they don't turn a column of numbers into words.
+  const rows = fromHeader(all).map((r) => r.map((c) => (/^#(DIV\/0!|N\/A|REF!|VALUE!|NAME\?|NUM!|NULL!)$/.test(c ?? "") ? "" : c)));
   if (rows.length < 2) throw new Error(`${name}: needs a header row and data.`);
-  const table = name.replace(/\.[^.]+$/, "").replace(/\W+/g, "_").replace(/^(\d)/, "t_$1").toLowerCase() || "data";
-  const head = rows[0].map((h, i) => (h.trim() || `col${i + 1}`).replace(/\W+/g, "_").replace(/^(\d)/, "c_$1").toLowerCase());
+  const table = ident(name.replace(/\.[^.]+$/, ""), "t_") || "data";
+  const seen = new Set<string>();
+  const head = rows[0].map((h, i) => {
+    const base = ident(h, "c_") || `col${i + 1}`;
+    let n = base;
+    for (let k = 2; seen.has(n); k++) n = `${base}_${k}`;
+    seen.add(n);
+    return n;
+  });
   const body = rows.slice(1);
-  const types = head.map((_, i) => (body.slice(0, 200).every((r) => r[i] === undefined || r[i] === "" || !isNaN(+r[i])) ? "REAL" : "TEXT"));
+  const types = head.map((_, i) => (body.every((r) => r[i] === undefined || r[i] === "" || amount(r[i])) ? "REAL" : "TEXT"));
   db.run(`DROP TABLE IF EXISTS "${table}"`);
   db.run(`CREATE TABLE "${table}" (${head.map((h, i) => `"${h}" ${types[i]}`).join(", ")})`);
   const st = db.prepare(`INSERT INTO "${table}" VALUES (${head.map(() => "?").join(",")})`);

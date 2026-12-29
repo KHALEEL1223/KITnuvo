@@ -1,6 +1,7 @@
 // PDF family (pdf-lib for editing, pdf.js for reading and rendering).
 import { strToU8, zipSync } from "fflate";
-import { baseName, canvasBlob, checkAbort, file, files, loadBitmap, makeCanvas, needFiles, openPdf, parseRanges, pdfLib, text } from "@/lib/helpers";
+import { baseName, canvasBlob, checkAbort, file, files, loadBitmap, makeCanvas, needFiles, needText, openPdf, parseRanges, pdfLib, text } from "@/lib/helpers";
+import { loadPdf } from "@/lib/pdfsafe";
 import type { FileItem, Item, OptionField, Options, RunContext, Tool } from "@/lib/types";
 import { parseCsv } from "../basic";
 import { nf, sel, statsItem, tog, txt } from "./factory";
@@ -45,7 +46,7 @@ function edit(id: string, name: string, blurb: string, keywords: string[], optio
     id, name, category: "pdf", blurb, keywords, input: { kind: "files", accept: PDF, label: "PDF" }, output: "pdf", options,
     async run(items, o) {
       const [f] = needFiles(items, "a PDF"), lib = await pdfLib();
-      const doc = await lib.PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true });
+      const doc = await loadPdf(f.blob);
       await fn(doc, lib, o);
       return [pdfOut(await doc.save(), `${baseName(f.name)}-${suffix}.pdf`)];
     },
@@ -195,27 +196,11 @@ const conversions: Tool[] = [
   {
     id: "markdown-to-pdf", name: "Markdown to PDF", category: "pdf", blurb: "Notes, READMEs or assignments in Markdown to a clean A4 PDF.", keywords: ["markdown to pdf", "md to pdf", "readme pdf", "notes pdf"],
     input: { kind: "text", placeholder: "# Title\n\nSome text…", sample: "# Unit 3 Notes\n\nNeural networks learn by **backpropagation**.\n\n- Forward pass\n- Loss\n- Backward pass\n\n## Formula\n\n```\nw = w - lr * dL/dw\n```" }, output: "pdf",
-    async run(items) {
-      const md = items.map((i) => (i.kind === "text" ? i.text : "")).join("\n");
-      const blocks: Parameters<typeof textPdf>[1] = [];
-      let code: string[] | null = null, title = "";
-      for (const l of md.split("\n")) {
-        if (l.startsWith("```")) {
-          if (code) blocks.push({ kind: "code", text: code.join("\n") }), (code = null);
-          else code = [];
-          continue;
-        }
-        if (code) {
-          code.push(l);
-          continue;
-        }
-        const clean = l.replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
-        if (/^# /.test(l) && !title) title = clean.slice(2);
-        else if (/^#{1,6} /.test(l)) blocks.push({ kind: "h", text: clean.replace(/^#+ /, "") });
-        else if (/^\s*([-*]|\d+\.) /.test(l)) blocks.push({ kind: "li", text: clean.replace(/^\s*([-*]|\d+\.) /, "") });
-        else if (l.trim()) blocks.push({ kind: "p", text: clean });
-      }
-      return [pdfOut(await textPdf(title, blocks), `${(title || "document").replace(/[^\w-]+/g, "-").toLowerCase()}.pdf`)];
+    options: [sel("size", "Paper", "a4", [["a4", "A4"], ["letter", "Letter"]]), tog("numbers", "Page numbers", true)],
+    async run(items, o) {
+      const md = needText(items), title = /^#\s+(.+)$/m.exec(md)?.[1].replace(/[*_`]/g, "") ?? "document";
+      const { htmlToPdf } = await import("@/lib/htmlpdf"), { mdHtml } = await import("@/lib/markdown");
+      return [file(await htmlToPdf(mdHtml(md, "mathml"), { size: String(o.size), title, numbers: !!o.numbers }), `${title.replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase()}.pdf`)];
     },
   },
   {
@@ -228,20 +213,12 @@ const conversions: Tool[] = [
     },
   },
   {
-    id: "html-to-pdf", name: "HTML to PDF (Text)", category: "pdf", blurb: "Turn simple HTML (headings, paragraphs, lists) into a printable PDF.", keywords: ["html to pdf", "web page to pdf", "convert html"],
+    id: "html-to-pdf", name: "HTML to PDF", category: "pdf", blurb: "HTML and CSS to a printable PDF with real text, links, tables and pictures.", keywords: ["html to pdf", "web page to pdf", "convert html"],
     input: { kind: "text", placeholder: "Paste HTML…", sample: "<h1>Report</h1><p>This is a <b>test</b>.</p><ul><li>One</li><li>Two</li></ul>" }, output: "pdf",
-    async run(items) {
-      const doc = new DOMParser().parseFromString(items.map((i) => (i.kind === "text" ? i.text : "")).join(""), "text/html");
-      const blocks: Parameters<typeof textPdf>[1] = [];
-      let title = doc.querySelector("h1")?.textContent?.trim() ?? doc.title;
-      doc.body.querySelectorAll("h1,h2,h3,h4,p,li,pre,td,th,blockquote").forEach((el) => {
-        const t = (el.textContent ?? "").trim();
-        if (!t || (el.tagName === "H1" && t === title)) return;
-        blocks.push({ kind: /^H\d/.test(el.tagName) ? "h" : el.tagName === "LI" ? "li" : el.tagName === "PRE" ? "code" : "p", text: t });
-      });
-      if (!blocks.length) blocks.push({ kind: "p", text: doc.body.textContent ?? "" });
-      title ||= "Document";
-      return [pdfOut(await textPdf(title, blocks), "document.pdf")];
+    options: [sel("size", "Paper", "a4", [["a4", "A4"], ["letter", "Letter"]]), tog("land", "Sideways"), tog("numbers", "Page numbers")],
+    async run(items, o) {
+      const doc = new DOMParser().parseFromString(needText(items), "text/html"), css = [...doc.querySelectorAll("style")].map((x) => x.textContent).join("\n");
+      return [file(await (await import("@/lib/htmlpdf")).htmlToPdf(doc.body.innerHTML, { size: String(o.size), land: !!o.land, css, title: doc.title || undefined, numbers: !!o.numbers }), "document.pdf")];
     },
   },
 ];
@@ -259,7 +236,7 @@ const pageOps: Tool[] = [
     id: "pdf-duplicate-pages", name: "Duplicate PDF Pages", category: "pdf", blurb: "Repeat pages N times, e.g. to print several copies of a form on one PDF.", keywords: ["duplicate pages", "copy pages", "repeat pages", "multiple copies"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "pdf", options: [txt("pages", "Pages", "all"), { key: "n", label: "Copies of each", type: "number", min: 2, max: 20, default: 2 }],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }), out = await PDFDocument.create();
+      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await loadPdf(f.blob), out = await PDFDocument.create();
       const idx = parseRanges(String(o.pages), src.getPageCount()).flatMap((i) => Array(Number(o.n)).fill(i));
       (await out.copyPages(src, idx)).forEach((p) => out.addPage(p));
       return [pdfOut(await out.save(), `${baseName(f.name)}-copies.pdf`)];
@@ -269,7 +246,7 @@ const pageOps: Tool[] = [
     id: "pdf-split-every", name: "Split PDF Every N Pages", category: "pdf", blurb: "Cut a long PDF into equal chunks (e.g. every 2 pages), zipped.", keywords: ["split every", "chunk pdf", "split by pages", "equal parts"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "files", options: [{ key: "n", label: "Pages per file", type: "number", min: 1, default: 2 }],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }), n = Number(o.n), z: Record<string, Uint8Array> = {};
+      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await loadPdf(f.blob), n = Number(o.n), z: Record<string, Uint8Array> = {};
       for (let s = 0, k = 1; s < src.getPageCount(); s += n, k++) {
         const d = await PDFDocument.create();
         (await d.copyPages(src, [...Array(Math.min(n, src.getPageCount() - s)).keys()].map((x) => x + s))).forEach((p) => d.addPage(p));
@@ -284,7 +261,7 @@ const pageOps: Tool[] = [
     async run(items, o) {
       const fs = needFiles(items, "two PDFs");
       if (fs.length < 2) throw new Error("Add the fronts PDF and the backs PDF.");
-      const { PDFDocument } = await pdfLib(), [a, b] = await Promise.all(fs.slice(0, 2).map(async (f) => PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }))), out = await PDFDocument.create();
+      const { PDFDocument } = await pdfLib(), [a, b] = await Promise.all(fs.slice(0, 2).map(async (f) => loadPdf(f.blob))), out = await PDFDocument.create();
       const fa = await out.copyPages(a, [...Array(a.getPageCount()).keys()]), fb = await out.copyPages(b, [...Array(b.getPageCount()).keys()]);
       if (o.rev) fb.reverse();
       for (let i = 0; i < Math.max(fa.length, fb.length); i++) (fa[i] && out.addPage(fa[i]), fb[i] && out.addPage(fb[i]));
@@ -295,7 +272,7 @@ const pageOps: Tool[] = [
     id: "pdf-split-halves", name: "Split Scanned Pages in Half", category: "pdf", blurb: "Book scans with two pages per sheet → one page each (left/right split).", keywords: ["split page in half", "book scan", "two pages per sheet", "split spread"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "pdf", options: [sel("dir", "Split", "v", [["v", "Left | Right"], ["h", "Top / Bottom"]])],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }), out = await PDFDocument.create();
+      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await loadPdf(f.blob), out = await PDFDocument.create();
       for (let i = 0; i < src.getPageCount(); i++) {
         const { width: w, height: h } = src.getPage(i).getSize();
         const [p1, p2] = await out.copyPages(src, [i, i]);
@@ -318,7 +295,7 @@ const pageOps: Tool[] = [
     id: "resize-pdf-pages", name: "Resize PDF to A4 / Letter", category: "pdf", blurb: "Scale every page to one paper size so the whole document prints evenly.", keywords: ["resize pdf", "a4", "letter", "page size", "scale pdf"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "pdf", options: [sel("size", "Page size", "a4", [["a4", "A4"], ["letter", "US Letter"], ["a5", "A5"], ["legal", "Legal"]])],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }), out = await PDFDocument.create();
+      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), src = await loadPdf(f.blob), out = await PDFDocument.create();
       const S: Record<string, [number, number]> = { a4: A4, letter: LETTER, a5: [419.53, 595.28], legal: [612, 1008] };
       for (const ep of await out.embedPages(src.getPages())) {
         let [W, H] = S[String(o.size)];
@@ -333,7 +310,7 @@ const pageOps: Tool[] = [
     id: "pdf-n-up", name: "Multiple Pages per Sheet (N-up)", category: "pdf", blurb: "Put 2, 4, 6 or 9 pages on each A4 sheet to save paper when printing notes.", keywords: ["n-up", "2 pages per sheet", "4 pages per page", "print handouts", "save paper"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "pdf", options: [sel("n", "Pages per sheet", "4", ["2", "4", "6", "9"]), tog("border", "Thin border around pages", true)],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument, rgb } = await pdfLib(), src = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }), out = await PDFDocument.create();
+      const [f] = needFiles(items, "a PDF"), { PDFDocument, rgb } = await pdfLib(), src = await loadPdf(f.blob), out = await PDFDocument.create();
       const n = Number(o.n), [cols, rows] = n === 2 ? [1, 2] : n === 4 ? [2, 2] : n === 6 ? [2, 3] : [3, 3], landscape = n === 2;
       const [W, H] = landscape ? [A4[1], A4[0]] : A4, [c, r] = landscape ? [2, 1] : [cols, rows], g = 14, cw = (W - g * (c + 1)) / c, ch = (H - g * (r + 1)) / r;
       const eps = await out.embedPages(src.getPages());
@@ -390,7 +367,7 @@ const pageOps: Tool[] = [
     async run(items, o) {
       const fs = needFiles(items, "a PDF and an image"), pdfF = fs.find((f) => /pdf/.test(f.blob.type) || /\.pdf$/i.test(f.name)), imgF = fs.find((f) => f !== pdfF);
       if (!pdfF || !imgF) throw new Error("Add one PDF and one image.");
-      const { PDFDocument } = await pdfLib(), doc = await PDFDocument.load(await pdfF.blob.arrayBuffer(), { ignoreEncryption: true });
+      const { PDFDocument } = await pdfLib(), doc = await loadPdf(pdfF.blob);
       const b = await loadBitmap(imgF.blob), { canvas, ctx } = makeCanvas(b.width, b.height);
       ctx.drawImage(b, 0, 0);
       const img = await doc.embedPng(await (await canvasBlob(canvas)).arrayBuffer()), n = doc.getPageCount();
@@ -407,7 +384,7 @@ const pageOps: Tool[] = [
     id: "pdf-qr-stamp", name: "Add QR Code to PDF", category: "pdf", blurb: "Stamp a QR code (link, ID or verification text) on every page.", keywords: ["qr code pdf", "stamp qr", "verification qr", "link qr"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "pdf", options: [txt("data", "QR content", "https://example.com/verify/123"), { key: "size", label: "Size", type: "range", min: 30, max: 160, default: 64, suffix: "pt" }],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), QR = await import("qrcode"), { PDFDocument } = await pdfLib(), doc = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true });
+      const [f] = needFiles(items, "a PDF"), QR = await import("qrcode"), { PDFDocument } = await pdfLib(), doc = await loadPdf(f.blob);
       const url = await QR.toDataURL(String(o.data), { margin: 1, width: 512 }), png = await doc.embedPng(await (await fetch(url)).arrayBuffer()), s = Number(o.size);
       for (const p of doc.getPages()) p.drawImage(png, { x: p.getSize().width - s - 24, y: 24, width: s, height: s });
       return [pdfOut(await doc.save(), `${baseName(f.name)}-qr.pdf`)];
@@ -428,7 +405,7 @@ const pageOps: Tool[] = [
     input: { kind: "files", accept: PDF, label: "Fillable PDF" }, output: "pdf",
     options: [{ key: "values", label: "Values (Field name: value, one per line; leave empty to list fields)", type: "text", default: "" }, tog("flat", "Flatten after filling")],
     async run(items, o) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument, PDFTextField, PDFCheckBox, PDFDropdown, PDFRadioGroup } = await pdfLib(), doc = await PDFDocument.load(await f.blob.arrayBuffer(), { ignoreEncryption: true }), form = doc.getForm(), fields = form.getFields();
+      const [f] = needFiles(items, "a PDF"), { PDFDocument, PDFTextField, PDFCheckBox, PDFDropdown, PDFRadioGroup } = await pdfLib(), doc = await loadPdf(f.blob), form = doc.getForm(), fields = form.getFields();
       if (!fields.length) throw new Error("This PDF has no fillable form fields.");
       const vals = Object.fromEntries(String(o.values).split(/\n|;/).map((l) => l.split(":")).filter((p) => p.length > 1).map(([k, ...v]) => [k.trim().toLowerCase(), v.join(":").trim()]));
       const report: string[] = [];
@@ -453,7 +430,7 @@ const readers: Tool[] = [
     id: "pdf-info", name: "PDF Info & Properties", category: "pdf", blurb: "Pages, page sizes, title, author, creator app, encryption and form fields.", keywords: ["pdf properties", "pdf metadata", "page count", "pdf details", "pdf size"],
     input: { kind: "files", accept: PDF, label: "PDF" }, output: "text",
     async run(items) {
-      const [f] = needFiles(items, "a PDF"), { PDFDocument } = await pdfLib(), bytes = await f.blob.arrayBuffer(), doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+      const [f] = needFiles(items, "a PDF"), doc = await loadPdf(f.blob, { updateMetadata: false });
       const s = doc.getPage(0).getSize(), mm = (pt: number) => Math.round((pt / 72) * 25.4);
       const named = Math.abs(s.width - 595) < 3 ? "A4" : Math.abs(s.width - 612) < 3 ? (s.height > 900 ? "Legal" : "Letter") : "custom";
       let fieldCount = 0;

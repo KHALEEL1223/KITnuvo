@@ -1,7 +1,8 @@
 // Video, audio and media family. Heavy lifting runs in ffmpeg.wasm (offline, in a worker);
 // generators and analysers use the Web Audio API and canvas.
-import { blobOf, runFF, runFFMulti, type FFInput } from "@/lib/ffmpeg";
+import { blobOf, runFF, runFFMulti, type FFInput, ffInfo } from "@/lib/ffmpeg";
 import { baseName, canvasBlob, decodeAudio, encodeWav, file, formatBytes, makeCanvas, needFiles, needText, text } from "@/lib/helpers";
+import { goalOf, sizeFields } from "@/lib/compress";
 import type { CategoryId, FileItem, Item, OptionField, Options, OutputKind, RunContext, Tool } from "@/lib/types";
 import { calcTool, nf, sel, statsItem, textTool, tog, txt } from "./factory";
 
@@ -107,6 +108,77 @@ function ff(
   };
 }
 
+/* ---------- compressors: any target size ---------- */
+const tooSmall = (n: number, what: string) => new Error(`${formatBytes(n)} is too small for this ${what}. Try a bigger size, or trim it first.`);
+
+export async function compressVideo(f: FileItem, o: Options, ctx: RunContext): Promise<FileItem> {
+  let m = await probe(f.blob);
+  if (!m.duration) m = await ffInfo(inp(f), ctx);
+  const goal = goalOf(o, f.blob.size);
+  const cap = Number(o.h) || 0;
+  const mute = o.mute ? ["-an"] : [];
+  const name = `${baseName(f.name)}-compressed.mp4`;
+  if (!goal) {
+    const crf = Math.round(42 - 0.24 * Number(o.quality));
+    const d = await runFF([inp(f)], ["-i", "{in0}", ...vf(cap && (m.height ?? 9999) > cap ? `scale=-2:${cap}` : ""), ...vcodec("mp4", crf).map((x) => (x === "128k" ? "96k" : x)), ...mute, "{out}"], "x.mp4", ctx, m.duration);
+    if (d.length >= f.blob.size && !o.mute && /mp4$/i.test(f.name)) return f; // already well compressed
+    return file(blobOf(d, "mp4"), name);
+  }
+  if (f.blob.size <= goal.max && f.blob.size >= goal.min && /mp4$/i.test(f.name) && !o.mute) return f;
+  if (!m.duration) throw new Error("This video is damaged or wasn't saved completely, so it can't be opened.");
+  let ratio = 0.95;
+  for (let t = 0; t < 4; t++) {
+    const total = ((goal.max * 8) / m.duration / 1000) * ratio;
+    const audio = o.mute ? 0 : total > 700 ? 96 : total > 260 ? 64 : total > 90 ? 32 : 16;
+    const kbps = Math.floor(Math.min(total - audio, 20000));
+    if (kbps < 12) throw tooSmall(goal.max, "video");
+    // Drop resolution when there are too few bits per pixel to look decent.
+    const fit = kbps < 60 ? 144 : kbps < 140 ? 240 : kbps < 320 ? 360 : kbps < 800 ? 480 : kbps < 2200 ? 720 : 2160;
+    const h = Math.min(cap || 9999, fit, m.height ?? 9999);
+    const d = await runFF([inp(f)], ["-i", "{in0}", ...vf(h < (m.height ?? 9999) ? `scale=-2:${h}` : "", kbps < 200 ? "fps=20" : ""), "-c:v", "libx264", "-preset", "veryfast", "-b:v", `${kbps}k`, "-maxrate", `${Math.round(kbps * 1.2)}k`, "-bufsize", `${kbps * 2}k`, "-pix_fmt", "yuv420p", ...(o.mute ? ["-an"] : ["-c:a", "aac", "-b:a", `${audio}k`, ...(audio < 40 ? ["-ac", "1", "-ar", "22050"] : [])]), "-movflags", "+faststart", "{out}"], "x.mp4", ctx, m.duration);
+    if (d.length <= goal.max) return file(blobOf(d, "mp4"), name);
+    ratio *= (goal.max / d.length) * 0.94;
+    ctx.progress(0.1, "A little over, trying again");
+  }
+  throw tooSmall(goal.max, "video");
+}
+
+export async function compressAudio(f: FileItem, o: Options, ctx: RunContext): Promise<FileItem> {
+  const m = await probe(f.blob);
+  const goal = goalOf(o, f.blob.size);
+  const name = `${baseName(f.name)}-small.mp3`;
+  const enc = async (kbps: number) => runFF([inp(f)], ["-i", "{in0}", ...(o.mono || kbps < 48 ? ["-ac", "1"] : []), "-ar", kbps < 24 ? "16000" : kbps < 48 ? "22050" : "44100", "-vn", "-map_metadata", "-1", "-c:a", "libmp3lame", "-b:a", `${kbps}k`, "{out}"], "x.mp3", ctx, m.duration);
+  const steps = [320, 256, 224, 192, 160, 128, 112, 96, 80, 64, 56, 48, 40, 32, 24, 16, 8];
+  if (!goal) return file(blobOf(await enc(steps[Math.round((1 - Number(o.quality) / 100) * 14)]), "mp3"), name);
+  if (f.blob.size <= goal.max && f.blob.size >= goal.min && /mp3$/i.test(f.name)) return f;
+  if (!m.duration) throw new Error("This file's length can't be read here. Convert it to MP3 first, then compress.");
+  const want = (goal.max * 8) / m.duration / 1000;
+  for (const k of steps.filter((s) => s <= want)) {
+    const d = await enc(k);
+    if (d.length <= goal.max) return file(blobOf(d, "mp3"), name);
+  }
+  throw tooSmall(goal.max, "recording");
+}
+
+export async function compressGif(f: FileItem, o: Options, ctx: RunContext): Promise<FileItem> {
+  const goal = goalOf(o, f.blob.size);
+  const bmp = await createImageBitmap(f.blob);
+  const enc = (q: number) => runFF([inp(f)], ["-i", "{in0}", "-vf", gifChain(Math.round(5 + 15 * q), Math.max(40, Math.round(bmp.width * (0.22 + 0.78 * q))), Math.max(8, Math.round(256 * Math.pow(q, 1.3)))), "-loop", "0", "{out}"], "x.gif", ctx);
+  const name = `${baseName(f.name)}-small.gif`;
+  if (!goal) return file(blobOf(await enc(Number(o.quality) / 100), "gif"), name);
+  if (f.blob.size <= goal.max && f.blob.size >= goal.min) return f;
+  let lo = 0, hi = 1, best: Uint8Array | null = null;
+  for (let i = 0; i < 7; i++) {
+    const q = i === 0 ? 0.6 : (lo + hi) / 2;
+    const d = await enc(q);
+    if (d.length <= goal.max) (best = d), (lo = q);
+    else hi = q;
+  }
+  best ??= await enc(0);
+  if (best.length > goal.max) throw tooSmall(goal.max, "GIF");
+  return file(blobOf(best, "gif"), name);
+}
+
 /* ======================= VIDEO ======================= */
 
 const convPairs: [string, string, string][] = [
@@ -145,13 +217,16 @@ const VIDEO_TOOLS: Tool[] = [
     options: [sel("to", "Convert to", "mp4", ["mp4", "webm", "mov", "mkv", "avi"])], ext: (o) => String(o.to),
     args: (_, __, e) => ["-i", "{in0}", ...vf(), ...vcodec(e)],
   }),
-  ff({
-    id: "compress-video", name: "Compress Video", category: "video", blurb: "Shrink a video for WhatsApp, email or upload, keeping it watchable.",
-    keywords: ["compress video", "reduce video size", "shrink mp4", "video compressor", "whatsapp video"], accept: VID, label: "Videos", output: "files",
-    options: [sel("level", "Compression", "28", [["23", "Light (best quality)"], ["28", "Balanced"], ["33", "Strong"], ["38", "Extreme (smallest)"]]), sel("h", "Max height", "720", [["0", "Keep"], ["1080", "1080p"], ["720", "720p"], ["480", "480p"], ["360", "360p"]])],
-    ext: "mp4", suffix: "compressed",
-    args: (o, m) => ["-i", "{in0}", ...vf(Number(o.h) && (m.height ?? 9999) > Number(o.h) ? `scale=-2:${o.h}` : ""), ...vcodec("mp4", Number(o.level)).map((x) => (x === "128k" ? "96k" : x))],
-  }),
+  {
+    id: "compress-video", name: "Compress Video", category: "video", badge: "new", blurb: "Type any size in KB or MB, choose a percentage, or pick a quality. No limits.",
+    keywords: ["compress video", "reduce video size", "shrink mp4", "video compressor", "whatsapp video", "video under 16 mb"], input: { kind: "files", accept: VID, multiple: true, label: "Videos" }, output: "files",
+    options: [...sizeFields({ quality: 55, max: 16000, min: 5000, percent: 60 }).map((f) => (f.type === "size" && f.key !== "minKb" ? { ...f, picks: [500, 1000, 2000, 5000, 10000, 16000, 25000, 50000, 100000] } : f)), sel("h", "Max height", "720", [["0", "Keep"], ["1080", "1080p"], ["720", "720p"], ["480", "480p"], ["360", "360p"], ["240", "240p"]]), tog("mute", "Remove sound")],
+    async run(items, o, ctx) {
+      const out: Item[] = [];
+      for (const f of needFiles(items, "a video")) out.push(await compressVideo(f, o, ctx));
+      return out;
+    },
+  },
   ff({
     id: "trim-video", name: "Trim Video", category: "video", blurb: "Cut a clip out of a video by start and end time.",
     keywords: ["trim video", "cut video", "clip video", "video cutter", "shorten video"], accept: VID, label: "Video", output: "files", multiple: false,
@@ -462,12 +537,16 @@ const AUDIO_TOOLS: Tool[] = [
     options: [sel("to", "Convert to", "mp3", ["mp3", "wav", "m4a", "ogg", "flac", "opus"]), sel("br", "Bitrate", "192", ["96", "128", "192", "256", "320"])],
     ext: (o) => String(o.to), args: (o, _, e) => ["-i", "{in0}", ...acodec(e, Number(o.br))],
   }),
-  ff({
-    id: "compress-audio", name: "Compress Audio", category: "audio", blurb: "Make MP3s smaller by lowering the bitrate.",
-    keywords: ["compress audio", "reduce mp3 size", "shrink audio", "smaller mp3"], accept: AV, label: "Audio files", output: "audio",
-    options: [sel("br", "Bitrate", "96", [["32", "32 kbps (voice)"], ["64", "64 kbps"], ["96", "96 kbps"], ["128", "128 kbps"]]), tog("mono", "Mono", true)],
-    ext: "mp3", suffix: "small", args: (o) => ["-i", "{in0}", ...(o.mono ? ["-ac", "1"] : []), ...acodec("mp3", Number(o.br))],
-  }),
+  {
+    id: "compress-audio", name: "Compress Audio", category: "audio", badge: "new", blurb: "Make MP3s any size you type, or choose a quality.",
+    keywords: ["compress audio", "reduce mp3 size", "shrink audio", "smaller mp3"], input: { kind: "files", accept: AV, multiple: true, label: "Audio files" }, output: "audio",
+    options: [...sizeFields({ quality: 40, max: 1000, min: 500 }), tog("mono", "Mono (best for voice)", true)],
+    async run(items, o, ctx) {
+      const out: Item[] = [];
+      for (const f of needFiles(items, "an audio file")) out.push(await compressAudio(f, o, ctx));
+      return out;
+    },
+  },
   af("audio-fade", "Audio Fade In / Out", "Smooth fade at the start and end of a track.", ["fade audio", "fade in", "fade out", "audio fade"], [num("in", "Fade in", 2, "sec", 0, 0.5), num("out", "Fade out", 3, "sec", 0, 0.5), toFmt],
     (o, m) => `afade=t=in:d=${o.in},afade=t=out:st=${Math.max(0, (m.duration ?? 30) - Number(o.out)).toFixed(2)}:d=${o.out}`, "fade"),
   af("remove-silence", "Remove Silence", "Cut long pauses and dead air from recordings.", ["remove silence", "cut pauses", "trim silence", "dead air", "podcast"], [range("db", "Silence below", -70, -20, -45, "dB"), num("min", "Pauses longer than", 0.6, "sec", 0.1, 0.1), toFmt],
@@ -912,7 +991,7 @@ const MEDIA_TOOLS: Tool[] = [
     keywords: ["video size calculator", "bitrate calculator", "file size estimate", "mbps to gb"],
     fields: [["min", "Length", 10, "min"], ["vk", "Video bitrate", 5000, "kbps"], ["ak", "Audio bitrate", 128, "kbps"], ["target", "Target size (for bitrate)", 100, "MB"]],
     fn: (v) => {
-      const s = v.min * 60, bytes = ((v.vk + v.ak) * 1000 * s) / 8, need = (v.target * 8 * 1024 * 1024) / s / 1000 - v.ak;
+      const s = v.min * 60, bytes = ((v.vk + v.ak) * 1000 * s) / 8, need = (v.target * 8 * 1e6) / s / 1000 - v.ak;
       return [
         { label: "Estimated size", value: formatBytes(bytes) },
         { label: "Per minute", value: formatBytes(bytes / v.min) },
@@ -1030,12 +1109,16 @@ const GIF_TOOLS: Tool[] = [
     id: "gif-to-webm", name: "GIF to WebM", category: "media", blurb: "GIF to WebM video for websites.",
     keywords: ["gif to webm", "gif video"], accept: GIF, label: "GIFs", output: "files", ext: "webm", args: (_, __, e) => ["-i", "{in0}", ...vf(), ...vcodec(e), "-an"],
   }),
-  ff({
-    id: "compress-gif", name: "Compress GIF", category: "media", blurb: "Shrink GIFs by cutting colours, frame rate and size.",
-    keywords: ["compress gif", "reduce gif size", "gif optimizer", "smaller gif"], accept: GIF, label: "GIFs", output: "image",
-    options: [sel("w", "Width", "360", ["160", "240", "360", "480", "640"]), range("fps", "FPS", 4, 20, 10), sel("c", "Colours", "64", ["16", "32", "64", "128", "256"])], ext: "gif", suffix: "small",
-    args: (o) => ["-i", "{in0}", "-vf", gifChain(Number(o.fps), Number(o.w), Number(o.c)), "-loop", "0"],
-  }),
+  {
+    id: "compress-gif", name: "Compress GIF", category: "media", badge: "new", blurb: "Shrink a GIF to any size you type, or by quality.",
+    keywords: ["compress gif", "reduce gif size", "gif optimizer", "smaller gif"], input: { kind: "files", accept: GIF, multiple: true, label: "GIFs" }, output: "image",
+    options: sizeFields({ quality: 55, max: 1000, min: 200 }),
+    async run(items, o, ctx) {
+      const out: Item[] = [];
+      for (const f of needFiles(items, "a GIF")) out.push(await compressGif(f, o, ctx));
+      return out;
+    },
+  },
   ff({
     id: "gif-speed", name: "Change GIF Speed", category: "media", blurb: "Speed a GIF up or slow it down.",
     keywords: ["gif speed", "slow gif", "fast gif", "gif speed changer"], accept: GIF, label: "GIFs", output: "image",

@@ -27,13 +27,14 @@ export const withExt = (name: string, ext: string) => `${baseName(name)}.${ext}`
 
 export function formatBytes(n: number) {
   if (!Number.isFinite(n)) return "–";
-  if (n < 1024) return `${n} B`;
+  // 1 KB is 1,000 bytes here, as on upload forms, so sizes and limits always agree.
+  if (n < 1000) return `${n} B`;
   const u = ["KB", "MB", "GB"];
   let i = -1;
   do {
-    n /= 1024;
+    n /= 1000;
     i++;
-  } while (n >= 1024 && i < u.length - 1);
+  } while (n >= 999.5 && i < u.length - 1);
   return `${n.toFixed(n < 10 ? 1 : 0)} ${u[i]}`;
 }
 
@@ -41,10 +42,41 @@ export const isImage = (b: Blob, name = "") => b.type.startsWith("image/") || /\
 
 /* ---------- images ---------- */
 
+/** iPhone photos (HEIC). Most browsers can't open them, so a small decoder does it. */
+async function decodeHeic(blob: Blob): Promise<ImageBitmap> {
+  const mod = (await import("libheif-js/wasm-bundle")) as unknown as { default?: Heif } & Heif;
+  const { HeifDecoder } = mod.default ?? mod;
+  const img = new HeifDecoder().decode(new Uint8Array(await blob.arrayBuffer()))[0];
+  if (!img) throw new Error("This HEIC photo couldn't be opened. It may be damaged.");
+  const w = img.get_width(), h = img.get_height(), data = new ImageData(w, h);
+  await new Promise<void>((ok, no) => img.display(data, (d) => (d ? ok() : no(new Error("This HEIC photo couldn't be decoded.")))));
+  return createImageBitmap(data);
+}
+type Heif = { HeifDecoder: new () => { decode(b: Uint8Array): { get_width(): number; get_height(): number; display(d: ImageData, cb: (d: ImageData | null) => void): void }[] } };
+
+/** Files an automation is working on. Pictures opened from them are let go as soon as the step is over, so 100 big photos fit in memory. */
+const held = new Map<Blob, ImageBitmap[]>();
+export const holdBitmaps = (blobs: Blob[]) => {
+  for (const b of blobs) held.set(b, held.get(b) ?? []);
+  return () => {
+    for (const b of blobs) {
+      held.get(b)?.forEach((x) => x.close());
+      held.delete(b);
+    }
+  };
+};
+
 export async function loadBitmap(blob: Blob): Promise<ImageBitmap> {
+  const bmp = await openBitmap(blob);
+  held.get(blob)?.push(bmp);
+  return bmp;
+}
+
+async function openBitmap(blob: Blob): Promise<ImageBitmap> {
   try {
     return await createImageBitmap(blob, { imageOrientation: "from-image" });
   } catch {
+    if (/^ftyp(heic|heix|heim|heis|hevc|mif1|msf1)/.test(await blob.slice(4, 12).text())) return decodeHeic(blob);
     // Some formats (e.g. SVG) need an <img> first.
     const url = URL.createObjectURL(blob);
     try {
@@ -52,6 +84,8 @@ export async function loadBitmap(blob: Blob): Promise<ImageBitmap> {
       img.src = url;
       await img.decode();
       return await createImageBitmap(img);
+    } catch {
+      throw new Error("This picture can't be opened. It may be damaged, or not a picture at all.");
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -93,7 +127,13 @@ export async function decodeAudio(blob: Blob, sampleRate?: number): Promise<Audi
   try {
     return await ac.decodeAudioData(buf);
   } catch {
-    throw new Error("This audio format can't be decoded by your browser. Try MP3, WAV, M4A or OGG.");
+    // Not a kind this browser knows: let the video engine turn it into plain sound first.
+    try {
+      const { runFF } = await import("./ffmpeg"), wav = await runFF([{ name: (blob as File).name || "sound", data: blob }], ["-i", "{in0}", "-vn", "-c:a", "pcm_s16le", "{out}"], "x.wav"), again = new Ctx(sampleRate ? { sampleRate } : undefined);
+      return await again.decodeAudioData(new Uint8Array(wav).buffer).finally(() => void again.close());
+    } catch (e) {
+      throw /no sound|damaged/.test((e as Error).message) ? e : new Error("This sound can't be opened. It may be damaged, or not a sound file at all.");
+    }
   } finally {
     ac.close();
   }
@@ -149,13 +189,17 @@ type PdfJs = typeof import("pdfjs-dist");
 let pdfjsPromise: Promise<PdfJs> | null = null;
 export function pdfjs() {
   pdfjsPromise ??= import("pdfjs-dist").then((m) => {
-    m.GlobalWorkerOptions.workerSrc = "/vendor/pdf/pdf.worker.min.mjs";
+    m.GlobalWorkerOptions.workerSrc = "/vendor/pdf/pdf.worker.min.mjs?v=4";
     return m;
   });
   return pdfjsPromise;
 }
 
+/** Opens a PDF for reading, unlocking or mending it first when that is needed. */
 export async function openPdf(blob: Blob) {
+  return openPdfAsIs(await (await import("./pdfsafe")).readyPdf(blob));
+}
+export async function openPdfAsIs(blob: Blob) {
   const lib = await pdfjs();
   return lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
 }
@@ -184,6 +228,9 @@ export function parseRanges(spec: string, total: number): number[] {
   return out;
 }
 
+/** Some programs save a vowel sign apart from its letter. */
+export const joinMarks = (t: string) => t.replace(/(\p{L}\p{M}*) (?=\p{M})/gu, "$1");
+
 /* ---------- OCR ---------- */
 
 type TessWorker = import("tesseract.js").Worker;
@@ -193,7 +240,7 @@ export function ocrWorker(onProgress?: (p: number, s: string) => void) {
   tessProgress = onProgress ?? null;
   tessPromise ??= import("tesseract.js").then(({ createWorker }) =>
     createWorker("eng", 1, {
-      workerPath: "/vendor/tess/worker.min.js",
+      workerPath: "/vendor/tess/worker.min.js?v=4",
       corePath: "/vendor/tess/core",
       langPath: "/vendor/tess/lang",
       gzip: true,
@@ -205,7 +252,25 @@ export function ocrWorker(onProgress?: (p: number, s: string) => void) {
 
 /* ---------- misc ---------- */
 
-export function downloadBlob(blob: Blob, name: string) {
+/** A text file as text, whichever way it was saved: UTF-8, UTF-16 (Excel, Notepad) or the older Windows alphabet. */
+export async function readText(blob: Blob): Promise<string> {
+  const b = new Uint8Array(await blob.arrayBuffer());
+  const wide = b[0] === 0xff && b[1] === 0xfe ? "utf-16le" : b[0] === 0xfe && b[1] === 0xff ? "utf-16be" : b.length > 3 && b[1] === 0 && b[3] === 0 && b[0] && b[2] ? "utf-16le" : "";
+  if (wide) return new TextDecoder(wide).decode(b);
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(b);
+  } catch {
+    return new TextDecoder("windows-1252").decode(b);
+  }
+}
+
+
+export const announceSaved = (blob: Blob, name: string) => window.dispatchEvent(new CustomEvent("kit:saved", { detail: { blob, name } }));
+
+export function downloadBlob(blob: Blob, name: string, quiet = false) {
+  // Excel only shows Hindi, Tamil or ₹ in a CSV when the file starts with this mark.
+  if (/\.csv$/i.test(name) && !(blob as Blob & { marked?: boolean }).marked)
+    return void readText(blob).then((t) => downloadBlob(Object.assign(/[^\x00-\x7f]/.test(t) && t[0] !== "\ufeff" ? new Blob(["\ufeff", blob], { type: "text/csv" }) : blob, { marked: true }), name, quiet));
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -214,6 +279,7 @@ export function downloadBlob(blob: Blob, name: string) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
+  if (!quiet) announceSaved(blob, name);
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -221,3 +287,16 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function checkAbort(signal: AbortSignal) {
   if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
 }
+
+/* ---------- dates ---------- */
+
+/** A day on the visitor's own calendar, at midnight. “2007-06-15” read by the browser means midnight in London, which is a day out in half the world. */
+export function calendarDay(v: unknown): Date {
+  const s = String(v ?? "").trim(), iso = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(s), dmy = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(s);
+  const [y, m, d] = iso ? [+iso[1], +iso[2], +iso[3]] : dmy ? [+dmy[3], +dmy[2], +dmy[1]] : [0, 0, 0];
+  if (y) return new Date(y, m - 1, d).getMonth() === m - 1 ? new Date(y, m - 1, d) : new Date(NaN);
+  const t = !s || s.toLowerCase() === "today" ? new Date() : new Date(s);
+  return new Date(t.getFullYear(), t.getMonth(), t.getDate());
+}
+/** 2026-12-29 for that day here, not in London. */
+export const isoDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

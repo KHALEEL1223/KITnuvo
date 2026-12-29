@@ -1,6 +1,6 @@
 // Data family: CSV, Excel, JSON tables, contacts and statistics.
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-import { baseName, file, needFiles, text } from "@/lib/helpers";
+import { baseName, file, needFiles, text, readText } from "@/lib/helpers";
 import type { Tool } from "@/lib/types";
 import { parseCsv } from "../basic";
 import { mockRows } from "./dev";
@@ -67,6 +67,21 @@ export async function readXlsx(blob: Blob): Promise<{ name: string; rows: string
   const get = (p: string) => (z[p] ? strFromU8(z[p]) : "");
   const shared = [...P(get("xl/sharedStrings.xml")).getElementsByTagName("si")].map((si) => [...si.getElementsByTagName("t")].map((t) => t.textContent ?? "").join(""));
   const rels = Object.fromEntries([...P(get("xl/_rels/workbook.xml.rels")).getElementsByTagName("Relationship")].map((r) => [r.getAttribute("Id"), r.getAttribute("Target")]));
+  // Dates and percentages are stored as plain numbers; the cell style says which is which.
+  const book = P(get("xl/workbook.xml")), st = P(get("xl/styles.xml")), shift = book.getElementsByTagName("workbookPr")[0]?.getAttribute("date1904") === "1" ? 1462 : 0;
+  const codes = Object.fromEntries([...st.getElementsByTagName("numFmt")].map((n) => [n.getAttribute("numFmtId"), n.getAttribute("formatCode") ?? ""]));
+  const looks = [...(st.getElementsByTagName("cellXfs")[0]?.getElementsByTagName("xf") ?? [])].map((x) => {
+    const id = Number(x.getAttribute("numFmtId") ?? 0), c = (codes[id] ?? "").replace(/"[^"]*"|\\.|\[[^\]]*\]/g, "");
+    if ((id >= 14 && id <= 22) || (id >= 45 && id <= 47) || (id > 163 && /[ymdhs]/i.test(c) && !/[#0]/.test(c.replace(/\.0+/g, "")))) return id === 14 || id === 15 || id === 16 || id === 17 || (id > 163 && !/[hs]/i.test(c)) ? "d" : (id >= 18 && id <= 21) || (id >= 45 && id <= 47) || (id > 163 && !/[yd]/i.test(c)) ? "t" : "dt";
+    return id === 9 || id === 10 || c.includes("%") ? "%" : "";
+  });
+  const shown = (v: string, k: string) => {
+    const n = Number(v);
+    if (!k || v === "" || Number.isNaN(n)) return v;
+    if (k === "%") return `${Number((n * 100).toFixed(4))}%`;
+    const s = new Date(Math.round((n + shift - 25569) * 86400) * 1000).toISOString();
+    return k === "d" ? s.slice(0, 10) : k === "t" ? s.slice(11, 19) : `${s.slice(0, 10)} ${s.slice(11, 16)}`;
+  };
   const sheets = [...P(get("xl/workbook.xml")).getElementsByTagName("sheet")];
   return sheets.map((s) => {
     const target = String(rels[s.getAttribute("r:id") ?? ""] ?? "").replace(/^\/?(xl\/)?/, "");
@@ -79,7 +94,7 @@ export async function readXlsx(blob: Blob): Promise<{ name: string; rows: string
         const ref = c.getAttribute("r") ?? "";
         const ci = [...ref.replace(/\d+/g, "")].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
         const t = c.getAttribute("t"), v = c.getElementsByTagName("v")[0]?.textContent ?? "";
-        row[ci] = t === "s" ? shared[Number(v)] ?? "" : t === "inlineStr" ? [...c.getElementsByTagName("t")].map((x) => x.textContent).join("") : t === "b" ? (v === "1" ? "TRUE" : "FALSE") : v;
+        row[ci] = t === "s" ? shared[Number(v)] ?? "" : t === "inlineStr" ? [...c.getElementsByTagName("t")].map((x) => x.textContent).join("") : t === "b" ? (v === "1" ? "TRUE" : "FALSE") : t === "str" || t === "e" ? v : shown(v, looks[Number(c.getAttribute("s") ?? -1)] ?? "");
       }
       rows[ri] = [...row].map((x) => x ?? "");
     }
@@ -298,7 +313,8 @@ export const DATA_GEN_TOOLS: Tool[] = [
     async run(items) {
       const [f] = needFiles(items, "an .xlsx file");
       const sheets = await readXlsx(f.blob);
-      const obj = Object.fromEntries(sheets.map((s) => [s.name, s.rows.slice(1).map((r) => Object.fromEntries((s.rows[0] ?? []).map((h, i) => [h || `col${i + 1}`, /^-?\d+(\.\d+)?$/.test(r[i]) ? Number(r[i]) : r[i]])))]));
+      const { fromHeader, fromRows, toJson } = await import("@/lib/table");
+      const obj = Object.fromEntries(sheets.map((s) => [s.name, JSON.parse(toJson(fromRows(fromHeader(s.rows))))]));
       return [text(JSON.stringify(sheets.length === 1 ? Object.values(obj)[0] : obj, null, 2), { format: "json" })];
     },
   },
@@ -340,7 +356,7 @@ export const DATA_GEN_TOOLS: Tool[] = [
     output: "text",
     async run(items) {
       const fs = needFiles(items, "two or more CSV files");
-      const tables = await Promise.all(fs.map(async (f) => parseCsv((await f.blob.text()).trim())));
+      const tables = await Promise.all(fs.map(async (f) => parseCsv((await readText(f.blob)).trim())));
       const head = [...new Set(tables.flatMap((t) => t[0] ?? []))];
       const body = tables.flatMap((t) => t.slice(1).map((r) => head.map((h) => r[(t[0] ?? []).indexOf(h)] ?? "")));
       return [tableView(head, body)];
@@ -372,7 +388,7 @@ export const DATA_GEN_TOOLS: Tool[] = [
     output: "text",
     async run(items) {
       const [f] = needFiles(items, "a .vcf file");
-      const cs = parseVcf(await f.blob.text());
+      const cs = parseVcf(await readText(f.blob));
       if (!cs.length) throw new Error("No contacts found in that file.");
       const head = ["name", "phone", "email", "org", "title", "address", "note"];
       const rows = cs.map((c) => head.map((h) => c[h as keyof typeof c]));

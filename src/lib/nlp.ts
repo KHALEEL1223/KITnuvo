@@ -9,12 +9,12 @@ export const STOP = new Set(
 export function sentences(text: string): string[] {
   return text
     .replace(/[ \t]+/g, " ")
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])|\n+/)
+    .split(/(?<=[.!?।॥؟])\s+(?=[\p{Lu}\p{Lo}\p{N}"'(“₹])|\n+/u)
     .map((s) => s.trim())
     .filter((s) => s.length > 2);
 }
 
-export const words = (s: string) => (s.toLowerCase().match(/[a-z\u00c0-\u024f0-9][a-z\u00c0-\u024f0-9'-]*/g) ?? []).filter((w) => !STOP.has(w) && w.length > 2);
+export const words = (s: string) => (s.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'-]*/gu) ?? []).filter((w) => !STOP.has(w) && w.length > 2);
 
 const stem = (w: string) => w.replace(/(ing|ed|es|s)$/, "");
 

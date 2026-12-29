@@ -19,12 +19,18 @@ export type FileItem = { kind: "file"; blob: Blob; name: string };
 
 export type Item = TextItem | FileItem;
 
-export type OptionField =
-  | { key: string; label: string; type: "select"; choices: { value: string; label: string }[]; default: string }
+/** `when: ["mode", "a", "b"]` shows the field only while options.mode is "a" or "b". */
+export type OptionField = { when?: string[] } & (
+  | { key: string; label: string; type: "select"; groups?: boolean; choices: { value: string; label: string }[]; default: string }
   | { key: string; label: string; type: "number"; min?: number; max?: number; step?: number; default: number; suffix?: string }
   | { key: string; label: string; type: "range"; min: number; max: number; step?: number; default: number; suffix?: string }
   | { key: string; label: string; type: "toggle"; default: boolean; hint?: string }
-  | { key: string; label: string; type: "text"; default: string; placeholder?: string };
+  /** File size in KB, with a KB/MB switch and quick picks. No upper limit. */
+  | { key: string; label: string; type: "size"; default: number; picks?: number[] }
+  | { key: string; label: string; type: "color"; default: string }
+  | { key: string; label: string; type: "area"; default: string; placeholder?: string; rows?: number }
+  | { key: string; label: string; type: "text"; default: string; placeholder?: string }
+);
 
 export type Options = Record<string, string | number | boolean>;
 
@@ -45,6 +51,8 @@ export type Tool = {
   id: string;
   name: string;
   category: CategoryId;
+  /** Also listed in these sections. */
+  also?: CategoryId[];
   /** Shown on cards; one short sentence. */
   blurb: string;
   /** Extra words for search and plain-English requests. */
@@ -55,6 +63,10 @@ export type Tool = {
   options?: OptionField[];
   /** Uses an on-device AI model that downloads once. */
   ai?: { model: string; size: string };
+  /** Overrides the "Works with" label. */
+  works?: string;
+  /** Result refreshes by itself while typing or changing settings. On by default for quick text tools and calculators. */
+  live?: boolean;
   badge?: "new" | "star" | "ai" | "india";
   /** Runs when the user presses Run (or a workflow reaches this step). */
   run?: (items: Item[], options: Options, ctx: RunContext) => Promise<Item[]>;
@@ -64,6 +76,7 @@ export type Tool = {
 
 export type CategoryId =
   | "ai"
+  | "voice"
   | "images"
   | "pdf"
   | "data"
@@ -80,4 +93,5 @@ export type CategoryId =
   | "audio"
   | "student";
 
-export type Workflow = { id: string; name: string; steps: { toolId: string; options?: Options }[]; builtin?: boolean };
+/** `group` says which files go through together: one by one, one folder at a time, or all at once. */
+export type Workflow = { id: string; name: string; steps: { toolId: string; options?: Options }[]; builtin?: boolean; blurb?: string; group?: "each" | "folder" | "all"; naming?: string };

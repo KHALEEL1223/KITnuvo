@@ -1,6 +1,7 @@
 // "Ask in plain English": an on-device intent engine that turns a sentence into a chain of tools.
 // No server and no model download: it scores every tool against each part of the request,
 // keeps the chain type-safe (text → text tools, PDF → PDF tools …) and pulls options out of the words.
+import { toEnglish } from "./i18n/core";
 import { TOOL, TOOLS } from "@/tools";
 import type { Options, Tool } from "./types";
 
@@ -85,7 +86,7 @@ function extractOptions(t: Tool, clause: string): Options {
   const kb = c.match(/(\d+(?:\.\d+)?)\s*(kb|mb)\b/);
   if (kb) {
     const v = +kb[1] * (kb[2] === "mb" ? 1000 : 1);
-    if (t.id === "compress-pdf") o.target = String([50, 100, 200, 300, 500, 1000, 2000].find((x) => x >= v) ?? 2000);
+    if (t.id === "compress-pdf") (o.mode = "kb"), (o.kb = v);
     if (t.id === "compress-image") (o.mode = "kb"), (o.kb = v);
   }
   if (t.id === "convert-image") {
@@ -120,6 +121,7 @@ function extractOptions(t: Tool, clause: string): Options {
 }
 
 export function planFromText(q: string, startHint?: DataType): Plan {
+  q = toEnglish(q);
   const clauses = q
     .replace(/[→>]+|->/g, " then ")
     .split(/\b(?:and then|then|after that|afterwards|next|finally)\b|[;,]|\band\b(?=\s+(?:make|turn|convert|save|export|compress|summari[sz]e|create|remove|resize|add|merge|rotate|translate|change|put|read|transcribe|extract|split|get|give))/i)
@@ -154,11 +156,3 @@ export function planFromText(q: string, startHint?: DataType): Plan {
   return { steps, missing, start };
 }
 
-export const EXAMPLES = [
-  "Read my handwritten notes, summarise them and save as PDF",
-  "Make this PDF under 100 KB",
-  "Remove the background and put it on white",
-  "Transcribe this lecture in Hindi then summarise it",
-  "Turn my notes into 10 flashcards",
-  "Make this PDF smaller and turn it into Word",
-];

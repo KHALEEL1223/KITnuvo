@@ -1,3 +1,4 @@
+import { calendarDay } from "@/lib/helpers";
 // Calculators: Business (money), Utilities (everyday, units, health) and Student (maths & science).
 import type { CategoryId, Tool } from "@/lib/types";
 import { calcTool, inr, nf, sel, statsItem, textStats, textTool, txt, type Field, type Stat } from "./factory";
@@ -193,8 +194,7 @@ const units: Tool[] = [
 /* ======================= Utilities: everyday ======================= */
 const pad = (n: number) => String(n).padStart(2, "0");
 const parseDate = (s: unknown) => {
-  const v = String(s).trim().toLowerCase();
-  const d = v === "today" || !v ? new Date() : new Date(String(s));
+  const d = /\d:\d/.test(String(s)) ? new Date(String(s)) : calendarDay(s);
   if (isNaN(d.getTime())) throw new Error("Use dates like 2026-12-31 (or “today”).");
   return d;
 };
@@ -243,7 +243,7 @@ const everyday: Tool[] = [
     return [{ label: "ISO week", value: `W${wk}` }, { label: "Day of year", value: `${doy} / ${leap(d.getFullYear()) ? 366 : 365}` }, { label: "Weekday", value: d.toLocaleDateString("en-IN", { weekday: "long" }) }, { label: "Quarter", value: `Q${Math.floor(d.getMonth() / 3) + 1}` }, { label: "Leap year?", value: leap(d.getFullYear()) ? "Yes" : "No" }, { label: "Days left in year", value: String((leap(d.getFullYear()) ? 366 : 365) - doy) }];
   } }),
   textStats({ id: "countdown-calculator", name: "Days Until (Countdown)", category: "utilities", blurb: "Days, weeks and hours left until an exam, birthday or trip.", keywords: ["countdown", "days until", "days left", "how many days", "exam countdown"], sample: "2027-03-01", placeholder: "Target date, YYYY-MM-DD", fn: (t) => {
-    const d = parseDate(t), ms = +d - Date.now(), days = ms / 86400000;
+    const d = parseDate(t), ms = +d - Date.now(), days = Math.round((+new Date(d.getFullYear(), d.getMonth(), d.getDate()) - +calendarDay("today")) / 86400000);
     return [{ label: days >= 0 ? "Days left" : "Days ago", value: nf(Math.abs(days), 0) }, { label: "Weeks", value: nf(Math.abs(days) / 7, 1) }, { label: "Hours", value: nf(Math.abs(ms) / 3600000, 0) }, { label: "Weekends in between", value: String(Math.floor(Math.abs(days) / 7)) }, { label: "Date", value: d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) }];
   } }),
   U("random-number-generator", "Random Number Generator", "Fair random numbers in any range, with or without repeats.", ["random number", "rng", "lottery", "pick a number"], [["min", "From", 1], ["max", "To", 100], ["n", "How many", 5], sel("uniq", "Repeats", "no", [["no", "No repeats"], ["yes", "Allow repeats"]])], ({ min, max, n, _o }) => {

@@ -22,7 +22,7 @@ const parseJson = (t: string) => {
 };
 
 /* ---------- YAML (block style subset: maps, lists, scalars, comments) ---------- */
-function toYaml(v: unknown, ind = 0): string {
+export function toYaml(v: unknown, ind = 0): string {
   const pad = "  ".repeat(ind);
   const scalar = (x: unknown) => {
     if (x === null) return "null";
@@ -36,7 +36,7 @@ function toYaml(v: unknown, ind = 0): string {
   }
   return pad + scalar(v);
 }
-function fromYaml(src: string): unknown {
+export function fromYaml(src: string): unknown {
   const ls = src.split(/\r?\n/).map((l) => l.replace(/\s+#.*$/, "")).filter((l) => l.trim() && !l.trim().startsWith("#") && l.trim() !== "---");
   let i = 0;
   const ind = (l: string) => l.match(/^ */)![0].length;
@@ -135,7 +135,7 @@ function prettyMarkup(src: string, html = false) {
 }
 
 /* ---------- JSON → types ---------- */
-function jsonToTs(v: unknown, name: string, out: string[]): string {
+export function jsonToTs(v: unknown, name: string, out: string[]): string {
   const cap = (s: string) => s.replace(/(^|[^a-zA-Z0-9])([a-z])/g, (_, __, c) => c.toUpperCase()).replace(/[^A-Za-z0-9]/g, "") || "Item";
   if (v === null) return "null";
   if (Array.isArray(v)) {
@@ -400,7 +400,7 @@ export const DEV_GEN_TOOLS: Tool[] = [
   textTool({ id: "meta-tag-generator", name: "Meta & Open Graph Tags", category: "developer", blurb: "SEO title, description and social share tags for any page, ready to paste.", keywords: ["meta tags", "open graph", "og tags", "seo", "twitter card"], format: "code", fn: (t, o) => {
     const e = (s: unknown) => String(s).replace(/"/g, "&quot;");
     return `<title>${e(o.title)}</title>\n<meta name="description" content="${e(t.trim())}">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<link rel="canonical" href="${e(o.url)}">\n\n<!-- Open Graph -->\n<meta property="og:type" content="website">\n<meta property="og:title" content="${e(o.title)}">\n<meta property="og:description" content="${e(t.trim())}">\n<meta property="og:url" content="${e(o.url)}">\n<meta property="og:image" content="${e(o.image)}">\n\n<!-- Twitter / X -->\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${e(o.title)}">\n<meta name="twitter:description" content="${e(t.trim())}">\n<meta name="twitter:image" content="${e(o.image)}">`;
-  }, options: [txt("title", "Page title", "Kitnuvo – every tool, zero uploads"), txt("url", "Page URL", "https://example.com/"), txt("image", "Share image URL", "https://example.com/og.png")], placeholder: "Page description (about 150 characters)", sample: "600+ free tools that run entirely in your browser." }),
+  }, options: [txt("title", "Page title", "Kitnuvo – every tool, zero uploads"), txt("url", "Page URL", "https://example.com/"), txt("image", "Share image URL", "https://example.com/og.png")], placeholder: "Page description (about 150 characters)", sample: "800+ free tools that run entirely in your browser." }),
   textTool({ id: "robots-txt-generator", name: "robots.txt Generator", category: "developer", blurb: "Allow or block crawlers and AI bots, and point to your sitemap.", keywords: ["robots.txt", "crawler", "seo", "block ai bots", "sitemap"], format: "code", fn: (t, o) => {
     const dis = t.split("\n").map((s) => s.trim()).filter(Boolean);
     let out = `User-agent: *\n${dis.length ? dis.map((d) => `Disallow: ${d.startsWith("/") ? d : "/" + d}`).join("\n") : "Allow: /"}\n`;

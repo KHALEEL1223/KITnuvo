@@ -2,7 +2,7 @@
 // (sentiment, NER, QA, translation, captions, detection, depth, TTS, embeddings).
 // Every model downloads once from Hugging Face and then runs offline in the browser. No API keys.
 import { rgbaToBlob, runAI } from "@/lib/ai";
-import { audioToMono, baseName, canvasBlob, encodeWav, file, loadBitmap, makeCanvas, needFiles, needText, openPdf, text } from "@/lib/helpers";
+import { audioToMono, baseName, canvasBlob, file, loadBitmap, makeCanvas, needFiles, needText, openPdf, text } from "@/lib/helpers";
 import { sentences } from "@/lib/nlp";
 import type { CategoryId, Item, OptionField, Options, RunContext, Tool } from "@/lib/types";
 import { sel, statsItem, tog, txt } from "./factory";
@@ -312,29 +312,6 @@ const VISION_TOOLS: Tool[] = [
 
 /* ---------- audio AI ---------- */
 const AUDIO_AI: Tool[] = [
-  {
-    id: "ai-text-to-speech", name: "AI Text to Speech", category: "ai", badge: "ai", ai: { model: "MMS-TTS English", size: "≈ 36 MB" },
-    blurb: "Natural-sounding English speech from text, saved as WAV.", keywords: ["text to speech", "tts", "read aloud", "voice over", "speech synthesis", "ai"],
-    input: { kind: "text", sample: "Welcome to Kitnuvo. Every tool runs on your device, and nothing is uploaded." }, output: "audio",
-    options: [{ key: "speed", label: "Speed", type: "range", min: 0.6, max: 1.6, step: 0.1, default: 1 }],
-    async run(items, o, ctx) {
-      const parts = sentences(needText(items).slice(0, 4000));
-      const pcm: Float32Array[] = [];
-      let rate = 16000;
-      for (const [i, s] of (parts.length ? parts : [needText(items)]).entries()) {
-        ctx.progress(i / parts.length, `Speaking sentence ${i + 1} of ${parts.length}`);
-        const r = await pipe<{ audio: Float32Array; sampling_rate: number }>("text-to-speech", M.tts, s, ctx, { opts: { speaking_rate: Number(o.speed) } });
-        rate = r.sampling_rate;
-        pcm.push(r.audio, new Float32Array(Math.round(rate * 0.25)));
-      }
-      const all = new Float32Array(pcm.reduce((a, p) => a + p.length, 0));
-      let p = 0;
-      for (const x of pcm) (all.set(x, p), (p += x.length));
-      const buf = new AudioBuffer({ length: all.length, sampleRate: rate, numberOfChannels: 1 });
-      buf.copyToChannel(all, 0);
-      return [file(encodeWav(buf), "speech.wav")];
-    },
-  },
   {
     id: "ai-subtitle-generator", name: "AI Subtitle Generator (SRT)", category: "ai", badge: "ai", ai: { model: "Whisper tiny", size: "≈ 75 MB" },
     blurb: "Auto-generate timed SRT subtitles for any video or audio, offline.", keywords: ["subtitle generator", "auto captions", "srt from video", "youtube subtitles", "caption generator", "ai"],
