@@ -1,7 +1,7 @@
 // The address people use to visit the site. It goes into the pages Google reads, the sitemap and share pictures.
 //
 //   ► Your own domain? Put it here, for example "https://www.example.com". Leave it empty to use the address Vercel gives the site.
-const MY_ADDRESS = "https://kitnuvo-two.vercel.app";
+const MY_ADDRESS = "https://kitnuvo.vercel.app";
 
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE = (MY_ADDRESS || process.env.SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/+$/, "");
