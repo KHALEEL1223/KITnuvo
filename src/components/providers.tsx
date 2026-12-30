@@ -6,6 +6,7 @@ import { firstWords, startLang, useWords } from "@/lib/i18n";
 import { Toaster } from "sonner";
 import { embedded } from "@/lib/bridge";
 import { watchTimers } from "@/lib/board";
+import { installRipple } from "@/lib/cursor";
 import { applyLook, look, useDark } from "@/lib/look";
 import { installPrivacyMeter } from "@/lib/privacy";
 
@@ -36,6 +37,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const dark = useDark();
   const words = useWords();
   useEffect(startLang, []);
+  useEffect(installRipple, []);
   useEffect(() => {
     const saved = look.get();
     applyLook(saved);

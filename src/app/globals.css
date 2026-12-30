@@ -522,3 +522,21 @@ html[data-lang-wait] [data-own-lang] { visibility: visible; }
 .kit-bob:hover, .kit-bob:focus-visible { animation-play-state: paused; }
 @keyframes kit-bob { to { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .kit-bob { animation: none; } }
+
+/* Kitnuvo's own cursor (lib/cursor.ts draws it in the theme's colour). Mouse only, and never in high-contrast mode.
+   Text boxes keep the text beam; resizing, drawing and "not allowed" keep the system's cursors. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html[data-cursor="kit"] { --cur: var(--kc-arrow); --cur-hand: var(--kc-hand); --cur-grab: var(--kc-grab); --cur-grabbing: var(--kc-grabbing); }
+}
+@layer base {
+  html { cursor: var(--cur, auto); }
+  label { cursor: inherit; }
+  :is(a[href], button, summary, select, [role="button"], [role="tab"], [role="option"], [role="menuitem"], [role="switch"], label:has(input, select)), input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"]) { cursor: var(--cur-hand, pointer); }
+  :is(button, select, input):disabled, [aria-disabled="true"] { cursor: var(--cur, default); }
+  pre, code, [contenteditable]:not([contenteditable="false"]) { cursor: text; }
+}
+@utility cursor-pointer { cursor: var(--cur-hand, pointer); }
+@utility cursor-default { cursor: var(--cur, default); }
+@utility cursor-grab { cursor: var(--cur-grab, grab); }
+@utility cursor-grabbing { cursor: var(--cur-grabbing, grabbing); }
+.kit-ripple { position: fixed; z-index: 2147483000; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--color-brand-500); pointer-events: none; }

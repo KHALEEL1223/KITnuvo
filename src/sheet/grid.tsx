@@ -155,7 +155,7 @@ export function Grid(p: P) {
     if (q.zone === "cell") { const again = q.r === sel.r && q.c === sel.c && sel.r2 === sel.r && sel.c2 === sel.c && Date.now() - tap.current < 700; tap.current = Date.now(); p.setSel(one(q.r, q.c)); if (again) p.open(); }
     else p.setSel(q.zone === "col" ? { r: 0, c: q.c, r2: MAXR - 1, c2: q.c } : q.zone === "row" ? { r: q.r, c: 0, r2: q.r, c2: MAXC - 1 } : { r: 0, c: 0, r2: MAXR - 1, c2: MAXC - 1 });
   };
-  const hover = (e: React.PointerEvent) => { if (drag.current || e.pointerType === "touch") return; const q = spot(e); wrap.current!.style.cursor = q.edge >= 0 ? (q.zone === "col" ? "col-resize" : "row-resize") : q.zone === "cell" ? "cell" : "default"; };
+  const hover = (e: React.PointerEvent) => { if (drag.current || e.pointerType === "touch") return; const q = spot(e); wrap.current!.style.cursor = q.edge >= 0 ? (q.zone === "col" ? "col-resize" : "row-resize") : q.zone === "cell" ? "cell" : "var(--cur, default)"; };
   const dbl = (e: React.MouseEvent) => { if ((e.target as HTMLElement).closest("[data-over]")) return; const q = spot(e); if (q.edge >= 0) { if (q.zone === "col") p.resize("col", q.edge, -bestWidth(b, sh, q.edge, p.api.current!.theme())); else p.resize("row", q.edge, 0); return; } if (q.zone === "cell" && !edit) p.open(); };
   const scrolled = () => { draw(); const s = sc.current!; if (s.scrollTop + s.clientHeight > s.scrollHeight - 80 && rows < MAXR) setExt((x) => ({ ...x, rows: Math.min(MAXR, rows + 100) })); if (s.scrollLeft + s.clientWidth > s.scrollWidth - 60 && cols < MAXC) setExt((x) => ({ ...x, cols: Math.min(MAXC, cols + 10) })); };
   return (

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { DEFAULTS, NOTEBOOK, bootOf, slightNotebook, themeOf, untouched, type Look } from "./look-data";
+import { cursorVars } from "./cursor";
+import { DEFAULTS, NOTEBOOK, bootOf, cursorColours, slightNotebook, themeOf, untouched, type Look } from "./look-data";
 import { persisted } from "./store";
 
 /* The visitor's look. Saved on this device only. */
@@ -39,6 +40,10 @@ export const isDark = (l: Look) => {
 export function applyLook(l: Look) {
   const d = document.documentElement;
   const boot = bootOf(l);
+  if (l.cursor === "kit") {
+    Object.assign(boot.l.v, cursorVars(...cursorColours(themeOf(l, l.light), l.accent)));
+    Object.assign(boot.d.v, cursorVars(...cursorColours(themeOf(l, l.dark), l.accent)));
+  }
   const now = l.mode === "dark" || (l.mode === "auto" && osDark()) ? boot.d : boot.l;
   d.classList.toggle("dark", now.dark);
   for (const k of [...d.style]) if (k.startsWith("--") && k !== "--pop" && !(k in now.v)) d.style.removeProperty(k);

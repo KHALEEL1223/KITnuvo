@@ -83,6 +83,8 @@ export type Look = {
   sideKits: boolean;
   sideCats: boolean;
   motion: "full" | "calm";
+  /** Kitnuvo's own mouse pointer, or the computer's. */
+  cursor: "kit" | "system";
   intro: "full" | "quick" | "off";
   introWhen: "session" | "always";
   hide: string[];
@@ -106,7 +108,7 @@ const SAGE: Style = { mode: "auto", light: "sage", dark: "forest", accent: "", i
 export const DEFAULTS: Look = {
   ...NOTEBOOK, custom: { bg: "#e8e2f4", dark: false },
   zoom: 100, density: "normal", width: "normal",
-  side: "left", sideKits: true, sideCats: true, motion: "full", intro: "full", introWhen: "session",
+  side: "left", sideKits: true, sideCats: true, motion: "full", cursor: "kit", intro: "full", introWhen: "session",
   hide: [], name: "", start: "/", sound: false, kitButton: true, home: "site", v: 3,
 };
 
@@ -166,9 +168,18 @@ export function themeVars(t: Theme, accent = ""): Record<string, string> {
   return v;
 }
 
+/** Fill and outline of Kitnuvo's cursor: the theme's colour, always readable against its own outline. */
+export function cursorColours(t: Theme, accent = ""): [string, string] {
+  const a = accent || t.accent;
+  if (lum(a) > 0.42) return [a, "#141414"];
+  let fill = mix(a, "#000000", 0.11);
+  for (let i = 0; i < 20 && contrast(fill, "#fffaf0") < 4; i++) fill = mix(fill, "#000000", 0.07);
+  return [fill, "#fffaf0"];
+}
+
 const attrs = (l: Look): Record<string, string> => ({
   icons: l.icons, "icon-shape": l.iconShape, "icon-colour": l.iconColour, corners: l.corners, backdrop: l.backdrop,
-  density: l.density, width: l.width, side: l.side, motion: l.motion, home: l.home,
+  density: l.density, width: l.width, side: l.side, motion: l.motion, home: l.home, cursor: l.cursor,
 });
 const fontVars = (l: Look) => {
   const h = HEAD_FONTS.find((f) => f.id === l.head)?.css;

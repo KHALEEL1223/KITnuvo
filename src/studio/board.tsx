@@ -347,7 +347,7 @@ export function Board({ w, h, layers, paint, rev, change, seal, sel, onSel, tool
         <div
           data-board
           className={cx("relative touch-none select-none shadow-[0_10px_40px_-18px_rgb(0_0_0/.55)]", checker && "[background:repeating-conic-gradient(#d8ddd6_0_25%,#fff_0_50%)_0_0/20px_20px]")}
-          style={{ width: w * S, height: h * S, cursor: crop ? "grab" : tool === "select" ? "default" : "crosshair" }}
+          style={{ width: w * S, height: h * S, cursor: crop ? "var(--cur-grab, grab)" : tool === "select" ? "var(--cur, default)" : "crosshair" }}
           onPointerDown={down}
           onPointerMove={move}
           onPointerUp={up}

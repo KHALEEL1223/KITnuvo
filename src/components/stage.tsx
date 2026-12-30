@@ -303,7 +303,7 @@ export function Stage({
       <div
         data-stage
         className={cx("relative touch-none select-none", checker && "[background:repeating-conic-gradient(#d8ddd6_0_25%,#fff_0_50%)_0_0/20px_20px]")}
-        style={{ width: w * S || "100%", height: h * S || 200, cursor: tool === "select" ? "default" : tool === "text" ? "text" : "crosshair" }}
+        style={{ width: w * S || "100%", height: h * S || 200, cursor: tool === "select" ? "var(--cur, default)" : tool === "text" ? "text" : "crosshair" }}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}

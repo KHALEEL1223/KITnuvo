@@ -502,6 +502,7 @@ export default function SettingsPage() {
             <OptionRow label="Length" value={l.intro} onChange={(intro) => setLook({ intro })} options={[{ value: "full", label: "Full" }, { value: "quick", label: "Quick" }, { value: "off", label: "Off" }]} />
             {l.intro !== "off" && <OptionRow label="Play it" value={l.introWhen} onChange={(introWhen) => setLook({ introWhen })} options={[{ value: "session", label: "Once per visit" }, { value: "always", label: "Every page load" }]} />}
             <OptionRow label="Movement on the site" hint="Calm turns off floating, sliding and looping" value={l.motion} onChange={(motion) => setLook({ motion })} options={[{ value: "full", label: "Full" }, { value: "calm", label: "Calm" }]} />
+            <OptionRow label="Mouse cursor" hint="Kitnuvo’s arrow takes your theme’s colour" value={l.cursor} onChange={(cursor) => setLook({ cursor })} options={[{ value: "kit", label: "Kitnuvo" }, { value: "system", label: "My computer’s" }]} />
           </Section>
 
           <Section id="extras" title="Extras" blurb="Small helpers.">

@@ -483,7 +483,7 @@ export function Surface({ b, tool, setTool, st, full, onOpenFiles }: { b: Board;
   return (
     <div ref={wrap} className={cx("relative min-h-0 flex-1 touch-none select-none overflow-hidden", full && "h-full")} style={{ background: PAPER[b.paper].bg }} data-board onDragOver={(x) => x.preventDefault()} onDrop={(x) => { if (!x.dataTransfer.files.length) return; x.preventDefault(); x.stopPropagation(); onOpenFiles([...x.dataTransfer.files], b.toBoard(at(x))); }}>
       <canvas ref={main} className="absolute inset-0 size-full" aria-hidden />
-      <canvas ref={over} role="application" aria-label={`Whiteboard with ${b.items.length} items`} className="absolute inset-0 size-full outline-none" style={{ cursor: cursor || (tool === "select" ? "default" : tool === "hand" ? "grab" : "crosshair") }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={lost} onMouseDown={(x) => x.preventDefault()} onContextMenu={(x) => x.preventDefault()} />
+      <canvas ref={over} role="application" aria-label={`Whiteboard with ${b.items.length} items`} className="absolute inset-0 size-full outline-none" style={{ cursor: { grab: "var(--cur-grab, grab)", grabbing: "var(--cur-grabbing, grabbing)" }[cursor || (tool === "hand" ? "grab" : "")] ?? (cursor || (tool === "select" ? "var(--cur, default)" : "crosshair")) }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={lost} onMouseDown={(x) => x.preventDefault()} onContextMenu={(x) => x.preventDefault()} />
       {e && <Writer key={e.id} b={b} i={e} />}
     </div>
   );

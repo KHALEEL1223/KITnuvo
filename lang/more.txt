@@ -1701,3 +1701,6 @@ Main parts of Kitnuvo=>Kitnuvo के मुख्य हिस्से=>Kitnuv
 Say what you need in your own words, and it picks the tools and does the work.=>अपने शब्दों में बताएँ कि क्या चाहिए। यह टूल चुनकर काम कर देता है।=>தேவையை உங்கள் சொற்களில் சொல்லுங்கள். அது கருவிகளைத் தேர்ந்தெடுத்து வேலையைச் செய்யும்.
 Join several tools into one job and run it on many files at once.=>कई टूल जोड़कर एक काम बनाएँ और उसे बहुत सारी फ़ाइलों पर एक साथ चलाएँ।=>பல கருவிகளை ஒரே வேலையாக இணைத்து, பல கோப்புகளில் ஒரே நேரத்தில் இயக்கவும்.
 Keep several tools open side by side and move files between them.=>कई टूल साथ-साथ खुले रखें और उनके बीच फ़ाइलें ले जाएँ।=>பல கருவிகளைப் பக்கம் பக்கமாகத் திறந்து வைத்து, அவற்றுக்கிடையே கோப்புகளை நகர்த்தவும்.
+Mouse cursor=>माउस कर्सर=>மவுஸ் கர்சர்
+Kitnuvo’s arrow takes your theme’s colour=>Kitnuvo का तीर आपकी थीम का रंग लेता है=>Kitnuvo அம்புக்குறி உங்கள் தீமின் நிறத்தைப் பெறும்
+My computer’s=>मेरे कंप्यूटर का=>என் கணினியுடையது
