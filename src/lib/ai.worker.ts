@@ -245,8 +245,13 @@ const handlers: Record<string, (id: number, p: Record<string, unknown>) => Promi
       const d = await voiceData(v);
       for (let i = 0; i < 256; i++) style[i] += (d[n * 256 + i] * w) / sum;
     }
-    const r = await k.model({ input_ids, style: new Tensor("float32", style, [1, 256]), speed: new Tensor("float32", [Number(p.speed) || 1], [1]) });
-    return { audio: new Float32Array(r.waveform.data as Float32Array), phonemes: ph };
+    // The half-size model now and then returns pure silence for one exact text and speed; a hair faster or slower fixes it.
+    for (const nudge of [1, 0.98, 1.02, 0.95, 1.05, 0.91]) {
+      const r = await k.model({ input_ids, style: new Tensor("float32", style, [1, 256]), speed: new Tensor("float32", [(Number(p.speed) || 1) * nudge], [1]) });
+      const audio = new Float32Array(r.waveform.data as Float32Array);
+      if (!ph.trim() || (audio.some((x) => Math.abs(x) > 0.004) && !audio.some(Number.isNaN))) return { audio, phonemes: ph };
+    }
+    throw new Error("The voice came out silent. Try a slightly different speed, or change a few words.");
   },
 
   /** Fill the masked area from its surroundings. rgba: picture; mask: one byte per pixel, >0 = remove. */

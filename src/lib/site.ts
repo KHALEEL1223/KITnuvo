@@ -39,10 +39,10 @@ export const ABOUT = {
   /** `demo: true` says "Open the demo" instead of "Open the site". */
   projects: [
     { name: "Kitnuvo", what: "Everyday tools that run in your browser, even offline.", open: "/", code: "" },
-    { name: "Kharcha", what: "An expense tracker that forecasts next month's spending.", open: "https://kharcha-sooty.vercel.app", code: "https://github.com/KHALEEL1223/KHARCHA" },
-    { name: "LeafLens", what: "Spots crop diseases from a photo of a leaf, right in the browser.", open: "https://leaflens-psi.vercel.app", code: "https://github.com/KHALEEL1223/LeafLens" },
-    { name: "LabLens", what: "Puts a blood test report into plain words, right in the browser. Not medical advice.", open: "https://lablens-vert.vercel.app", code: "https://github.com/KHALEEL1223/LabLens" },
-    { name: "CampusLens", what: "Smart campus attendance with face recognition.", open: "https://campuslens-three.vercel.app", demo: true, code: "https://github.com/KHALEEL1223/CampusLens" },
-    { name: "Resume Match AI", what: "Build a resume and see how well it matches a job.", open: "https://resume-match-ai-sage.vercel.app", code: "https://github.com/KHALEEL1223/resume-match-ai" },
+    { name: "Kharcha", what: "An expense tracker that forecasts next month's spending.", open: "https://kharcha-demo.vercel.app", code: "https://github.com/KHALEEL1223/KHARCHA" },
+    { name: "LeafLens", what: "Spots crop diseases from a photo of a leaf, right in the browser.", open: "https://leaflens-demo.vercel.app", code: "https://github.com/KHALEEL1223/LeafLens" },
+    { name: "LabLens", what: "Puts a blood test report into plain words, right in the browser. Not medical advice.", open: "https://lablens-demo.vercel.app", code: "https://github.com/KHALEEL1223/LabLens" },
+    { name: "CampusLens", what: "Smart campus attendance with face recognition.", open: "https://campuslens-v2.vercel.app", demo: true, code: "https://github.com/KHALEEL1223/CampusLens" },
+    { name: "Resume Match AI", what: "Build a resume and see how well it matches a job.", open: "https://resume-match-ai-demo.vercel.app", code: "https://github.com/KHALEEL1223/resume-match-ai" },
   ] as { name: string; what: string; open: string; code: string; demo?: boolean }[],
 };
